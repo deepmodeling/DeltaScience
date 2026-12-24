@@ -12,7 +12,7 @@
 
 <p>
   <a href="https://deltascience.bohrium.com/"><img src="https://img.shields.io/badge/Platform%20%26%20Leaderboard-deltascience.bohrium.com-111F2B?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Platform" /></a>
-  <a href="https://deltascience.bohrium.com/report"><img src="https://img.shields.io/badge/Technical%20Report-DeltaScience%20v1.0-7C3AED?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Technical Report" /></a>
+  <a href="https://deltascience.bohrium.com/report"><img src="https://img.shields.io/badge/Technical%20Report-DeltaScience%20v1.1-7C3AED?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Technical Report" /></a>
   <a href="https://arxiv.org/abs/2611.35868"><img src="https://img.shields.io/badge/arXiv-2611.35868-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv:2611.35868" /></a>
   <a href="https://play.bohrium.com/competition/science-pilot"><img src="https://img.shields.io/badge/Submit%20Tasks-Playground%20Competition-0F766E?style=for-the-badge&logo=rocket&logoColor=white" alt="Submit Tasks" /></a>
   <a href="./tasks/README.md"><img src="https://img.shields.io/badge/Open--Source%20Tasks-15%20Representative%20Tasks-2563EB?style=for-the-badge&logo=github&logoColor=white" alt="Open-Source Tasks" /></a>
@@ -35,12 +35,12 @@ The symbol **$\delta$** in DeltaScience carries a dual meaning: it represents a 
 
 > **Non-Profit & Public-Interest Commitment**: DeltaScience is a **non-profit**, public-interest scientific evaluation initiative. Private benchmark task sets are never sold, commercially transferred, or used for model training.
 
-### Key Highlights of DeltaScience v1.0
+### Key Highlights of DeltaScience v1.1
 
-- **65 Private Real-World Scientific Tasks**: Curated from frontline university research groups and industrial R&D teams across **7 discipline groups**, **35 subfields**, and **4 mutually exclusive task types**, with **29 tasks (44.6%)** spanning two or more discipline groups.
-- **Rigorous 5-Trial Isolated Evaluation**: **11 versioned Model + Harness configurations** evaluated over **5 independent trials per task** (**3,575 official runs**; over 10,000 total sandbox runs including pre-checks and controlled re-evaluations), with per-task time limits ranging from **1h to 48h** (median **8h**).
-- **CSTR Persistent Identifiers**: Every accepted DeltaScience task is assigned a globally unique, long-term citable **Common Science and Technology Resource (CSTR)** persistent identifier operated by the Computer Network Information Center (CNIC), Chinese Academy of Sciences under China's national standard *Science and Technology Resource Identifier*.
-- **Dual-Track Continuous Evolution**: Released versions (such as `v1.0`) remain version-locked (`ID@vN`) so teams can retest improvements on the exact same task set to measure genuine scientific increment $\delta$, while new tasks are admitted through monthly versioned releases and saturated tasks are progressively open-sourced to the community.
+- **120 Private Real-World Scientific Tasks (`65 v1.0 + 55 v1.1`)**: Expanded to **88 independent task families** covering **8 official ANZSRC 2020 scientific divisions** and **53 four-digit subfields** (up from 33 in v1.0), with **60 tasks** spanning multiple divisions, **60 multi-capability tasks** (up from 12), **31 inverse-reconstruction tasks** (up from 2), and **14 multi-container Compose tasks** in v1.1.
+- **Scientific Multimodal Track Launch (T1)**: Launches the first scientific multimodal leaderboard—**EM Particle Segmentation (T1)**—evaluating 7 image-generation models across **400 real material SEM images** and **>145,000 expert-annotated particles**.
+- **Rigorous 5-Trial Isolated Evaluation**: **13 core Model + Harness configurations** evaluated over **5 independent trials per task** across all 120 tasks (**7,700+ core scored trials**), reporting both `pass@5` and strict 5-of-5 consistency (`pass⁵`), plus dual-track token & cache-aware cost frontiers.
+- **CSTR Persistent Identifiers & Progressive Open-Sourcing**: Every accepted DeltaScience task receives a globally unique **Common Science and Technology Resource (CSTR)** identifier. Starting in v1.1, **8 high-pass-rate v1.0 tasks** enter open-source retirement, expanding this repository to **15 full Harbor task packages**.
 
 ---
 
@@ -48,17 +48,17 @@ The symbol **$\delta$** in DeltaScience carries a dual meaning: it represents a 
 
 | Resource | Link | Description |
 | :--- | :--- | :--- |
-| **Official Platform & Leaderboard** | [https://deltascience.bohrium.com/](https://deltascience.bohrium.com/) | Live v1.0 leaderboard, per-discipline breakdowns, public exemplar tasks, and evaluation registration |
-| **Technical Report (v1.0)** | [https://deltascience.bohrium.com/report](https://deltascience.bohrium.com/report) | Full DeltaScience v1.0 Technical Report, interactive reader, methodology, and empirical findings |
+| **Official Platform & Leaderboard** | [https://deltascience.bohrium.com/](https://deltascience.bohrium.com/) | Live v1.1 leaderboard, discipline & capability maps, multimodal track, and evaluation registration |
+| **Technical Report** | [https://deltascience.bohrium.com/report](https://deltascience.bohrium.com/report) | Full DeltaScience Technical Report, interactive reader, methodology, and empirical findings |
 | **Year-Round Task Authoring Competition** | [https://play.bohrium.com/competition/science-pilot](https://play.bohrium.com/competition/science-pilot) | Submit real scientific problems for batch domain-expert review, CSTR attribution, collective authorship, and community incentives |
-| **Open-Source Task Repository** | [https://github.com/deepmodeling/DeltaScience](https://github.com/deepmodeling/DeltaScience) | Open-source representative Harbor task packages, specifications, and verification contracts |
+| **Open-Source Task Repository** | [https://github.com/deepmodeling/DeltaScience](https://github.com/deepmodeling/DeltaScience) | 15 open-source representative Harbor task packages, specifications, and verification contracts |
 | **Official Contact** | [deltascience@aisi.ac.cn](mailto:deltascience@aisi.ac.cn) | Evaluation onboarding for Model + Harness teams, institutional collaboration, and community inquiries |
 
 ---
 
 ## Open-Source Representative Tasks (15 Tasks)
 
-To prevent data contamination, the full 65-task v1.0 benchmark stays private during its active evaluation window. In this repository, we open-source **15 representative high-quality tasks** organized under single-level **ANZSRC 2020** primary discipline directories (`tasks/<discipline>/<CSTR>/`) so researchers and task authors can inspect the Harbor task format, scientific acceptance rubrics, and containerized verification pipeline.
+To prevent data contamination, the full 120-task benchmark stays private during its active evaluation window. In this repository, we open-source **15 representative high-quality tasks** (7 initial exemplars + 8 newly retired high-pass-rate v1.0 tasks) organized under single-level **ANZSRC 2020** primary discipline directories (`tasks/<discipline>/<CSTR>/`) so researchers and task authors can inspect the Harbor task format, scientific acceptance rubrics, and containerized verification pipeline.
 
 | Primary Discipline (ANZSRC 2020) | CSTR Identifier | Scientific Topic | Limit | Task Package | Web Page |
 | :--- | :--- | :--- | :---: | :---: | :---: |
@@ -82,40 +82,67 @@ See [`tasks/README.md`](./tasks/README.md) for the ANZSRC 2020 classification br
 
 ---
 
-## DeltaScience v1.0 Leaderboard & Key Findings
+## DeltaScience v1.1 Combined Leaderboard (120 Tasks)
 
-All 11 versioned **Model + Harness** configurations were evaluated across all **65 private tasks × 5 independent trials** (**3,575 runs**). Task scores are averaged over the 5 trials and then macro-averaged equally across all 65 tasks, with 95% confidence intervals computed via 5,000 paired task-level bootstrap resamples. Timeouts, refusals, and harness errors are scored as 0.
+All 13 core **Model + Harness** configurations were evaluated across all **120 private scientific tasks (`65 v1.0 + 55 v1.1`) × 5 independent trials**. Task scores are averaged over 5 trials and then macro-averaged equally across all 120 tasks, with 95% confidence intervals computed via 4,000 task-level bootstrap resamples. Timeouts, refusals, and harness errors are scored as 0.
 
-| Rank | Model + Harness | Mean Score | 95% CI | pass@1 | pass@5 | pass⁵ | Median Time |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | **GPT-6.2 Astra + Codex** | **61.3** | [51.3, 70.6] | 55.7% | 60.0% | 49.2% | 42m |
-| 2 | **GPT-6.2 Sol + Codex** | **56.0** | [46.8, 65.1] | 46.2% | 53.8% | 36.9% | 35m |
-| 3 | **Qwen4-Max + Qoder** | **44.0** | [35.1, 52.8] | 33.2% | 49.2% | 20.0% | 176m |
-| 4 | **Kimi K3.1 Pro + Kimi Code** | **40.5** | [32.1, 48.8] | 29.5% | 50.8% | 15.4% | 150m |
-| 5 | **HY4 + DSH** | **38.3** | [30.0, 46.9] | 24.3% | 44.6% | 10.8% | 148m |
-| 6 | DeepSeek V4.1 Flash 1017 + DSH | 32.3 | [25.1, 39.9] | 17.8% | 40.0% | 4.6% | 191m |
-| 7 | HY4 + CodeBuddy | 27.3 | [20.5, 34.8] | 15.1% | 29.2% | 4.6% | 172m |
-| 8 | GLM 5.3 + ZCode | 23.9 | [17.5, 30.5] | 15.4% | 36.9% | 3.1% | 300m |
-| 9 | HY4 Flash + CodeBuddy | 22.2 | [16.5, 28.4] | 9.8% | 21.5% | 1.5% | 114m |
-| 10 | MiMo V2.6 Pro + MiMo Code | 20.5 | [14.2, 27.1] | 9.2% | 16.9% | 4.6% | 159m |
-| 11 | Doubao Seed 2.1 Pro + TRAE | 19.8 | [14.1, 26.1] | 10.8% | 24.6% | 1.5% | 300m |
+| Rank | Model + Harness | 120-Task Mean | 95% CI | v1.0 (65) | v1.1 (55) | pass@1 | pass@5 | pass⁵ | Median Cost (Cached) |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | **GPT-6.3 Astra + Codex** | **57.8** | [50.2, 65.5] | 64.6 | 49.8 | 57.0% | 65.0% | 50.0% | $10.94 |
+| 2 | **GPT-6.2 Astra + Codex** | **52.9** | [45.6, 60.3] | 61.3 | 43.0 | 49.8% | 59.2% | 40.0% | $7.19 |
+| 3 | **GPT-6.2 Sol + Codex** | **47.0** | [39.8, 54.1] | 56.0 | 36.4 | 41.9% | 51.7% | 32.5% | $1.99 |
+| 4 | **Kimi K3.2 Flash + Kimi Code** | **38.4** | [31.6, 45.3] | 50.4 | 24.3 | 35.8% | 51.7% | 22.5% | $1.75 |
+| 5 | **DeepSeek V4.1 Flash 1214 + DSH** | **32.5** | [26.1, 39.2] | 45.2 | 17.5 | 27.8% | 43.3% | 15.0% | $0.60 |
+| 6 | **Qwen4-Max + Qoder** | **30.3** | [24.1, 36.9] | 44.0 | 14.2 | 24.0% | 39.2% | 12.5% | $3.96 |
+| 7 | Kimi K3.1 Pro + Kimi Code | 30.2 | [24.2, 36.4] | 40.5 | 17.9 | 23.8% | 40.0% | 11.7% | $9.42 |
+| 8 | HY4 + DSH | 27.9 | [21.9, 34.0] | 38.3 | 15.6 | 20.2% | 38.3% | 9.2% | $1.42 |
+| 9 | GLM 5.4 + ZCode | 27.8 | [22.0, 33.8] | 40.3 | 13.0 | 24.2% | 40.8% | 10.0% | $10.66 |
+| 10 | Coze 2.2 Turbo + TRAE | 27.4 | [22.0, 33.0] | 36.7 | 16.4 | 23.3% | 39.2% | 7.5% | $1.76 |
+| 11 | Doubao Seed 2.2 Turbo + TRAE | 18.7 | [14.2, 23.8] | 27.4 | 8.5 | 14.8% | 30.0% | 4.2% | $1.31 |
+| 12 | MiMo V2.6 Pro + MiMo Code | 12.9 | [9.2, 17.1] | 20.5 | 4.0 | 6.5% | 14.2% | 2.5% | $1.09 |
+| 13 | Doubao Seed 2.1 Pro + TRAE | 12.4 | [8.8, 16.2] | 19.8 | 3.6 | 6.8% | 18.3% | 0.8% | $4.65 |
 
 <p align="center">
-  <img src="./assets/leaderboard-v1.0.png" alt="DeltaScience v1.0 Leaderboard" width="90%" />
+  <img src="./assets/leaderboard-v1.1-en.png" alt="DeltaScience v1.1 Combined 120-Task Leaderboard & Cross-Version Shift" width="96%" />
 </p>
 
-### Empirical Takeaways
+### Key Empirical Findings (v1.1)
 
-1. **Significant Headroom Remains**: Even the #1 system (`GPT-6.2 Astra + Codex`, 61.3) leaves nearly 40% headroom across all 65 tasks (`pass⁵` = 49.2%), and **6 frontier tasks remain universally unsolved (0 across all 11 systems)**.
-2. **Harness Engineering Is Critical**: In controlled same-model comparisons on `HY4`, switching the harness from `CodeBuddy` to `DSH` yields **+11.0 points** (95% CI `[+6.7, +15.4]`, 42/10 win-loss)—exceeding the paired deltas observed when swapping base models within a fixed harness (`+6.0` on `DSH`, `+5.1` on `CodeBuddy`).
-3. **Reliability Gap (`pass@5` vs. `pass⁵`)**: Under the per-task scientific acceptance criterion (0/1), **61.1%** of all task × system cells never pass in 5 trials and only **13.8%** pass all 5 trials consistently.
-4. **Domain & Task-Type Specialization**: `Qwen4-Max + Qoder` leads **Tool-Use & Planning** (41.8 vs. 34.5–36.4 for GPT-6.2), while the Best-of-11 Oracle reaches **69.6** (+8.4 over #1).
-5. **Code Execution ≠ Scientific Validity**: Among all zero-score trajectories, **68.4%** executed code cleanly without runtime errors yet failed physical, numerical, or domain acceptance criteria; top-tier systems converge within 35–42 minutes median runtime, whereas long-running trial-and-error loops lead to high timeout rates (32.3%–37.5%).
+1. **Rapid Generational Gains vs. Persistent Reliability Gap**: Within fixed harnesses, single-generation upgrades deliver up to **+16.4 points** (`GLM 5.3 → 5.4`, `+12.9` for `DeepSeek 1017 → 1214`, `+8.2` for `Kimi K3.1 Pro → K3.2 Flash`, `+15.0` for `Seed 2.1 → Coze 2.2`). `GPT-6.3 Astra + Codex` pushes 120-task `pass⁵` to **50.0%**; `Kimi K3.2 Flash` matches `GPT-6.2 Sol` on `pass@5` (**51.7%**), yet its `pass⁵` sits at **22.5%**—highlighting multi-trial consistency as the main bottleneck.
+2. **Sharp Cross-Version Frontier Shift**: All systems drop 14.8–29.8 points from v1.0 (65 tasks) to v1.1 (55 tasks) as tasks shift toward inverse reconstruction, unseen-input program generalization, and multi-container Compose workflows; **14 v1.1 tasks remain universally unsolved** (0 across all 13 systems).
+3. **Uneven Discipline Frontier**: Across the 8 ANZSRC 2020 divisions, Tier-2 systems narrow the gap in **Mathematical Sciences** (58–67 vs. 86.0) and **Biological Sciences** (`Kimi K3.2 Flash` leads at **39.5**), while **Earth Sciences** (10 tasks, 13-system mean **11.9**) and **Chemical/Physical Sciences** remain the steepest frontiers.
+4. **Prompt Caching Reshapes Real-World Scientific Economics**: Measured prompt-cache hit rates reach **93.7%–99.4%** across multi-turn scientific runs (`DeepSeek 1214`: 99.4%), cutting median per-task actual API cost by **5×–20×** vs. uncached list prices (`DeepSeek 1214`: **$0.60/task**; `Kimi K3.2 Flash`: **$1.75/task**; `GPT-6.2 Sol`: **$1.99/task**).
 
 <p align="center">
-  <img src="./assets/discipline-network.png" alt="DeltaScience v1.0 Interdisciplinary Graph" width="44%" />
-  &nbsp;&nbsp;
-  <img src="./assets/discipline-heatmap.png" alt="DeltaScience v1.0 Discipline Heatmap" width="52%" />
+  <img src="./assets/stability-v1.1-en.png" alt="Generational Gains, Harness Effect & 5-Trial Reliability" width="96%" />
+</p>
+
+<p align="center">
+  <img src="./assets/discipline-heatmap-v1.1-en.png" alt="Performance Across 8 Official ANZSRC 2020 Scientific Divisions" width="96%" />
+</p>
+
+<p align="center">
+  <img src="./assets/cost-pareto-v1.1-en.png" alt="DeltaScience 120-Task Dual Pareto Frontier: Median Tokens vs. Cache-Aware Cost" width="96%" />
+</p>
+
+---
+
+## Scientific Multimodal Track — T1: EM Particle Segmentation
+
+DeltaScience v1.1 launches the **Scientific Multimodal Track**, starting with **T1 (Electron Microscopy Particle Segmentation)**—400 real material SEM images containing **>145,000 expert-annotated particles**, evaluated strictly by instance-level Mask `AP50:95`, semantic `mIoU`, contour fit (`AP50:95 / F1@0.50`), and density-stratified recall.
+
+| Rank | Image Model | Instance Score (`100×AP50:95`) | Semantic `mIoU` | Contour Fit | Low (≤100) Recall | Med (101–999) Recall | Ultra-Dense (≥1k) Recall |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | **Nano-Banana-2.1** | **28.16** | 81.7 | 41.0% | 80.9% | 61.9% | 49.4% |
+| 2 | **Nano-Banana-2** | **24.84** | 78.0 | 39.7% | 77.9% | 52.0% | 41.1% |
+| 3 | **Qwen Image 3.0 Pro** | **22.61** | 73.8 | 37.3% | 80.9% | 58.0% | 34.2% |
+| 4 | **Seedream 5.0 Pro** | **20.28** | 71.0 | 36.0% | 74.7% | 45.9% | 34.5% |
+| 5 | GPT-Image-2.5-sunburst | 18.07 | 72.8 | 29.5% | 71.7% | 58.8% | 35.9% |
+| 6 | GPT-Image-2.5-flare | 17.13 | 72.8 | 28.5% | 73.4% | 58.3% | 37.4% |
+| 7 | GPT-Image-2 | 14.36 | 70.7 | 26.4% | 67.7% | 53.8% | 22.1% |
+
+<p align="center">
+  <img src="./assets/multimodal-t1-v1.1-en.png" alt="DeltaScience Scientific Multimodal Track (T1: EM Particle Segmentation)" width="96%" />
 </p>
 
 ---
