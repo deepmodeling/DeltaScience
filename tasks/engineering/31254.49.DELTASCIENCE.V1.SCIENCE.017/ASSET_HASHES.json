@@ -1,0 +1,71 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 799,
+      "sha256": "bfa04c962274d41a4b3f60cd0ebe8630c58b0aa62a06ede1741711cfb63d695f"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 721,
+      "sha256": "571c2035d552457d2ec6b17462fe287ba9ad5e47dbf6ceb31e7cd99c7dc7598d"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 129,
+      "sha256": "d1111d1b02bc174d7d5bdb0999986ed9de1a4f33cb52d988fec6dea1c278668e"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 35657,
+      "sha256": "6651048e94a0af2cc58e03e41f3eafbfe03bf269d203a5df7af6080008746667"
+    },
+    {
+      "path": "scoring.json",
+      "bytes": 232,
+      "sha256": "f08f67eb0935f537e602b15e8255bb4d2afe80d997610bf488361a3d7351a74a"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 2076,
+      "sha256": "0c145efdcec2d8249a47cb7a6aa8c4c790a1f27dd41962a877cdad29d5edba80"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 175,
+      "sha256": "9479a39882636d5ad46887508bb38835924c1d9d66cf3e0013d4e09d7ccafc38"
+    },
+    {
+      "path": "tests/binary_reward.py",
+      "bytes": 3692,
+      "sha256": "f733fa3eda997eb629e7f45eeb2b1eab143fd492c04a7af7060be1e9be50cd56"
+    },
+    {
+      "path": "tests/checker.py",
+      "bytes": 74568,
+      "sha256": "fb61c94f65bfa10d9f00d7b064866d4da35ff190358b40aff3f71173e4e3fb4f"
+    },
+    {
+      "path": "tests/grading_spec.json",
+      "bytes": 24839,
+      "sha256": "abcddc03892fed708ae4f65628c907552453000fddb18872fa88c31bc940e2f2"
+    },
+    {
+      "path": "tests/pass_rule.json",
+      "bytes": 378,
+      "sha256": "ae51a1bad53ec6b274d9fadcf9114cd2f559be9334ddbaf31cd96101bc14f2f7"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 736,
+      "sha256": "50534148e4f8baa3b22c80ee917e0d4da929bd309b0d1d53ea1f61a4043ac04d"
+    },
+    {
+      "path": "tests/write_ctrf.py",
+      "bytes": 1568,
+      "sha256": "196c032d65cceba56a836b643595a2689f5a208a14d08540771cc29daecd42a2"
+    }
+  ]
+}

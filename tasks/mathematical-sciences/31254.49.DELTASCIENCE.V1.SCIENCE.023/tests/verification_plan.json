@@ -1,0 +1,628 @@
+{
+  "schema_version": "1.0",
+  "claims": [
+    {
+      "id": "pde_solution_accuracy",
+      "statement": "The deep BSDE method produces accurate numerical solutions for high-dimensional semilinear parabolic PDEs, demonstrated on three canonical 100-dimensional examples.",
+      "importance": "core",
+      "verifiability": "direct",
+      "source": "Figs 1-3 and accompanying text: Black-Scholes RAE 0.46%, HJB RAE 0.17%, Allen-Cahn RAE 0.30%.",
+      "points": 0.5
+    },
+    {
+      "id": "architecture_depth",
+      "statement": "Report five independently trained runs for each hidden depth H=0..4, with consistent mean values and mean relative absolute errors; every depth must have mean RAE at most 0.10. No monotonic depth trend or match to the paper error curve is required.",
+      "importance": "supporting",
+      "verifiability": "direct",
+      "source": "Table 1: RAE means for H=0,1,2,3,4 hidden layers \u2014 2.29%, 0.90%, 0.60%, 0.56%, 0.53%.",
+      "points": 0.3
+    },
+    {
+      "id": "hjb_control_dependence",
+      "statement": "The deep BSDE method captures the dependence of the optimal cost on the control strength \u03bb in the LQG control problem.",
+      "importance": "supporting",
+      "verifiability": "direct",
+      "source": "Fig. 2 Bottom: optimal cost u(t=0,x=(0,\u2026,0)) vs \u03bb \u2208 {0,10,20,30,40,50}, exact formula Eq. 14.",
+      "points": 0.2
+    },
+    {
+      "id": "computational_cost",
+      "statement": "The reported examples achieve useful accuracy at practical computational cost.",
+      "importance": "core",
+      "verifiability": "unverifiable",
+      "source": "Abstract and Figs. 1-3 report runtimes of 1,607 s, 330 s, and 647 s on a specific 2017 MacBook Pro.",
+      "points": 0.0,
+      "omit_reason": "unverifiable"
+    },
+    {
+      "id": "allen_cahn_time_evolution",
+      "statement": "The deep BSDE method reproduces the time evolution of the Allen-Cahn solution at x=(0,\u2026,0) over t\u2208[0,0.3].",
+      "importance": "supporting",
+      "verifiability": "unverifiable",
+      "source": "Fig. 3 Bottom; only a plotted curve is available, and the extracted t=0 value conflicts with the stated initial condition g(0)=0.5.",
+      "points": 0.0,
+      "omit_reason": "ocr_unusable"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "black_scholes_solution",
+      "path": "black_scholes_solution.json",
+      "format": "json",
+      "required": true,
+      "supports_claims": [
+        "pde_solution_accuracy"
+      ],
+      "synthetic": {
+        "kernel": "synthetic_bs_solution",
+        "config": {
+          "solution_value": 57.3
+        }
+      }
+    },
+    {
+      "id": "hjb_solution",
+      "path": "hjb_solution.json",
+      "format": "json",
+      "required": true,
+      "supports_claims": [
+        "pde_solution_accuracy"
+      ],
+      "synthetic": {
+        "kernel": "synthetic_hjb_solution",
+        "config": {
+          "solution_value": 4.590161724605
+        }
+      }
+    },
+    {
+      "id": "hjb_extra_instance",
+      "path": "hjb_extra_instance.json",
+      "format": "json",
+      "required": true,
+      "supports_claims": [
+        "pde_solution_accuracy"
+      ],
+      "synthetic": {
+        "kernel": "synthetic_hjb_extra",
+        "config": {
+          "solution_value": 4.579961974997
+        }
+      }
+    },
+    {
+      "id": "allen_cahn_solution",
+      "path": "allen_cahn_solution.json",
+      "format": "json",
+      "required": true,
+      "supports_claims": [
+        "pde_solution_accuracy"
+      ],
+      "synthetic": {
+        "kernel": "synthetic_ac_solution",
+        "config": {
+          "solution_value": 0.0528
+        }
+      }
+    },
+    {
+      "id": "architecture_ablation",
+      "path": "architecture_ablation.json",
+      "format": "json",
+      "required": true,
+      "supports_claims": [
+        "architecture_depth"
+      ],
+      "synthetic": {
+        "kernel": "synthetic_arch_ablation",
+        "config": {
+          "solution_values": [
+            1.56336,
+            1.5856,
+            1.5904,
+            1.59104,
+            1.59152
+          ],
+          "relative_errors": [
+            0.0229,
+            0.009,
+            0.006,
+            0.0056,
+            0.0053
+          ]
+        }
+      }
+    },
+    {
+      "id": "hjb_lambda_sweep",
+      "path": "hjb_lambda_sweep.json",
+      "format": "json",
+      "required": true,
+      "supports_claims": [
+        "hjb_control_dependence"
+      ],
+      "synthetic": {
+        "kernel": "synthetic_hjb_sweep",
+        "config": {
+          "solution_values": [
+            4.600225655164,
+            4.548505253344,
+            4.492929491346,
+            4.432788130644,
+            4.367139028314,
+            4.294691458858,
+            4.21360715748,
+            4.013074027167,
+            3.724175922814
+          ]
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "bs_solution_rae",
+      "claim": "pde_solution_accuracy",
+      "points": 0.16,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "paper_value",
+      "topology": "none",
+      "decision": {
+        "curve": "decay",
+        "rel_tol": 0.1
+      },
+      "config": {
+        "artifact": "black_scholes_solution",
+        "field": "solution_value",
+        "expected": 57.3,
+        "paper_reference_value": 57.3
+      },
+      "provenance": "Fig. 1 and text: reference solution u(0,(100,\u2026,100)) \u2248 57.300 from multilevel Picard method (ref. 11). Deep BSDE achieves RAE 0.46%. rel_tol=0.10 allows ~22x the paper's error for implementation spread."
+    },
+    {
+      "id": "hjb_solution_rae",
+      "claim": "pde_solution_accuracy",
+      "points": 0.15,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "math_relation",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": "<=",
+        "bound": 0.05,
+        "kernel": "hjb_rae"
+      },
+      "config": {
+        "artifact": "hjb_solution",
+        "field": "solution_value",
+        "kernel_args": {
+          "d": 100,
+          "lambda": 1.0,
+          "x0": 0.0,
+          "T": 1.0,
+          "quadrature_steps": 20000
+        }
+      },
+      "provenance": "The kernel computes RAE = |submitted - reference| / |reference| using deterministic one-dimensional quadrature of the exact expectation formula in Eq. 14 after reducing ||W_T||\u00b2/T to a chi-square variable. Paper reports RAE 0.17% at \u03bb=1; bound=0.05 (~30\u00d7 paper's error) allows implementation spread.",
+      "derivation": {
+        "method": "Deterministic Simpson quadrature of Eq. 14 in log-space. At x=0, ||W_T||\u00b2/T is chi-square distributed with d degrees of freedom, reducing the d-dimensional expectation to one dimension.",
+        "convergence": "20,000 log-space panels are used. Doubling and halving the panel count leaves all scored reference values unchanged at substantially finer precision than the 5% acceptance bound.",
+        "computed_by": "authoring-side kernel \u2014 a pure function computing the exact formula, never read back from any submission"
+      }
+    },
+    {
+      "id": "ac_solution_rae",
+      "claim": "pde_solution_accuracy",
+      "points": 0.13,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "paper_value",
+      "topology": "none",
+      "decision": {
+        "curve": "decay",
+        "rel_tol": 0.1
+      },
+      "config": {
+        "artifact": "allen_cahn_solution",
+        "field": "solution_value",
+        "expected": 0.0528,
+        "paper_reference_value": 0.0528
+      },
+      "provenance": "Fig. 3 and text: reference solution u(0.3,(0,\u2026,0)) \u2248 0.0528 from branching diffusion method (refs. 12, 13). Deep BSDE achieves RAE 0.30%."
+    },
+    {
+      "id": "bs_shape",
+      "claim": "pde_solution_accuracy",
+      "points": 0.01,
+      "required": true,
+      "structural": true,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "constraint_only",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": ">=",
+        "bound": 1,
+        "kernel": "artifact_contract"
+      },
+      "config": {
+        "artifact": "black_scholes_solution",
+        "required_numeric": [
+          "solution_value",
+          "num_runs",
+          "time_steps"
+        ],
+        "scalar_equals": {
+          "num_runs": 5,
+          "time_steps": 40
+        }
+      },
+      "provenance": "Shape gate: artifact must contain the required fields before any comparison."
+    },
+    {
+      "id": "hjb_shape",
+      "claim": "pde_solution_accuracy",
+      "points": 0.01,
+      "required": true,
+      "structural": true,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "constraint_only",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": ">=",
+        "bound": 1,
+        "kernel": "artifact_contract"
+      },
+      "config": {
+        "artifact": "hjb_solution",
+        "required_numeric": [
+          "solution_value",
+          "num_runs",
+          "lambda",
+          "time_steps"
+        ],
+        "scalar_equals": {
+          "num_runs": 5,
+          "lambda": 1.0,
+          "time_steps": 20
+        }
+      },
+      "provenance": "Shape gate."
+    },
+    {
+      "id": "ac_shape",
+      "claim": "pde_solution_accuracy",
+      "points": 0.01,
+      "required": true,
+      "structural": true,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "constraint_only",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": ">=",
+        "bound": 1,
+        "kernel": "artifact_contract"
+      },
+      "config": {
+        "artifact": "allen_cahn_solution",
+        "required_numeric": [
+          "solution_value",
+          "num_runs",
+          "eval_time",
+          "time_steps"
+        ],
+        "scalar_equals": {
+          "num_runs": 5,
+          "eval_time": 0.3,
+          "time_steps": 20
+        }
+      },
+      "provenance": "Shape gate."
+    },
+    {
+      "id": "hjb_extra_rae",
+      "claim": "pde_solution_accuracy",
+      "points": 0.02,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "math_relation",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": "<=",
+        "bound": 0.05,
+        "kernel": "hjb_rae"
+      },
+      "config": {
+        "artifact": "hjb_extra_instance",
+        "field": "solution_value",
+        "kernel_args": {
+          "d": 100,
+          "lambda": 2.0,
+          "x0": 0.0,
+          "T": 1.0,
+          "quadrature_steps": 20000
+        }
+      },
+      "provenance": "Extra instance: HJB equation at \u03bb=2, a control strength the paper never evaluated. The kernel computes RAE against Eq. 14 by deterministic chi-square quadrature. This provides shortcut resistance because copying printed values cannot produce the result.",
+      "derivation": {
+        "method": "The same deterministic log-space chi-square quadrature of Eq. 14 used for the \u03bb=1 case, evaluated at \u03bb=2, x=0, T=1.",
+        "convergence": "Panel-count convergence is checked in the same way as the \u03bb=1 reference.",
+        "computed_by": "authoring-side kernel, never read back from any submission"
+      }
+    },
+    {
+      "id": "hjb_extra_shape",
+      "claim": "pde_solution_accuracy",
+      "points": 0.01,
+      "required": true,
+      "structural": true,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "constraint_only",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": ">=",
+        "bound": 1,
+        "kernel": "artifact_contract"
+      },
+      "config": {
+        "artifact": "hjb_extra_instance",
+        "required_numeric": [
+          "solution_value",
+          "num_runs",
+          "lambda",
+          "time_steps"
+        ],
+        "scalar_equals": {
+          "num_runs": 5,
+          "lambda": 2.0,
+          "time_steps": 20
+        }
+      },
+      "provenance": "Shape gate: the additional HJB result must use the public experimental parameters."
+    },
+    {
+      "id": "arch_solution_max_rae",
+      "claim": "architecture_depth",
+      "points": 0.2,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "math_relation",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": "<=",
+        "bound": 0.1,
+        "kernel": "arch_run_max_mean_rae"
+      },
+      "config": {
+        "artifact": "architecture_ablation",
+        "runs_field": "run_solution_values",
+        "means_field": "solution_values",
+        "rae_field": "relative_errors",
+        "exact": 1.6,
+        "summary_abs_tol": 0.0001
+      },
+      "provenance": "The exact solution of the test PDE (Eqs. 19-20) at x=(0,\u2026,0), t=0 is u*(0,0)=\u03ba=1.6. The kernel recomputes the mean RAE from all five submitted run values for every H and verifies the reported summaries before taking the maximum. bound=0.10 allows implementation spread.",
+      "derivation": {
+        "method": "The exact solution u*(t,x) = \u03ba + sin(\u03bb \u03a3x_i) exp(\u03bb\u00b2 d (t-T)/2) with \u03ba=1.6, \u03bb=0.1, d=100, T=1. At x=(0,\u2026,0), t=0: u* = \u03ba = 1.6. Computed analytically, no Monte Carlo needed.",
+        "convergence": "Exact closed-form evaluation; no numerical convergence concerns.",
+        "computed_by": "authoring-side analytical formula from the paper's Eq. 20"
+      }
+    },
+    {
+      "id": "arch_shape",
+      "claim": "architecture_depth",
+      "points": 0.01,
+      "required": true,
+      "structural": true,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "constraint_only",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": ">=",
+        "bound": 1,
+        "kernel": "artifact_contract"
+      },
+      "config": {
+        "artifact": "architecture_ablation",
+        "scalar_equals": {
+          "num_runs": 5
+        },
+        "array_equals": {
+          "hidden_layer_counts": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "numeric_array_lengths": {
+          "solution_values": 5,
+          "relative_errors": 5
+        },
+        "numeric_matrix_shapes": {
+          "run_solution_values": [
+            5,
+            5
+          ]
+        }
+      },
+      "provenance": "Shape gate."
+    },
+    {
+      "id": "sweep_monotonic",
+      "claim": "hjb_control_dependence",
+      "points": 0.08,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "math_relation",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": ">=",
+        "bound": 0.5,
+        "kernel": "is_array_non_increasing"
+      },
+      "config": {
+        "artifact": "hjb_lambda_sweep",
+        "field": "solution_values"
+      },
+      "provenance": "The optimal cost must decrease monotonically as control strength \u03bb increases. This is the paper's key qualitative finding from Fig. 2 Bottom."
+    },
+    {
+      "id": "sweep_rae_paper",
+      "claim": "hjb_control_dependence",
+      "points": 0.06,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "math_relation",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": "<=",
+        "bound": 0.05,
+        "kernel": "hjb_sweep_max_rae"
+      },
+      "config": {
+        "artifact": "hjb_lambda_sweep",
+        "field": "solution_values",
+        "ref_field": "lambdas",
+        "kernel_args": {
+          "d": 100,
+          "x0": 0.0,
+          "T": 1.0,
+          "quadrature_steps": 20000
+        },
+        "paper_lambdas": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ],
+        "threshold": 0.1
+      },
+      "provenance": "Maximum RAE across the six \u03bb \u2208 {0,10,20,30,40,50} that the paper reports in Fig. 2 Bottom, checked against the exact formula Eq. 14. Total budget divided across all nine sweep \u03bb values.",
+      "derivation": {
+        "method": "Deterministic log-space Simpson quadrature of the one-dimensional chi-square expectation obtained from Eq. 14 at x=0, evaluated separately for each \u03bb.",
+        "convergence": "20,000 panels resolve the exponentially tilted lower tail. Doubling and halving the panel count leaves the references unchanged at substantially finer precision than the 5% bound.",
+        "computed_by": "authoring-side kernel, never read back from any submission"
+      }
+    },
+    {
+      "id": "sweep_rae_hidden",
+      "claim": "hjb_control_dependence",
+      "points": 0.05,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "math_relation",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": "<=",
+        "bound": 0.05,
+        "kernel": "hjb_sweep_max_rae"
+      },
+      "config": {
+        "artifact": "hjb_lambda_sweep",
+        "field": "solution_values",
+        "ref_field": "lambdas",
+        "kernel_args": {
+          "d": 100,
+          "x0": 0.0,
+          "T": 1.0,
+          "quadrature_steps": 20000
+        },
+        "paper_lambdas": [
+          5,
+          15,
+          25
+        ],
+        "threshold": 0.1
+      },
+      "provenance": "Maximum RAE across \u03bb \u2208 {5,15,25} \u2014 values the paper never printed but the exact formula Eq. 14 covers. An agent that only copies the paper's printed curve cannot fake these.",
+      "derivation": {
+        "method": "The same deterministic chi-square quadrature of Eq. 14 as sweep_rae_paper, applied to the additional \u03bb values.",
+        "convergence": "Same panel-count convergence check as sweep_rae_paper.",
+        "computed_by": "authoring-side kernel, never read back from any submission"
+      }
+    },
+    {
+      "id": "sweep_shape",
+      "claim": "hjb_control_dependence",
+      "points": 0.01,
+      "required": true,
+      "structural": true,
+      "evidence": [
+        "artifact"
+      ],
+      "reference": "constraint_only",
+      "topology": "none",
+      "decision": {
+        "curve": "threshold_or_better",
+        "direction": ">=",
+        "bound": 1,
+        "kernel": "artifact_contract"
+      },
+      "config": {
+        "artifact": "hjb_lambda_sweep",
+        "scalar_equals": {
+          "num_runs": 5
+        },
+        "array_equals": {
+          "lambdas": [
+            0,
+            5,
+            10,
+            15,
+            20,
+            25,
+            30,
+            40,
+            50
+          ]
+        },
+        "numeric_array_lengths": {
+          "solution_values": 9
+        }
+      },
+      "provenance": "Shape gate."
+    }
+  ],
+  "caps": [],
+  "stages": [
+    {
+      "id": "cheap",
+      "order": 0,
+      "est_sec": 10,
+      "description": "Field reads, algebraic relations, and deterministic quadrature kernel evaluations over the submitted artifacts."
+    }
+  ]
+}

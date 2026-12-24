@@ -1,0 +1,17 @@
+{
+  "task_id": "31254.49.DELTASCIENCE.V1.C.01",
+  "required_files": [
+    "solution.json"
+  ],
+  "required_fields": {
+    "target": "PARP1"
+  },
+  "require_completed_field": false,
+  "deduplication": "all_cleaned_graphs_unique",
+  "qed_screen": "reference_plus_0.10",
+  "scorer_file": {
+    "path": "scorer.py",
+    "sha256": "532e51e86739a2cde7e18d033ea9f45c671ce8bfa7c628f350fae8990193152f"
+  },
+  "scope": "public candidate feedback; same scoring implementation, no private solutions or reward writing"
+}

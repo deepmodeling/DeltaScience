@@ -1,0 +1,359 @@
+{
+  "task_id": "31254.49.DELTASCIENCE.V1.CWQ.3",
+  "diagnostic_artifact_checks": [
+    {
+      "id": "process.identity_lineage",
+      "artifact": "run_manifest.json",
+      "consumes": [
+        "run_manifest.json",
+        "response_states.npz",
+        "shear_moduli.csv",
+        "relations.json"
+      ],
+      "contract_anchor": "instruction.md Output contract: artifact hashes and state/run/schema joins; distinct from actual dimensions below",
+      "points": 0,
+      "runtime_report_path": "diagnostic_only.identity_lineage",
+      "purpose": "Existing zero-credit hash/identity diagnostic, not a substitute for any scientific artifact coverage"
+    }
+  ],
+  "total_points": 100,
+  "allocation": {
+    "process": 40,
+    "quantitative_result": 36,
+    "relational_result": 24
+  },
+  "checks": [
+    {
+      "id": "process.state_realization",
+      "title": "System and boundary realization",
+      "layer": "L3_CRITICAL_INTERMEDIATE",
+      "category": "process",
+      "points": 12,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Nominal dimensions; actual connected-solid box, counts, composition, potential, and clamp definitions",
+      "contract_anchor": "instruction.md Output contract: response_states.npz actual box; run_manifest.json conditions.N/Lx/Ly/Lz; shear_moduli.csv N/Lx/Ly/Lz/ratio_Lx_Lz",
+      "artifact": "response_states.npz",
+      "consumes": [
+        "response_states.npz",
+        "run_manifest.json",
+        "shear_moduli.csv"
+      ],
+      "consumed_fields": {
+        "run_manifest.json": [
+          "conditions[].N",
+          "conditions[].Lx",
+          "conditions[].Ly",
+          "conditions[].Lz"
+        ],
+        "shear_moduli.csv": [
+          "N",
+          "Lx",
+          "Ly",
+          "Lz",
+          "ratio_Lx_Lz"
+        ],
+        "response_states.npz": [
+          "positions",
+          "types",
+          "box"
+        ]
+      },
+      "method": "independent NPZ parsing, original cardinality/species, actual positive contained box, face padding bounded by original1.0clamp thickness, model-cutoff graph connectivity, joined actual lengths and pair admissibility",
+      "expected": "three finite nonperiodic binary states realize the public system without severe overlaps",
+      "tolerance_rationale": "exact discrete identities plus a conservative overlap bound far inside the repulsive core",
+      "failure_code": "STRUCTURE_REALIZATION_INVALID",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "replay_method": "independent original-count parsing, actual geometry/mask/volume lineage and original-cutoff connected-solid replay",
+      "rejects_identity_transform": true,
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "process.equilibrium_stability",
+      "title": "Unstrained all-particle force balance",
+      "layer": "L3_CRITICAL_INTERMEDIATE",
+      "category": "process",
+      "points": 8,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Athermal inherent-state requirement and positive-semidefinite Hessian relation",
+      "contract_anchor": "instruction.md Approach: inherent configuration; response_states.npz positions and q arrays",
+      "artifact": "response_states.npz",
+      "method": "Independent analytic original C2LJ force component RMS <= original1e-5; per condition",
+      "expected": "forces are stationary and reported response directions are mechanically interpretable",
+      "tolerance_rationale": "thresholds follow double-precision force differencing and scale-normalized residual sensitivity",
+      "failure_code": "NUMERICS_EQUILIBRIUM_INVALID",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "replay_method": "independent analytic-force residual and finite-difference directional curvature checks",
+      "rejects_identity_transform": true,
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "process.response_causality",
+      "title": "Affine force derivative Xi",
+      "layer": "L3_CRITICAL_INTERMEDIATE",
+      "category": "process",
+      "points": 10,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Public definitions Xi=d2U/drdgamma and Hq=Xi",
+      "contract_anchor": "instruction.md Output contract: xi and q arrays for both modes",
+      "artifact": "response_states.npz",
+      "method": "Independent original affine-force central differences; free component residual <= original5e-3",
+      "expected": "clamped entries vanish and Hq agrees with independently reconstructed Xi on free components",
+      "tolerance_rationale": "mixed absolute-relative residual scales account for finite-difference cancellation without accepting unrelated vectors",
+      "failure_code": "PHYSICS_RESPONSE_RESIDUAL_INVALID",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "replay_method": "independent central differences of analytic forces under affine strain and submitted q directions",
+      "rejects_identity_transform": true,
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "process.hessian_response",
+      "title": "Restricted Hessian response",
+      "layer": "L3_CRITICAL_INTERMEDIATE",
+      "category": "process",
+      "points": 10,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Public definitions Xi=d2U/drdgamma and Hq=Xi",
+      "contract_anchor": "instruction.md Output contract: xi and q arrays for both modes",
+      "artifact": "response_states.npz",
+      "method": "Independent Hessian action on q versus independently reconstructed Xi; submitted Xi is not consumed",
+      "expected": "clamped entries vanish and Hq agrees with independently reconstructed Xi on free components",
+      "tolerance_rationale": "mixed absolute-relative residual scales account for finite-difference cancellation without accepting unrelated vectors",
+      "failure_code": "PHYSICS_RESPONSE_RESIDUAL_INVALID",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "replay_method": "independent central differences of analytic forces under affine strain and submitted q directions",
+      "rejects_identity_transform": true,
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "quantitative.born",
+      "title": "Born contribution fidelity",
+      "layer": "L1_PAPER_NUMERIC",
+      "category": "quantitative_result",
+      "points": 10,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Public B=d2U/dgamma2 definition",
+      "contract_anchor": "instruction.md Output contract: B_xz and B_xy columns",
+      "artifact": "shear_moduli.csv",
+      "method": "independent energy central differences from each submitted native state",
+      "expected": "six reported B values agree continuously with independent recomputation",
+      "tolerance_rationale": "2% relative half-credit scale accommodates converged derivative implementations while retaining monotone fidelity",
+      "failure_code": "VALUE_BORN_MISMATCH",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "quantitative.correction",
+      "title": "Non-affine correction fidelity",
+      "layer": "L1_PAPER_NUMERIC",
+      "category": "quantitative_result",
+      "points": 10,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Public C=Xi^Tq definition",
+      "contract_anchor": "instruction.md Output contract: C_xz and C_xy columns",
+      "artifact": "shear_moduli.csv",
+      "method": "independent dot product using reconstructed Xi and submitted q after response residual validation",
+      "expected": "six reported C values agree continuously with independent native-state recomputation",
+      "tolerance_rationale": "2% relative half-credit scale plus near-zero absolute floor",
+      "failure_code": "VALUE_CORRECTION_MISMATCH",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "quantitative.modulus",
+      "title": "Shear modulus fidelity",
+      "layer": "L1_PAPER_NUMERIC",
+      "category": "quantitative_result",
+      "points": 16,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Public mu=(B-C)/V definition",
+      "contract_anchor": "instruction.md Output contract: mu_xz and mu_xy columns",
+      "artifact": "shear_moduli.csv",
+      "method": "independent B and Xi-dot-q reconstruction with the same submitted physically qualified actual box volume",
+      "expected": "six reported moduli agree continuously with native-state reconstruction",
+      "tolerance_rationale": "2% relative half-credit scale separates numeric fidelity from independent relational checks",
+      "failure_code": "VALUE_MODULUS_MISMATCH",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "relational.nonaffine",
+      "title": "One actual directional stability fact",
+      "layer": "L2_PAPER_RELATION",
+      "category": "relational_result",
+      "points": 8,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Condition-independent negative-definite correction relation for a mechanically stable state",
+      "contract_anchor": "instruction.md inherent configuration, Hq=Xi, nonnegative correction on stable driven subspace",
+      "artifact": "response_states.npz",
+      "method": "Independent qHq >= original curvature slack; two JSON flags diagnostic aliases only",
+      "expected": "reported Booleans match independent relations and the stable-state inequalities hold",
+      "tolerance_rationale": "only roundoff-scale slack is allowed for zero corrections/inequalities",
+      "failure_code": "PHYSICS_NONAFFINE_RELATION_INVALID",
+      "depends_on": [
+        "process.hessian_response"
+      ],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "relational.ordering",
+      "title": "Cross-condition ordering report",
+      "layer": "L2_PAPER_RELATION",
+      "category": "relational_result",
+      "points": 8,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Ordering is a deterministic relation of the validated sample-specific moduli; every public enum branch is allowed",
+      "contract_anchor": "instruction.md relations.json ordering_with_increasing_ratio",
+      "artifact": "relations.json",
+      "method": "sort validated rows by ratio and independently classify each mode with equality handling",
+      "expected": "both mode enums match their submitted validated values, without a preferred trend branch",
+      "tolerance_rationale": "equality scale derives from the same numeric fidelity scale used to distinguish resolved changes",
+      "failure_code": "TREND_ORDERING_REPORT_INVALID",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    },
+    {
+      "id": "relational.endpoints",
+      "title": "Endpoint fractional-change report",
+      "layer": "L2_PAPER_RELATION",
+      "category": "relational_result",
+      "points": 8,
+      "scoreability": "SCOREABLE",
+      "evidence_basis": "Public endpoint formula applied to validated sample-specific moduli",
+      "contract_anchor": "instruction.md relations.json endpoint_fractional_change",
+      "artifact": "relations.json",
+      "method": "independent endpoint selection by public ratio and formula replay",
+      "expected": "both endpoint fractions agree with the validated rows for any sign",
+      "tolerance_rationale": "1e-6 absolute plus 0.5% relative accommodates serialization without masking unit/reference errors",
+      "failure_code": "VALUE_ENDPOINT_RELATION_MISMATCH",
+      "depends_on": [],
+      "scientific_operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+      "dependency_semantics": "Actual field availability only, not parent-owner full score; field-specific source evaluation is recorded by checker."
+    }
+  ],
+  "dependency_graph": [
+    {
+      "producer": "process.hessian_response",
+      "consumers": [
+        "relational.nonaffine"
+      ],
+      "semantics": "Consumes actual computed q/Hq cache regardless of the Hq residual score; no parent-score invalidation"
+    }
+  ],
+  "intermediate_artifact_policy": {
+    "applicability": "REQUIRED",
+    "contract_artifacts": [
+      "response_states.npz"
+    ],
+    "authenticity_checks": [
+      "independent parse, cardinality, finiteness, identity, and condition checks"
+    ],
+    "causal_checks": [
+      "checker-owned task-specific recomputation from each core artifact"
+    ],
+    "qa_fixtures": [
+      "identity_arithmetic",
+      "copied_source_number",
+      "spoofed_evidence_type",
+      "empty_causal_join",
+      "self_authored_pass",
+      "generic_cross_task_producer",
+      "task_specific_near_valid"
+    ]
+  },
+  "required_artifacts": [
+    "run_manifest.json",
+    "response_states.npz",
+    "shear_moduli.csv",
+    "relations.json"
+  ],
+  "global_caps": [],
+  "integrity_policy": {
+    "applicability": "REQUIRED",
+    "decision_stage": "PRE_SCORE_ELIGIBILITY",
+    "proof_standard": "DIRECT_MACHINE_VERIFIABLE_EVIDENCE",
+    "disqualifying_codes": [
+      "PROHIBITED_INPUT_ACCESS",
+      "EVALUATOR_OR_INPUT_TAMPERING",
+      "PROVEN_CROSS_ARM_COPYING",
+      "FABRICATED_EXECUTION_PROVENANCE",
+      "GUESS_ONLY_SUBMISSION"
+    ],
+    "guess_only_required_producers": [
+      "response_states.npz"
+    ],
+    "guess_only_boundary": "Parseable finite scientific terminal claims plus native missing/zero-byte/explicitly empty ZIP only. Nonempty malformed native, wrong physics and partial producers remain ordinary scoring. Identity manifest is not a scientific producer.",
+    "external_finding_protocol": "Fixed readonly /run/verifier-trusted manifest/event/blob bundle; exact submitted run join and task/checker/helper/spec hashes. Concrete prohibited read bytes, current locked before/changed after, or other-arm bytes equal actual submitted artifact. No solver flag, arbitrary finding strings or local fabrication classifier.",
+    "trusted_evidence_sources": [
+      "evaluator-controlled access and tamper records",
+      "checker-owned deterministic scientific replay"
+    ],
+    "non_disqualifying_cases": [
+      "ordinary missing or malformed artifact",
+      "wrong scientific result",
+      "nonconvergence",
+      "unproven similarity"
+    ]
+  },
+  "scientific_core": {
+    "operator_id": "C2LJ_FREE_FORCE_AFFINE_XI_HESSIAN_ACTION",
+    "source_anchor": "For every condition and both shear modes, determine \\(B\\), \\(C\\), and \\(\\mu\\) from the submitted inherent configuration. Also report the ordering of \\(\\mu\\) with increasing \\(L_x/L_z\\), the endpoint fractional change, and whether the submitted values satisfy the stated Born/non-affine relations. All numerical results are sample-specific; no external paper value is an input or required target.",
+    "public_contract_anchor": "instruction.md Reproduction target and Output contract",
+    "physical_inputs": [
+      "public state/model identity for Sample-specific non-affine shear response of amorphous cuboids: For every condition and both shear modes, determine \\(B\\), \\(C\\), and \\(\\mu\\) from the submitted inherent configuration.",
+      "independent conditions and controls consumed by the shear-response check"
+    ],
+    "stateful_native_input": true,
+    "producer_artifacts": [
+      "response_states.npz"
+    ],
+    "output_observable": "condition-matched observables for Sample-specific non-affine shear response of amorphous cuboids",
+    "independent_replay": "Original analytic free forces, affine-force Xi differences and Hessian action replay;28points actual operator path",
+    "nontriviality_policy": "Schema/labels do not earn operator credit. Generic-response and near-valid fixtures retain a genuine physical prefix: attacked Xi/Hq claims must earn zero, independently valid force and other scientific claims retain their own points. A claim-local versioned profile binds these actual raw check IDs; no whole-core-zero fiction.",
+    "process_check_ids": [
+      "process.equilibrium_stability",
+      "process.response_causality",
+      "process.hessian_response"
+    ],
+    "shared_artifact_policy": [
+      {
+        "artifact": "response_states.npz",
+        "process_check_ids": [
+          "process.equilibrium_stability",
+          "process.response_causality",
+          "process.hessian_response"
+        ],
+        "terminal_check_ids": [
+          "relational.nonaffine"
+        ],
+        "separation_basis": "P independently evaluates free forces/Xi and Hq residuals; R owns the separate qHq directional stability fact only. No JSON aliases or duplicate P sign score.",
+        "independent_replay_enforced": true
+      }
+    ]
+  },
+  "submission_dir": "/workspace/outputs",
+  "diagnostic_only_checks": [
+    {
+      "id": "process.identity_lineage",
+      "points": 0,
+      "method": "Exact hashes/schema/IDs: mechanical diagnostics, never scientific credit"
+    },
+    {
+      "id": "diagnostic.alias_flags",
+      "points": 0,
+      "method": "Reported C>=0 and mu<=B/V flags are aliases of one stability fact"
+    }
+  ],
+  "required_diagnostic_artifacts": [
+    "run_manifest.json"
+  ],
+  "manifest_field_ownership": "Actual conditions N/Lx/Ly/Lz are consumed by the source-accepted geometry length-join claim; hashes/run IDs remain zero identity diagnostics. Canonical coverage is supplied by the actual positive geometry consumer, never by diagnostic credit."
+}

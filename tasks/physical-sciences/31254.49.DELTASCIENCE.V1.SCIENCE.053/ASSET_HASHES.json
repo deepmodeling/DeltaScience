@@ -1,0 +1,81 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 883,
+      "sha256": "4a4424c1120a21eaf21303ca390f0c47f54edd15a67204f46d86d46450ebd3b4"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 795,
+      "sha256": "8f1b5320e95415c3b0a13855344d7e9856565786da14ed320b080c83d1e75950"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 129,
+      "sha256": "41a6bc4bfabd7db6b5278b175eb546d8ec6252a745ca22f40a595db69f58417f"
+    },
+    {
+      "path": "environment/pseudo/README.md",
+      "bytes": 776,
+      "sha256": "4283bb4a68d33ac933d1fd0683e6a10f379642f616e950a555228ba6872830a6"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 24389,
+      "sha256": "abdeeee0a236c658df2430086060b58ba1f6560995624c094a1fdc04a87204a7"
+    },
+    {
+      "path": "scoring.json",
+      "bytes": 232,
+      "sha256": "04476b45e1db2adb2bfb5f6b8b78d806126508ab2c6d179514be14af4b2bd1c4"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 1976,
+      "sha256": "f12fb6ed2a285b243a3f177468509bb7d5b1abd4749207dab947efef82843482"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 175,
+      "sha256": "787254e130cfef4009e2f56de48a7e99d940acebbdb965e287ada9953432fbeb"
+    },
+    {
+      "path": "tests/binary_reward.py",
+      "bytes": 4246,
+      "sha256": "cc1f089e0b02c06974c533b6e30a8702210e1333fde41843157ecb8bde40a69a"
+    },
+    {
+      "path": "tests/checker.py",
+      "bytes": 69125,
+      "sha256": "02a610b53b1ce4d683f73fc114757e031bc65aa1287f5cf6ebe9f60120593240"
+    },
+    {
+      "path": "tests/geometry.py",
+      "bytes": 5855,
+      "sha256": "c190a4ad881c8d865b88477acff11924278ebdbf81fda20792ca26ec710763a5"
+    },
+    {
+      "path": "tests/grading_spec.json",
+      "bytes": 21176,
+      "sha256": "25ccdd673caf206542937cc4d9cb3b821e2a737f25717f4791d0a2be54bab64b"
+    },
+    {
+      "path": "tests/pass_rule.json",
+      "bytes": 347,
+      "sha256": "132494f0fa89d9156f4d3fd370a3f43797710a4378ddb1019ac7979672e851aa"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 2009,
+      "sha256": "0bb418c6944b1bb94095b6de7eff8e6e36eddce0ee4f94ccd847bbe416b4ff6c"
+    },
+    {
+      "path": "tests/write_ctrf.py",
+      "bytes": 4176,
+      "sha256": "44415ff9de1688a62122ea21b64d1ee1a3bd12aa708de39456c4f6c6803b2644"
+    }
+  ]
+}

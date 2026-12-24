@@ -1,0 +1,131 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2597,
+      "sha256": "f1ca17e33cd9ca46b8eb0c5e26b77ce087b0dfb615e3887006e73bbf8d9fe22f"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 2198,
+      "sha256": "f2052657c4fb212cad7493823e79a5db0dc8e6012a4734beb4d6375954225bca"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 122,
+      "sha256": "ad1581f84d2e0986e5a3bb8102c4c2ca1521d8a4da3560ba174287002db63ff0"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 2297,
+      "sha256": "939b4490c4a9fc42a0814574ed9a58e87d40ac34383155bbc4881960081a7d9f"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 2468,
+      "sha256": "78badcf2ca1fcb288168921195c73e27b14d1db1449ad71ab02a17a89b36c94c"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 805,
+      "sha256": "580f95df486c0407508a00ea9ab8fcfd741a168245903ca84af11968abd6cf3a"
+    },
+    {
+      "path": "tests/bcl_selectivity_rubric.py",
+      "bytes": 44332,
+      "sha256": "6e12d931857bc36f995e734ad9a39485b7e02dec3b157f9dc614a0bc4c594397"
+    },
+    {
+      "path": "tests/build-requirements.in",
+      "bytes": 78,
+      "sha256": "e0694ec47cb067692d0a8a412885cfe8cbcc780e3712f721e28c4389d5487e4d"
+    },
+    {
+      "path": "tests/build-requirements.lock",
+      "bytes": 9088,
+      "sha256": "aac9340f76597d2929e47f0bb8d98f916bb1e843e00c79e8b1ae75ce3ffa60f1"
+    },
+    {
+      "path": "tests/receptor/bcl2_6o0k_chainA.pdbqt",
+      "bytes": 114880,
+      "sha256": "7ae327a28bde66fe2f40afd3b858c03b287796c3a5b8d2f2aaa890adaf189ce4"
+    },
+    {
+      "path": "tests/receptor/bcl2_6o0k_chainA_protein.pdb",
+      "bytes": 95266,
+      "sha256": "ff08dbaaaffe084bad6927bdf55817bd23b4a05177ca4d47e1f62db443e2d0dc"
+    },
+    {
+      "path": "tests/receptor/bclxl_4qvx_chainA.pdbqt",
+      "bytes": 106880,
+      "sha256": "69ece41464cdb20a1f0e30e70c4ebad66f7b5cc5411dfa574610d7e3fde04e00"
+    },
+    {
+      "path": "tests/receptor/bclxl_4qvx_chainA_protein.pdb",
+      "bytes": 88624,
+      "sha256": "3dda9ab091438e5b938545c194c37e03270575ed4a638b4c3626a56445300fee"
+    },
+    {
+      "path": "tests/receptor/literature_controls.json",
+      "bytes": 4503,
+      "sha256": "2dde258554f1b16cbf504a0a4de15ab800967659d3b1003bf0b3c3c8622ce685"
+    },
+    {
+      "path": "tests/receptor/protocol.json",
+      "bytes": 32514,
+      "sha256": "a7757e56ed0125ba92a2c7a2f3043a1a4af0aeed0b0f00d23a397160f4a744f7"
+    },
+    {
+      "path": "tests/receptor/site_reference_a1155463_4qvx_chainA.sdf",
+      "bytes": 4360,
+      "sha256": "3a50bfa23815c11ff6fd8d59bad9c1c0f570620bf03378e4209e97d85b41b255"
+    },
+    {
+      "path": "tests/receptor/site_reference_venetoclax_6o0k_chainA.sdf",
+      "bytes": 5566,
+      "sha256": "13e59af9eb1aa028ae8209597124fa8bbb2632ae10e7c4b161d1f9cce8df7615"
+    },
+    {
+      "path": "tests/receptor/structure_provenance.md",
+      "bytes": 2888,
+      "sha256": "d49c56b038fbf108ebc4afc6040c49c70d516a8bd9dc55c89ce30debb95bc07b"
+    },
+    {
+      "path": "tests/receptor/task_spec.md",
+      "bytes": 8125,
+      "sha256": "2c27b012755b772866eb50602415faea371bcc193c5451e9df5982c6d173d7f5"
+    },
+    {
+      "path": "tests/requirements.in",
+      "bytes": 120,
+      "sha256": "df415b5f352586d2a5aec86a93af71d141d92064ee7e8eab4b44fc4154aeb0a2"
+    },
+    {
+      "path": "tests/requirements.lock",
+      "bytes": 29132,
+      "sha256": "5a5acccd31fc5b0eda8f47702b7524b3a416c655b43fce5e7d90676081297be0"
+    },
+    {
+      "path": "tests/runtime-base.Dockerfile",
+      "bytes": 3683,
+      "sha256": "124ddfeab54e13382cc31c1bc90f5693877cd12555166ff971f298663a2428f1"
+    },
+    {
+      "path": "tests/runtime-requirements.lock",
+      "bytes": 29132,
+      "sha256": "5a5acccd31fc5b0eda8f47702b7524b3a416c655b43fce5e7d90676081297be0"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 1853,
+      "sha256": "42034eff4628080e39af3bb4b375c9803e8d6bc5c8083ed480dbe7a84fc97c32"
+    },
+    {
+      "path": "tests/test_submission.py",
+      "bytes": 1353,
+      "sha256": "155b7e5ad19ae396ec1199c21c75f15e271b85db14937e50653a3befe43f37e6"
+    }
+  ]
+}

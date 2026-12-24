@@ -1,0 +1,125 @@
+{
+  "answer_json": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "n_regions",
+      "n_samples",
+      "missing_percentage_cells",
+      "complete_regions_per_manipulation",
+      "repeat_consistent_regions_per_manipulation",
+      "mean_only_reciprocal_count",
+      "repeat_consistent_reciprocal_count",
+      "screen_overlap",
+      "reciprocal_chromosome_counts",
+      "autosomal_reciprocal_count",
+      "coverage_counts_available",
+      "original_DMR_FDR_reproducible",
+      "cross_assay_pairing_established",
+      "sex_recorded"
+    ],
+    "properties": {
+      "n_regions": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "n_samples": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "missing_percentage_cells": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "complete_regions_per_manipulation": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "repeat_consistent_regions_per_manipulation": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "mean_only_reciprocal_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "repeat_consistent_reciprocal_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "screen_overlap": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "reciprocal_chromosome_counts": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "autosomal_reciprocal_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "coverage_counts_available": {
+        "type": "boolean"
+      },
+      "original_DMR_FDR_reproducible": {
+        "type": "boolean"
+      },
+      "cross_assay_pairing_established": {
+        "type": "boolean"
+      },
+      "sex_recorded": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "tabular_files": {
+    "reciprocal_regions.tsv": {
+      "key": [
+        "row_index"
+      ],
+      "columns": [
+        "row_index",
+        "Probe",
+        "Chromosome",
+        "Start",
+        "End",
+        "VP64_lower",
+        "VP64_upper",
+        "SID4X_lower",
+        "SID4X_upper",
+        "min_margin"
+      ],
+      "rows": "all repeat-consistent reciprocal regions in defined rank order"
+    },
+    "autosomal_regions.tsv": {
+      "key": [
+        "row_index"
+      ],
+      "columns": [
+        "row_index",
+        "Probe",
+        "Chromosome",
+        "Start",
+        "End",
+        "VP64_lower",
+        "VP64_upper",
+        "SID4X_lower",
+        "SID4X_upper",
+        "min_margin"
+      ],
+      "rows": "chromosome 1–19 subset in defined rank order"
+    }
+  },
+  "serialization": "UTF-8; unique JSON keys and table headers; no NaN or infinity; integer counts cannot be booleans; missing numeric values are JSON null or TSV NA as specified."
+}

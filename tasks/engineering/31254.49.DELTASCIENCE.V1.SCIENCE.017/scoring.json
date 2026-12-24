@@ -1,0 +1,9 @@
+{
+  "raw_artifact": "reward.json",
+  "raw_field": "score",
+  "raw_scale": "0–1",
+  "reward_divisor": 1,
+  "reward_mode": "continuous",
+  "legacy_binary_rule": "score ≥ 0.999999",
+  "id": "31254.49.DELTASCIENCE.V1.SCIENCE.017"
+}

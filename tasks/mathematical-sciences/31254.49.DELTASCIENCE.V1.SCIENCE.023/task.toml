@@ -1,0 +1,53 @@
+schema_version = "1.4"
+artifacts = [ "/app/outputs",]
+
+[task]
+name = "deltascience/31254.49.DELTASCIENCE.V1.SCIENCE.023"
+description = "Implement the deep BSDE method and reproduce the 100-dimensional Black-Scholes-with-default-risk, HJB and Allen-Cahn solutions, an architecture-depth study and an HJB control-strength sweep (Han, Jentzen & E, PNAS 2018)."
+keywords = [ "deep-bsde", "high-dimensional-pde", "backward-sde", "neural-networks", "scientific-machine-learning",]
+[[task.authors]]
+name = "DeltaScience"
+
+[metadata]
+domain = "mathematical-sciences"
+field = "applied-mathematics"
+subfield = "numerical-pdes"
+tags = [ "deep-bsde", "semilinear-parabolic-pde", "hamilton-jacobi-bellman", "allen-cahn", "black-scholes", "pytorch",]
+cstr = "31254.49.DELTASCIENCE.V1.SCIENCE.023"
+anzsrc_primary = "mathematical-sciences"
+anzsrc_divisions = [ "49 Mathematical Sciences", "46 Information and Computing Sciences",]
+anzsrc_codes = [ "4901", "4903", "4611",]
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 24000.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 16
+memory_mb = 32768
+storage_mb = 16384
+gpus = 0
+network_mode = "public"
+docker_image = "registry.dp.tech/public/pkscience-science-023-agent@sha256:d2cd6585bcefb066c7f8ada2931951aa75a29cda1c1db7d7f95b14b9627face4"
+workdir = "/app"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 8192
+storage_mb = 2048
+workdir = "/app"
+
+[environment.env]
+PATH = "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+LANG = "C.UTF-8"
+PYTHON_VERSION = "3.12.16"
+
+[verifier.environment.env]
+PATH = "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+LANG = "C.UTF-8"
+PYTHON_VERSION = "3.12.16"

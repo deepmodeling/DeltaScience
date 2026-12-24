@@ -1,0 +1,48 @@
+schema_version = "1.4"
+artifacts = [ "/workspace/outputs/dft_shieldings.json", "/workspace/outputs/species_distribution.csv",]
+
+[task]
+name = "deltascience/31254.49.DELTASCIENCE.V1.LKM.0006"
+description = "DFT-GIAO 15N NMR Chemical Shifts and Equilibrium Species Distribution Modeling"
+keywords = [ "computational chemistry", "paper-reproduction", "chemistry",]
+[[task.authors]]
+name = "DeltaScience"
+
+[metadata]
+domain = "physical-sciences"
+field = "chemistry"
+subfield = "computational-chemistry"
+tags = [ "computational chemistry", "paper-reproduction",]
+cstr = "31254.49.DELTASCIENCE.V1.LKM.0006"
+anzsrc_primary = "chemical-sciences"
+anzsrc_divisions = [ "34 Chemical Sciences",]
+anzsrc_codes = [ "3406", "3407",]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+workdir = "/workspace"
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 4096
+storage_mb = 20480
+gpus = 0
+network_mode = "public"
+
+[verifier.environment]
+network_mode = "no-network"
+workdir = "/tests"
+
+[environment.env]
+PATH = "/root/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+DEBIAN_FRONTEND = "noninteractive"
+
+[verifier.environment.env]
+PATH = "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+LANG = "C.UTF-8"
+PYTHON_VERSION = "3.11.18"

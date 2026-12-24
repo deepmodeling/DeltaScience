@@ -1,0 +1,39 @@
+schema_version = "1.4"
+artifacts = [ "/workspace/output",]
+
+[task]
+name = "deltascience/31254.49.DELTASCIENCE.V1.Q04"
+description = "Evaluate replicate stability of reciprocal methylation effects across Tet1 isoforms."
+[[task.authors]]
+name = "DeltaScience"
+
+[metadata]
+domain = "life-sciences"
+cstr = "31254.49.DELTASCIENCE.V1.Q04"
+anzsrc_primary = "biological-sciences"
+anzsrc_divisions = [ "31 Biological Sciences",]
+anzsrc_codes = [ "3102", "3105",]
+field = "biology"
+subfield = "epigenomics"
+
+[agent]
+timeout_sec = 7200
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 3600
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+network_mode = "public"
+workdir = "/workspace/public"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 8192
+storage_mb = 20480
+build_timeout_sec = 1800

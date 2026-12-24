@@ -1,0 +1,43 @@
+schema_version = "1.4"
+[[artifacts]]
+source = "/workspace/outputs"
+destination = "outputs"
+
+[task]
+name = "deltascience/31254.49.DELTASCIENCE.V1.CWQ.3"
+description = "Sample-specific non-affine shear response of amorphous cuboids"
+[[task.authors]]
+name = "DeltaScience"
+
+[agent]
+timeout_sec = 57600
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+
+[environment]
+build_timeout_sec = 1800
+workdir = "/workspace"
+cpus = 4
+memory_mb = 8192
+gpus = 0
+network_mode = "public"
+
+[metadata]
+reward_path = "/logs/verifier/reward.json"
+cstr = "31254.49.DELTASCIENCE.V1.CWQ.3"
+anzsrc_primary = "engineering"
+anzsrc_divisions = [ "40 Engineering", "51 Physical Sciences",]
+anzsrc_codes = [ "4016", "5104",]
+domain = "physical-sciences"
+field = "materials-science"
+subfield = "computational-materials-science"
+
+[environment.env]
+PATH = "/opt/cwq3-runtime/bin:/opt/mamba/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+DEBIAN_FRONTEND = "noninteractive"
+PYTHONUNBUFFERED = "1"
+PIP_DISABLE_PIP_VERSION_CHECK = "1"
+PYTHONDONTWRITEBYTECODE = "1"
+PYTHON_BIN = "/opt/cwq3-runtime/bin/python3"

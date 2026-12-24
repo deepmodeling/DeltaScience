@@ -1,0 +1,441 @@
+{
+  "answer_json": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "source_proteins",
+      "plexes",
+      "nonbridge_channels",
+      "bridge_channels",
+      "shared_R_C_finite_cells",
+      "max_shared_R_C_abs_difference",
+      "bridge_blocked_protein_plex_rows",
+      "additional_C_cells",
+      "max_global_vs_within_difference",
+      "global_vs_within_changed_cells",
+      "between_plex_means_preserved",
+      "missing_bridge_destroys_all_within_plex_contrasts",
+      "absolute_cross_plex_calibration_validated",
+      "paper_loading_operator_exactly_reproduced",
+      "bridge_term_survives_final_centering",
+      "C_imputes_missing_bridge",
+      "C_is_experimental_bridge_recovery",
+      "tissue_main_eligible_proteins",
+      "tissue_C_vs_R_changed_genes",
+      "pooled_C_vs_equal_plex_changed_genes",
+      "channel_weighted_vs_equal_plex_changed_genes",
+      "top50_overlap_pooled_C",
+      "top50_overlap_channel_weighted",
+      "eligible_any_LOO_direction_change",
+      "top50_exits_top50_in_any_LOO",
+      "pooled_E_gauge_changed_genes",
+      "tissue_contrast_is_causal_population_effect",
+      "LOO_views_are_independent_validation",
+      "gauge_is_raw_acquisition_calibration"
+    ],
+    "properties": {
+      "source_proteins": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "plexes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "nonbridge_channels": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "bridge_channels": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "shared_R_C_finite_cells": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "max_shared_R_C_abs_difference": {
+        "type": "number"
+      },
+      "bridge_blocked_protein_plex_rows": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "additional_C_cells": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "max_global_vs_within_difference": {
+        "type": "number"
+      },
+      "global_vs_within_changed_cells": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "between_plex_means_preserved": {
+        "type": "boolean"
+      },
+      "missing_bridge_destroys_all_within_plex_contrasts": {
+        "type": "boolean"
+      },
+      "absolute_cross_plex_calibration_validated": {
+        "type": "boolean"
+      },
+      "paper_loading_operator_exactly_reproduced": {
+        "type": "boolean"
+      },
+      "bridge_term_survives_final_centering": {
+        "type": "boolean"
+      },
+      "C_imputes_missing_bridge": {
+        "type": "boolean"
+      },
+      "C_is_experimental_bridge_recovery": {
+        "type": "boolean"
+      },
+      "tissue_main_eligible_proteins": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "tissue_C_vs_R_changed_genes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "pooled_C_vs_equal_plex_changed_genes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "channel_weighted_vs_equal_plex_changed_genes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "top50_overlap_pooled_C": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "top50_overlap_channel_weighted": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "eligible_any_LOO_direction_change": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "top50_exits_top50_in_any_LOO": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "pooled_E_gauge_changed_genes": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "tissue_contrast_is_causal_population_effect": {
+        "type": "boolean"
+      },
+      "LOO_views_are_independent_validation": {
+        "type": "boolean"
+      },
+      "gauge_is_raw_acquisition_calibration": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  },
+  "tabular_files": {
+    "channel_medians.tsv": {
+      "key": [
+        "source_header"
+      ],
+      "columns": [
+        "source_header",
+        "plex",
+        "role",
+        "positive_count",
+        "zero_count",
+        "missing_count",
+        "median_positive_log2",
+        "plex_median_of_medians",
+        "status",
+        "reason"
+      ],
+      "rows": "all420 signal channels",
+      "types": {
+        "source_header": "string",
+        "plex": "string",
+        "role": "string",
+        "positive_count": "integer",
+        "zero_count": "integer",
+        "missing_count": "integer",
+        "median_positive_log2": "number",
+        "plex_median_of_medians": "number",
+        "status": "string",
+        "reason": "string"
+      },
+      "nullable": [
+        "median_positive_log2",
+        "plex_median_of_medians"
+      ]
+    },
+    "protein_plex_support.tsv": {
+      "key": [
+        "Protein.Id",
+        "plex"
+      ],
+      "columns": [
+        "Protein.Id",
+        "plex",
+        "positive_nonbridge_n",
+        "bridge_positive",
+        "R_finite_n",
+        "C_finite_n",
+        "additional_C_cells",
+        "max_shared_R_C_abs_difference",
+        "status",
+        "reason"
+      ],
+      "rows": "all proteins\u00d742 plexes",
+      "types": {
+        "Protein.Id": "string",
+        "plex": "string",
+        "positive_nonbridge_n": "integer",
+        "bridge_positive": "boolean",
+        "R_finite_n": "integer",
+        "C_finite_n": "integer",
+        "additional_C_cells": "integer",
+        "max_shared_R_C_abs_difference": "number",
+        "status": "string",
+        "reason": "string"
+      },
+      "nullable": [
+        "max_shared_R_C_abs_difference"
+      ]
+    },
+    "relative_views.tsv": {
+      "key": [
+        "Protein.Id",
+        "source_header"
+      ],
+      "columns": [
+        "Protein.Id",
+        "source_header",
+        "plex",
+        "view_R",
+        "view_C",
+        "diagnostic_global_centered"
+      ],
+      "rows": "all proteins\u00d7378 nonbridge source columns; explicit NA retained"
+    },
+    "plex_summary.tsv": {
+      "key": [
+        "plex"
+      ],
+      "columns": [
+        "plex",
+        "missing_bridge_protein_rows",
+        "bridge_blocked_profile_rows",
+        "additional_C_cells",
+        "shared_R_C_cells",
+        "max_shared_R_C_abs_difference"
+      ],
+      "rows": "all42 plexes",
+      "types": {
+        "plex": "string",
+        "missing_bridge_protein_rows": "integer",
+        "bridge_blocked_profile_rows": "integer",
+        "additional_C_cells": "integer",
+        "shared_R_C_cells": "integer",
+        "max_shared_R_C_abs_difference": "number"
+      },
+      "nullable": [
+        "max_shared_R_C_abs_difference"
+      ]
+    },
+    "channel_assignment.tsv": {
+      "key": [
+        "source_header"
+      ],
+      "columns": [
+        "source_header",
+        "plex",
+        "CCLE_code",
+        "tissue",
+        "TMT_label"
+      ],
+      "types": {
+        "source_header": "string",
+        "plex": "string",
+        "CCLE_code": "string",
+        "tissue": "string",
+        "TMT_label": "string"
+      },
+      "nullable": [],
+      "rows": "complete source universe, except up to50 eligible prioritized proteins in tissue_priorities"
+    },
+    "protein_plex_contrasts.tsv": {
+      "key": [
+        "Protein.Id",
+        "plex"
+      ],
+      "columns": [
+        "Protein.Id",
+        "plex",
+        "n_Breast_positive",
+        "n_Lung_positive",
+        "bridge_positive",
+        "C_contrast_available",
+        "R_contrast_available",
+        "Breast_minus_Lung_C",
+        "Breast_minus_Lung_R",
+        "shared_R_C_abs_difference"
+      ],
+      "types": {
+        "Protein.Id": "string",
+        "plex": "string",
+        "n_Breast_positive": "integer",
+        "n_Lung_positive": "integer",
+        "bridge_positive": "boolean",
+        "C_contrast_available": "boolean",
+        "R_contrast_available": "boolean",
+        "Breast_minus_Lung_C": "number",
+        "Breast_minus_Lung_R": "number",
+        "shared_R_C_abs_difference": "number"
+      },
+      "nullable": [
+        "Breast_minus_Lung_C",
+        "Breast_minus_Lung_R",
+        "shared_R_C_abs_difference"
+      ],
+      "rows": "complete source universe, except up to50 eligible prioritized proteins in tissue_priorities"
+    },
+    "protein_tissue_summary.tsv": {
+      "key": [
+        "Protein.Id"
+      ],
+      "columns": [
+        "Protein.Id",
+        "n_C_plex",
+        "n_R_plex",
+        "n_C_added_plex",
+        "eligible_main",
+        "equal_plex_C",
+        "equal_plex_R",
+        "shared_support_C",
+        "C_vs_R_support_difference",
+        "pooled_C",
+        "channel_weighted_C",
+        "SD_C_plex",
+        "direction_C",
+        "LOO_min_C",
+        "LOO_max_C",
+        "max_abs_LOO_change",
+        "LOO_direction_changes",
+        "max_shared_tissue_R_C_abs_difference",
+        "pooled_E",
+        "shifted_pooled_E",
+        "gauge_pooled_change",
+        "gauge_shift_coefficient",
+        "gauge_max_R_center_difference",
+        "gauge_max_C_center_difference"
+      ],
+      "types": {
+        "Protein.Id": "string",
+        "n_C_plex": "integer",
+        "n_R_plex": "integer",
+        "n_C_added_plex": "integer",
+        "eligible_main": "boolean",
+        "equal_plex_C": "number",
+        "equal_plex_R": "number",
+        "shared_support_C": "number",
+        "C_vs_R_support_difference": "number",
+        "pooled_C": "number",
+        "channel_weighted_C": "number",
+        "SD_C_plex": "number",
+        "direction_C": "integer",
+        "LOO_min_C": "number",
+        "LOO_max_C": "number",
+        "max_abs_LOO_change": "number",
+        "LOO_direction_changes": "integer",
+        "max_shared_tissue_R_C_abs_difference": "number",
+        "pooled_E": "number",
+        "shifted_pooled_E": "number",
+        "gauge_pooled_change": "number",
+        "gauge_shift_coefficient": "number",
+        "gauge_max_R_center_difference": "number",
+        "gauge_max_C_center_difference": "number"
+      },
+      "nullable": [
+        "equal_plex_C",
+        "equal_plex_R",
+        "shared_support_C",
+        "C_vs_R_support_difference",
+        "pooled_C",
+        "channel_weighted_C",
+        "SD_C_plex",
+        "LOO_min_C",
+        "LOO_max_C",
+        "max_abs_LOO_change",
+        "max_shared_tissue_R_C_abs_difference",
+        "pooled_E",
+        "shifted_pooled_E",
+        "gauge_pooled_change",
+        "gauge_shift_coefficient",
+        "gauge_max_R_center_difference",
+        "gauge_max_C_center_difference",
+        "direction_C",
+        "LOO_direction_changes"
+      ],
+      "rows": "complete source universe, except up to50 eligible prioritized proteins in tissue_priorities"
+    },
+    "tissue_priorities.tsv": {
+      "key": [
+        "Protein.Id"
+      ],
+      "columns": [
+        "rank",
+        "Protein.Id",
+        "rank_score",
+        "equal_plex_C",
+        "equal_plex_R",
+        "pooled_C",
+        "channel_weighted_C",
+        "n_C_plex",
+        "n_R_plex",
+        "direction_C",
+        "LOO_min_rank",
+        "LOO_max_rank",
+        "top50_LOO_views",
+        "LOO_min_C",
+        "LOO_max_C",
+        "max_abs_LOO_change",
+        "LOO_direction_changes"
+      ],
+      "types": {
+        "rank": "integer",
+        "Protein.Id": "string",
+        "rank_score": "number",
+        "equal_plex_C": "number",
+        "equal_plex_R": "number",
+        "pooled_C": "number",
+        "channel_weighted_C": "number",
+        "n_C_plex": "integer",
+        "n_R_plex": "integer",
+        "direction_C": "integer",
+        "LOO_min_rank": "integer",
+        "LOO_max_rank": "integer",
+        "top50_LOO_views": "integer",
+        "LOO_min_C": "number",
+        "LOO_max_C": "number",
+        "max_abs_LOO_change": "number",
+        "LOO_direction_changes": "integer"
+      },
+      "nullable": [
+        "equal_plex_R"
+      ],
+      "rows": "complete source universe, except up to50 eligible prioritized proteins in tissue_priorities"
+    }
+  },
+  "serialization": "UTF-8; duplicate JSON keys/table headers invalid; finite numbers only; counts cannot be booleans; unavailable numeric fields use JSON null or TSV NA; preserve exact source feature/sample keys.",
+  "large_table_compression": {
+    "relative_views.tsv": "Either plain relative_views.tsv or gzip-compressed relative_views.tsv.gz, exactly one. Same complete columns/keys and numerical values. Row order is unscored; every protein/source-channel combination, including missing values, is required."
+  }
+}

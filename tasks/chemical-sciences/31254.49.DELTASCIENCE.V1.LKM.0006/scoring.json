@@ -1,0 +1,10 @@
+{
+  "raw_artifact": "breakdown.json",
+  "raw_field": "_total",
+  "raw_scale": "0–1",
+  "reward_divisor": 1,
+  "validity_gates": "native validity checks retained",
+  "reward_mode": "continuous",
+  "legacy_binary_rule": "_total ≥ 0.6 and required gates pass",
+  "id": "31254.49.DELTASCIENCE.V1.LKM.0006"
+}

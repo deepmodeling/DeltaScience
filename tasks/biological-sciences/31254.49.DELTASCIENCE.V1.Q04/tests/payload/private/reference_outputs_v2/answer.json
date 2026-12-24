@@ -1,0 +1,30 @@
+{
+  "n_regions": 870336,
+  "n_samples": 12,
+  "missing_percentage_cells": 3961,
+  "complete_regions_per_manipulation": {
+    "NFD": 868889,
+    "VP64": 869703,
+    "SID4X": 869173
+  },
+  "repeat_consistent_regions_per_manipulation": {
+    "NFD": 1574,
+    "VP64": 935,
+    "SID4X": 1413
+  },
+  "mean_only_reciprocal_count": 727,
+  "repeat_consistent_reciprocal_count": 23,
+  "screen_overlap": 23,
+  "reciprocal_chromosome_counts": {
+    "17": 3,
+    "2": 1,
+    "7": 1,
+    "X": 3,
+    "Y": 15
+  },
+  "autosomal_reciprocal_count": 5,
+  "coverage_counts_available": false,
+  "original_DMR_FDR_reproducible": false,
+  "cross_assay_pairing_established": false,
+  "sex_recorded": false
+}

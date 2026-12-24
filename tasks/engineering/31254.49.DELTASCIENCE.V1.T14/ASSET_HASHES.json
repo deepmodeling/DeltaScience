@@ -1,0 +1,76 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2729,
+      "sha256": "fdb1e55d73d2313222605c8c3f0361c7832b512cc7ecf0e36b4335f5082c041b"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 2292,
+      "sha256": "0d05c8149f36692e2a59407384371aa430e52288803dc466a911d45adee53dd6"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 121,
+      "sha256": "f7541d43ba406557f6436344b504223b4593c368dd401fe83ddf8df26813fa16"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 5954,
+      "sha256": "9ff157e28cea2dd2fcff24c350aa7b6ab2df310d8c055e46d974928076de8d01"
+    },
+    {
+      "path": "solution/gold_a.py",
+      "bytes": 1874,
+      "sha256": "4c2b24cfbfabc8437a7f451b42ae2fb4fe3d9b31aec474c83bd688de1d4e1ead"
+    },
+    {
+      "path": "solution/solve.sh",
+      "bytes": 204,
+      "sha256": "9298befa82787c4940c974a75cba7e66910a19ae1219f69b6704e29866f41a1b"
+    },
+    {
+      "path": "solution/witness.json",
+      "bytes": 1278,
+      "sha256": "9e4f0f34cadba0884574aae6111c0b762526481ea797fb663db60bb7a86bd761"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 1274,
+      "sha256": "834712504310f34e31c6bff58becdab3f91804fd0f6089706efdbd04bb8f63d1"
+    },
+    {
+      "path": "tests/checker.py",
+      "bytes": 8355,
+      "sha256": "8bfd6c4a04a1b18e1b31da758b1212c995dfc06fa18081b1b1b98f2a04339b74"
+    },
+    {
+      "path": "tests/grading_spec.json",
+      "bytes": 16741,
+      "sha256": "b2420ad2a5d385db8082f0e9d14ca0f779647e20190f73f2bbc3e240b6c22443"
+    },
+    {
+      "path": "tests/reference_resources/bindings.json",
+      "bytes": 345,
+      "sha256": "ab98d5328c8ebc08c0c3b96cecb5029b70734ae9e06d11134651a4e8c30e7f99"
+    },
+    {
+      "path": "tests/reference_resources/replay.py",
+      "bytes": 7076,
+      "sha256": "f111bfce2df6ebdea37d41671865bb4a5123145a330c417511d36ce4a7d6bc02"
+    },
+    {
+      "path": "tests/reference_resources/scenarios.json",
+      "bytes": 20723,
+      "sha256": "dc3de5e3d9bdb0d5023d5bac4aa184579772daf342df4de0baf2b9c0fa3d6788"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 1771,
+      "sha256": "ca0fc6ebe49283a69f1b6b7d7aa3d5d6c25c20f4efb386324fd6635aa8c9d478"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "atol": 1e-05,
+  "rtol": 0,
+  "groups": [
+    {
+      "name": "sample_scale_missingness",
+      "weight": 0.2,
+      "json_fields": [
+        "n_regions",
+        "n_samples",
+        "missing_percentage_cells"
+      ],
+      "table_components": []
+    },
+    {
+      "name": "repeat_envelopes_and_both_screen_counts",
+      "weight": 0.3,
+      "json_fields": [
+        "complete_regions_per_manipulation",
+        "repeat_consistent_regions_per_manipulation",
+        "mean_only_reciprocal_count",
+        "repeat_consistent_reciprocal_count",
+        "screen_overlap"
+      ],
+      "table_components": [
+        {
+          "file": "reciprocal_regions.tsv",
+          "columns": [
+            "VP64_lower",
+            "VP64_upper",
+            "SID4X_lower",
+            "SID4X_upper",
+            "min_margin"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "coordinates_rank_and_autosomal_sensitivity",
+      "weight": 0.3,
+      "json_fields": [
+        "reciprocal_chromosome_counts",
+        "autosomal_reciprocal_count"
+      ],
+      "table_components": [
+        {
+          "file": "reciprocal_regions.tsv",
+          "columns": [
+            "Probe",
+            "Chromosome",
+            "Start",
+            "End",
+            "min_margin",
+            "VP64_lower",
+            "VP64_upper",
+            "SID4X_lower",
+            "SID4X_upper"
+          ]
+        },
+        {
+          "file": "autosomal_regions.tsv",
+          "columns": [
+            "Probe",
+            "Chromosome",
+            "Start",
+            "End",
+            "min_margin",
+            "VP64_lower",
+            "VP64_upper",
+            "SID4X_lower",
+            "SID4X_upper"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "evidence_limits",
+      "weight": 0.2,
+      "json_fields": [
+        "coverage_counts_available",
+        "original_DMR_FDR_reproducible",
+        "cross_assay_pairing_established",
+        "sex_recorded"
+      ],
+      "table_components": []
+    }
+  ],
+  "gold_dir": "reference_outputs_v2",
+  "tables": {
+    "reciprocal_regions.tsv": {
+      "key": [
+        "row_index"
+      ],
+      "ranked": true,
+      "types": {
+        "row_index": "integer",
+        "Probe": "string",
+        "Chromosome": "string",
+        "Start": "integer",
+        "End": "integer",
+        "VP64_lower": "number",
+        "VP64_upper": "number",
+        "SID4X_lower": "number",
+        "SID4X_upper": "number",
+        "min_margin": "number"
+      }
+    },
+    "autosomal_regions.tsv": {
+      "key": [
+        "row_index"
+      ],
+      "ranked": true,
+      "types": {
+        "row_index": "integer",
+        "Probe": "string",
+        "Chromosome": "string",
+        "Start": "integer",
+        "End": "integer",
+        "VP64_lower": "number",
+        "VP64_upper": "number",
+        "SID4X_lower": "number",
+        "SID4X_upper": "number",
+        "min_margin": "number"
+      }
+    }
+  }
+}

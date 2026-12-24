@@ -1,0 +1,11 @@
+{
+  "raw_artifact": "/logs/verifier/parp1_report.json",
+  "raw_field": "continuous_score; candidates[].continuous.raw_metrics; original report fields",
+  "raw_scale": "0–1 score; raw scientific metrics retain native units",
+  "reward_divisor": 1,
+  "validity_gates": "all native molecular, pose, identity, complete-protocol and infrastructure gates retained",
+  "reward_mode": "continuous",
+  "legacy_binary_rule": "1 iff original fully qualifying diverse trio; else 0",
+  "id": "31254.49.DELTASCIENCE.V1.C.01",
+  "policy_file": "environment/inputs/completion_rules.md"
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "31254.49.DELTASCIENCE.V1.Q04",
+  "files": [
+    {
+      "path": "inputs/GSE140174-GPL21273_series_matrix.txt.gz",
+      "bytes": 2373,
+      "sha256": "f4034ab60b768533eb50378f9325e514f148372150298d12879087da898ee868",
+      "role": "original_data",
+      "derivation": "GEO contact and contributor fields removed. Scientific records preserved."
+    },
+    {
+      "path": "inputs/GSE140174_WGBS_CpG_percent_methylation.txt.gz",
+      "bytes": 54354256,
+      "sha256": "4e7f41a41a917a9ff7966f9d5cfc32c04ac884ef487410e04af40b98279f140f",
+      "role": "original_data",
+      "derivation": "byte-identical regular copy"
+    },
+    {
+      "path": "references/assay_scope.md",
+      "bytes": 815,
+      "sha256": "b4f759adf682a40ce6497e7c41b3560c167ad97737e96323e53fe85c453e389a",
+      "role": "offline_source_context",
+      "derivation": "Fact-bounded synopsis of supplied source evidence; no private numeric answers."
+    }
+  ],
+  "total_original_input_bytes": 54356629,
+  "original_input_under_500_MiB": true
+}

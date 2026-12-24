@@ -1,0 +1,10 @@
+{
+  "raw_artifact": "reward.json",
+  "raw_field": "score",
+  "raw_scale": "0–1",
+  "reward_divisor": 1,
+  "validity_gates": "failed checkpoint/update audit => reward 0; numerical/method score retained",
+  "reward_mode": "continuous",
+  "legacy_binary_rule": "method check passes and numerical_score + training_audit_score ≥ 0.89−1e−8",
+  "id": "31254.49.DELTASCIENCE.V1.SCIENCE.023"
+}

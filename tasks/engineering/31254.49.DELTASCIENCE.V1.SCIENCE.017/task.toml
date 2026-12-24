@@ -1,0 +1,57 @@
+schema_version = "1.4"
+artifacts = [ "/app/outputs",]
+
+[task]
+name = "deltascience/31254.49.DELTASCIENCE.V1.SCIENCE.017"
+description = "Relax LiSi, bcc Li and diamond Si with ABACUS (PBE, plane waves) and report the relaxed LiSi structure, bond geometry, formation energy and intercalation voltage, and a validated charge-transfer analysis."
+keywords = [ "dft", "abacus", "lithium-silicon", "battery-anode", "formation-energy", "bader-charge", "pbe", "cell-relax", "lisi", "intercalation-voltage", "charge-partition",]
+[[task.authors]]
+name = "DeltaScience"
+
+[metadata]
+domain = "physical-sciences"
+field = "materials-science"
+subfield = "computational-materials-science"
+tags = [ "dft", "abacus", "lithium-silicon", "battery-anode", "formation-energy", "bader-charge", "pbe", "cell-relax", "lisi", "intercalation-voltage", "charge-partition",]
+source_paper = "Y. Kubota, M. C. S. Escano, H. Nakanishi, H. Kasai, J. Alloys Compd. 458 (2008) 151-157, doi:10.1016/j.jallcom.2007.04.097"
+cstr = "31254.49.DELTASCIENCE.V1.SCIENCE.017"
+anzsrc_primary = "engineering"
+anzsrc_divisions = [ "40 Engineering", "34 Chemical Sciences",]
+anzsrc_codes = [ "4016", "3403",]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 10240
+gpus = 0
+network_mode = "public"
+docker_image = "registry.dp.tech/public/pkscience-science-017-agent@sha256:0c442ec7a186671325d745cd60852d91be515405b3d722b716d9001b4f3127d2"
+workdir = "/app"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+storage_mb = 2048
+workdir = "/"
+
+[environment.env]
+PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+TERM = "xterm-256color"
+OMPI_ALLOW_RUN_AS_ROOT = "1"
+OMPI_ALLOW_RUN_AS_ROOT_CONFIRM = "1"
+OMPI_MCA_btl_vader_single_copy_mechanism = "none"
+CMAKE_PREFIX_PATH = "/opt/libtorch/share/cmake"
+
+[verifier.environment.env]
+PATH = "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+LANG = "C.UTF-8"
+PYTHON_VERSION = "3.12.16"

@@ -1,0 +1,126 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2631,
+      "sha256": "6287d4be3d458cce65a29473ffa9402fd724e10a621259acfb79c5d40f769665"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 2487,
+      "sha256": "75e1aebc3c8905dbcc604a0e86e9c699173bc8480b5a6812e22f4a8c1a0276c0"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 125,
+      "sha256": "0c4158d96d6557d42ba5aa886a6f5a64c801e1864923b8c4b4eea6ee29f562ab"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 8347,
+      "sha256": "bfddb101976fa29c3d1f99c09e74a4cbec41320e373bcae5cc4fe958706bbc18"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 2069,
+      "sha256": "d821c52bf2d5b2d904d9ca9b5d36d03905255209f6054fc22317d5ff5ef9ca01"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 702,
+      "sha256": "3ca726f0f203ee20dc8aa3a5ef1c0e63d5622162b6fa953d7634ca9f8820771d"
+    },
+    {
+      "path": "tests/SCORING.md",
+      "bytes": 4624,
+      "sha256": "ad0f7f0e244196e4cdc4d83a875fa365df31a97ab56aff5e9a8378447cd7cf1b"
+    },
+    {
+      "path": "tests/fixtures/paper-figure.csv",
+      "bytes": 2152,
+      "sha256": "6a00a69718ffbb3b8ddd320d84789df9748f9f0599a8e0f1ca67e8a1e2a8193a"
+    },
+    {
+      "path": "tests/fixtures/published-t10.json",
+      "bytes": 43084,
+      "sha256": "57b187386162492a329796a81d72567d7f3a2da308d9d8fa650f204e4e953098"
+    },
+    {
+      "path": "tests/fixtures/published-t2.json",
+      "bytes": 43073,
+      "sha256": "e03a93f7bb567c7af7582dc0e75f3eed09356189243abde1b4f5757a16656c1c"
+    },
+    {
+      "path": "tests/fixtures/published-t4.json",
+      "bytes": 43077,
+      "sha256": "6d612bc93aade39f1dbe758cd8e8fdf4a99181e4ebf11bcab663bcfad074e42e"
+    },
+    {
+      "path": "tests/fixtures/published-t6.json",
+      "bytes": 43074,
+      "sha256": "de6037e0badab0a5033f1f6f1205d4faa3bb11843a06c2ede78c6a53986933cb"
+    },
+    {
+      "path": "tests/fixtures/published-t8.json",
+      "bytes": 43072,
+      "sha256": "5581941063368ecf007301166052bb1e593e307511bb533dbf14480cb7d6a259"
+    },
+    {
+      "path": "tests/grade.py",
+      "bytes": 6255,
+      "sha256": "62317b6116efdd560cca2ca095f55eb0b3ebb2795e03088333f6ed74301aef6c"
+    },
+    {
+      "path": "tests/reference/config.json",
+      "bytes": 4011,
+      "sha256": "bf5c17ea510b545a9135b143cf32cd12792b231192df8caea3f4706dd7676d53"
+    },
+    {
+      "path": "tests/reference/model.py",
+      "bytes": 4022,
+      "sha256": "dffd7cbcdfe6007d461678cb1d5ecd1b4940415c93aae82237dc1313f62305aa"
+    },
+    {
+      "path": "tests/reference/quantum.py",
+      "bytes": 4687,
+      "sha256": "bb7838b40bfe07ad8dfd65693f98a518d14b318a4da9b95e1070a5f69d067687"
+    },
+    {
+      "path": "tests/reference/reference.json",
+      "bytes": 43501,
+      "sha256": "77e4328467896966b596b944035e9980771a117cae3187c6aa24a21b416ca478"
+    },
+    {
+      "path": "tests/reference/tolerance.py",
+      "bytes": 2197,
+      "sha256": "900948ee5a4c0d86af308713599642474f02aec6ee81b1e2764091e62b4d50a9"
+    },
+    {
+      "path": "tests/scoring.json",
+      "bytes": 37,
+      "sha256": "068da65d86fa4509e00348719350159201fc70d44b55c3fcbfe08a1107ec374e"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 742,
+      "sha256": "f41c35be2da75722c8456d8f22e7e2013813066f12ac988124bc9b1aa57fa88e"
+    },
+    {
+      "path": "tests/test_binary_overlay.py",
+      "bytes": 2362,
+      "sha256": "3f519b04a7bf05817e12005a6063fa0dcb69d4fce72ecfb7a6dc8dc14acdd800"
+    },
+    {
+      "path": "tests/test_interface.py",
+      "bytes": 6103,
+      "sha256": "9543ce631fcd2a60b882929d9eda10ccb7e3a9fbe56790f2cb9d22f4bb1838a2"
+    },
+    {
+      "path": "tests/test_science.py",
+      "bytes": 8459,
+      "sha256": "c17d49d4012c5b68d88aae5c48197fe6f30e2fc00a2cf458808e06a0f692ada4"
+    }
+  ]
+}

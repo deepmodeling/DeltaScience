@@ -1,0 +1,9 @@
+{
+  "raw_artifact": "checker.stdout",
+  "raw_field": "final_points",
+  "raw_scale": "0–100",
+  "reward_divisor": 100,
+  "reward_mode": "continuous",
+  "legacy_binary_rule": "final_points = 100",
+  "id": "31254.49.DELTASCIENCE.V1.CWQ.3"
+}

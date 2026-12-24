@@ -1,0 +1,181 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2883,
+      "sha256": "2350b8214ef652081d1282984ba8d2fe7f6599490c1afbb8779bada33ee44ad2"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 2611,
+      "sha256": "edba2ac71f98ae0d7a1707014d303eb6620a45783202a536caab039ecd1998be"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 122,
+      "sha256": "317a566a8efa074e3b17fd9e52381c0fb6aef064166620795990ff49ac6773f3"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 6974,
+      "sha256": "3d1d724d1030d644a1934777c78b5d05583d7d6523c9b84dae8a6c21394f14e6"
+    },
+    {
+      "path": "solution/README.md",
+      "bytes": 813,
+      "sha256": "0e58f25dc87099fd3623e63574748ea372fa104b4c9428abb9ad84868ecd977d"
+    },
+    {
+      "path": "solution/reference.json",
+      "bytes": 6835,
+      "sha256": "32185ddd5c47820def09ef958ed58fa6f040ec6c82244200017b331cad5df172"
+    },
+    {
+      "path": "solution/reference_metrics.json",
+      "bytes": 16336,
+      "sha256": "0ed6ae6448337be5fcac327bf47d9dc2561acf8c1e81ed418313b85da0209945"
+    },
+    {
+      "path": "solution/solve.sh",
+      "bytes": 142,
+      "sha256": "ec65d37a9dce23d50b7499fc8d260bb3665bffd713eded36abce2ee95a15a72f"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 2493,
+      "sha256": "c10b2eb79e40572f8b3787bf85183ab793861690fefefa7317651204c67602e0"
+    },
+    {
+      "path": "tests/.dockerignore",
+      "bytes": 18,
+      "sha256": "05cc6ae53cfd6129f1d7010aa874c6cf0a6019b1adfeff3f4fab27f2d04f43ca"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 5111,
+      "sha256": "2abd07c75e490b3de539571887421d29fbbb20120eaa377c8f0941a0cfbe7013"
+    },
+    {
+      "path": "tests/build-inputs/SOURCES.md",
+      "bytes": 2463,
+      "sha256": "0038d4a003f044ce632edea160ea84e012738323b9dc10817c2de1e3c7c02452"
+    },
+    {
+      "path": "tests/build-inputs/conda-linux-64.lock",
+      "bytes": 14855,
+      "sha256": "62788125d1ca9f490a235ee367909f4eb5d6e35378ad041e47a1b90828211ec4"
+    },
+    {
+      "path": "tests/build-inputs/install_conda.sh",
+      "bytes": 1547,
+      "sha256": "ce20456a1c0b3bb8d1ca698f5702de0891cd0df5732dd7a7f6537bca726bfb12"
+    },
+    {
+      "path": "tests/build-inputs/install_pip.sh",
+      "bytes": 875,
+      "sha256": "b18fa90e621bbb58a25e9a53022ff2b08899196d8d93dcef7d5ba0a8950e10e8"
+    },
+    {
+      "path": "tests/build-inputs/install_tools.sh",
+      "bytes": 1307,
+      "sha256": "54bf021df21d0644dbd2fc3289d1d56da6ccc65e582199c6ca15a9a9c5b02415"
+    },
+    {
+      "path": "tests/build-inputs/make_research.inc",
+      "bytes": 914,
+      "sha256": "f465b3e1c20fa7e3c2fe2ada501d39cbd686832bb1ee259f3b5e6797c1b13056"
+    },
+    {
+      "path": "tests/build-inputs/micromamba-2.10.0-0.tar.bz2",
+      "bytes": 7317886,
+      "sha256": "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b"
+    },
+    {
+      "path": "tests/build-inputs/micromamba-sha256.txt",
+      "bytes": 94,
+      "sha256": "1573ea10c6128895d191e5ef1d025d59c96b838f6bea0c83f7f607f03fc17c6e"
+    },
+    {
+      "path": "tests/build-inputs/pip-constraints.txt",
+      "bytes": 299,
+      "sha256": "21ddd9fa924570bee6470dc01bba46e6f25cb703cc017aae389e8e094d19ab88"
+    },
+    {
+      "path": "tests/build-inputs/sources/SIMPLE-9269e8614e58.tar.gz",
+      "bytes": 3641730,
+      "sha256": "472c2cba6c4c94797ff7e29cbc3238ed434e2cc02093f795fdecaf6da9df2cf8"
+    },
+    {
+      "path": "tests/build-inputs/sources/STELLOPT-780f5db557ea.tar.gz",
+      "bytes": 3343404,
+      "sha256": "38fc33860ddbaeccf4f101817f92cb65f4ee99fba4165c8a5f03f21ddf541073"
+    },
+    {
+      "path": "tests/build-inputs/sources/fortio-11afd0bd1af0.tar.gz",
+      "bytes": 116467,
+      "sha256": "98159ba784c8a9a1155dcad1116b911914cea0cbc9274b8a1e4c721c53ec5bf0"
+    },
+    {
+      "path": "tests/build-inputs/sources/fortnum-b382eff4d257.tar.gz",
+      "bytes": 962105,
+      "sha256": "fb1e125123b8611aa323f4b664050e495a28a6104c9722b35f6012a0e8c33ef4"
+    },
+    {
+      "path": "tests/build-inputs/sources/fortplot-feabb592faf3.tar.gz",
+      "bytes": 746879,
+      "sha256": "d2e14ddb8ee1c157ad373b570845b7e32d518802d3b8840a6d217b6e75c4da45"
+    },
+    {
+      "path": "tests/build-inputs/sources/libneo-f1bef44e80c4.tar.gz",
+      "bytes": 1927824,
+      "sha256": "44ff8e8c2242a1a72f98afabaf7f42bab4d0faa06f8d42c4ea9871f3ffde1ce0"
+    },
+    {
+      "path": "tests/build-inputs/sources/pyplot-fortran-217d0c97a128.tar.gz",
+      "bytes": 65687,
+      "sha256": "59bd9a52503d77d51b6d962c983bd31854aea844c99ab7fafd1b09923ed22956"
+    },
+    {
+      "path": "tests/build-inputs/sources/sources-sha256.txt",
+      "bytes": 664,
+      "sha256": "ddd1fe5bd85585f8e696b621d1aa605f9b5bed777b375752b58e1f8f8d8ae83f"
+    },
+    {
+      "path": "tests/build-inputs/unpack_sources.sh",
+      "bytes": 616,
+      "sha256": "6b76d8b6ed359bef7e268321c493313a82b5ed75c0c70ec694b64a38036474e5"
+    },
+    {
+      "path": "tests/case.json",
+      "bytes": 2383,
+      "sha256": "268ff15a08583e8add53460c36463d68382025444f54666780a183e605ae546b"
+    },
+    {
+      "path": "tests/evaluate.py",
+      "bytes": 6260,
+      "sha256": "6be10b0aaaf95a58937f22d2630e8b15a368096b2132846442b27f8269acf50d"
+    },
+    {
+      "path": "tests/evaluation_support.py",
+      "bytes": 7501,
+      "sha256": "224ed039f7e3dfdd8d2a25f4747f56b65cd8c14b81ae4b9d7f420c37f4e31f25"
+    },
+    {
+      "path": "tests/input.vmec",
+      "bytes": 520,
+      "sha256": "728eacee2586aa302f94b2e285f7523acc12543f483c76e73210f0d9e896338b"
+    },
+    {
+      "path": "tests/physics.py",
+      "bytes": 14315,
+      "sha256": "1b567b74bb32027f5eafde127f6130acb9175e339f780097970a5266409cad87"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 210,
+      "sha256": "5a8e2c09d1065566321d9e11d5ea2ad6cf5d0e955577f06dbebd1e84c5b6bf73"
+    }
+  ]
+}

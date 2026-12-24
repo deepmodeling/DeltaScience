@@ -1,0 +1,71 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 852,
+      "sha256": "439fe70360d82bcf95e454ca47745f63390a157a452011fb3f520e63fb5fccff"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 805,
+      "sha256": "c96d2fa7de761f8b8f46e45e933311e9706b7fe9165890ace57e495940cb94bb"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 442,
+      "sha256": "777664ab7c087821e5784c3038c8c8b1e1f300c824825a23abc4bb6781e85de0"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 8528,
+      "sha256": "7ce58edeb6490b60f07338639f34f6e5655ca0b8532382633dc0711f65f36b8e"
+    },
+    {
+      "path": "scoring.json",
+      "bytes": 240,
+      "sha256": "bd00da5cbd1d754de490cc6f284ee60b0d3f5464ca4ee4e083b733e2466c2935"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 1102,
+      "sha256": "a80986eea267eb3942f97fe92ddc1dfba2f110a62776e327cffe674c2a2acfce"
+    },
+    {
+      "path": "tests/checker.py",
+      "bytes": 19586,
+      "sha256": "9cfe36b4db408f4b5a852e15bb80fab74c96aec3430e02c379806ea7f658f37a"
+    },
+    {
+      "path": "tests/grading_spec.json",
+      "bytes": 18778,
+      "sha256": "a15fa8fa478f124e5db8956c0ea59ab4124c53e8daf35d9a61108ca280f959e1"
+    },
+    {
+      "path": "tests/reference_resources/byte_integrity.py",
+      "bytes": 4081,
+      "sha256": "d589518d85f88f0cd366c27b41c279061a6a1d77900d8f2d9696fd4894141a5f"
+    },
+    {
+      "path": "tests/reference_resources/input_budget.py",
+      "bytes": 1860,
+      "sha256": "209492062bc6d59942fe86af8388abdee790951bd25765b77f63fc7fac525cf9"
+    },
+    {
+      "path": "tests/reference_resources/integrity_adapter.py",
+      "bytes": 2288,
+      "sha256": "f7f55f35d3b517adce33171c890cc4cb31e261aa9c0164dccd3b1520750de56d"
+    },
+    {
+      "path": "tests/reference_resources/original_scientific.py",
+      "bytes": 36960,
+      "sha256": "86bcd8d8d51761d9b4212e64e1b5812976bc5755d4b800e2cc0645f3c857fc4b"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 3478,
+      "sha256": "7a0705841e31554aed491e627c6f96d1675c26277561cb4a47c806fdc5ac0678"
+    }
+  ]
+}

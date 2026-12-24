@@ -1,0 +1,92 @@
+{
+  "qid": "31254.49.DELTASCIENCE.V1.Q04",
+  "output_name": "output",
+  "payload_files": [
+    {
+      "path": "private/grade.py",
+      "bytes": 8144,
+      "sha256": "20e1f796124284994c93aa858f5964c4feb4bac9e93b4b9dd8b54b7e89121748"
+    },
+    {
+      "path": "private/reference_outputs_v2/answer.json",
+      "bytes": 684,
+      "sha256": "cafdcc7854cf1894d903b089af59e89b09d9aa3671c8d8b7d9edc69d567381bc"
+    },
+    {
+      "path": "private/reference_outputs_v2/autosomal_regions.tsv",
+      "bytes": 731,
+      "sha256": "119824993e583ac920ce08dc58b2108c73329030b251c508f7da33188baf1cbb"
+    },
+    {
+      "path": "private/reference_outputs_v2/reciprocal_regions.tsv",
+      "bytes": 3043,
+      "sha256": "4eca615ff59d31059a9f553b6acf4dd8615761a15adc3748474d983e9d66a1a1"
+    },
+    {
+      "path": "private/scoring_spec.json",
+      "bytes": 2934,
+      "sha256": "37390a154f508b78878945f7efe463f6a8189466dd939377cf7bb8d4856293de"
+    },
+    {
+      "path": "public/answer_schema.json",
+      "bytes": 3095,
+      "sha256": "7739e1d8135c4daa79c438c88d6f45258065db2f261cfb643327719d24b8c698"
+    }
+  ],
+  "public_files": [
+    {
+      "path": "answer_schema.json",
+      "bytes": 3095,
+      "sha256": "7739e1d8135c4daa79c438c88d6f45258065db2f261cfb643327719d24b8c698"
+    },
+    {
+      "path": "input_index.json",
+      "bytes": 1030,
+      "sha256": "cce2ff5071ad183df37dff2dcf9e546f36d8f20ada672af5217baad9ddf6bcc8"
+    },
+    {
+      "path": "inputs/GSE140174-GPL21273_series_matrix.txt.gz",
+      "bytes": 2373,
+      "sha256": "f4034ab60b768533eb50378f9325e514f148372150298d12879087da898ee868"
+    },
+    {
+      "path": "inputs/GSE140174_WGBS_CpG_percent_methylation.txt.gz",
+      "bytes": 54354256,
+      "sha256": "4e7f41a41a917a9ff7966f9d5cfc32c04ac884ef487410e04af40b98279f140f"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 4829,
+      "sha256": "d590bfe409e1632cdaed53c740b477bfc41a00fac15d9b378acbeb713c2c8bfc"
+    },
+    {
+      "path": "references/assay_scope.md",
+      "bytes": 815,
+      "sha256": "b4f759adf682a40ce6497e7c41b3560c167ad97737e96323e53fe85c453e389a"
+    }
+  ],
+  "grade_argv": [
+    "{python}",
+    "{private}/grade.py",
+    "{output}"
+  ],
+  "reward_field": "reward",
+  "domain_returncodes": [
+    0
+  ],
+  "timeout_sec": 1800,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "completion_contract": {
+    "required_files": [
+      "answer.json",
+      "reciprocal_regions.tsv",
+      "autosomal_regions.tsv",
+      "review.md"
+    ],
+    "scope": "content-bearing deliverable gate; not isolated regeneration"
+  }
+}

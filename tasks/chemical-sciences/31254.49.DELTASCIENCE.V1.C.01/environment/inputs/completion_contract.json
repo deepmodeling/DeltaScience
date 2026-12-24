@@ -1,0 +1,32 @@
+{
+  "schema": "molecular-completion-contract/v1",
+  "task_id": "31254.49.DELTASCIENCE.V1.C.01",
+  "required_files": [
+    "solution.json"
+  ],
+  "instruction": "/app/inputs/completion_rules.md",
+  "full_command": "python /app/completion/check.py --workspace /workspace/drafts/round-N --report /workspace/checks/round-N-full.json --publish /workspace",
+  "exit_statuses": {
+    "0": "READY or SCORED_PARTIAL after a full evaluation",
+    "1": "NEEDS_WORK",
+    "2": "INFRASTRUCTURE_ERROR: unresolved resource, reference, tool or configuration failure",
+    "3": "SCREENED_ONLY: necessary cheap gates only, not permitted to finish successfully"
+  },
+  "unsuccessful_termination": [
+    "actual_platform_budget_exhaustion",
+    "user_stop",
+    "unrecoverable_infrastructure"
+  ],
+  "verifier_authority": "independent scientific recomputation; completion report is not trusted as reward",
+  "partial_submission_status": "SCORED_PARTIAL",
+  "full_acceptance": {
+    "exit_code": 0,
+    "status": "READY",
+    "ready_to_finish": true,
+    "unchanged_checked_artifacts": true,
+    "full_protocol": true,
+    "qualified_distinct_molecules_min": 3,
+    "Murcko_scaffolds_min": 2,
+    "pairwise_Morgan_Tanimoto_max": 0.85
+  }
+}

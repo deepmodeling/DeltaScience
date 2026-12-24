@@ -1,0 +1,196 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1038,
+      "sha256": "4d57dc2b85a1bcb53bc94bbba61424fee68cfc957d0399073c7f39b37dc708ea"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 951,
+      "sha256": "3775ed67d6cb4befa4fe115004462319a7cad4416356491ef71f7af0e46a13ef"
+    },
+    {
+      "path": "environment/.dockerignore",
+      "bytes": 44,
+      "sha256": "a0b88da1b357a04afc2885d34bef641f9dcc6d8adc63b33dcf61012f6d2edb70"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 289,
+      "sha256": "104bb1fa012ff2aae569dfeddbba2f8a87e9811cecbf9862cc7019eb7522c01b"
+    },
+    {
+      "path": "environment/SETUP.md",
+      "bytes": 732,
+      "sha256": "65482a113d1d204cc21b0030aa229f969b2d80d1f36738c9cbf4e6c7d66d5148"
+    },
+    {
+      "path": "environment/public/answer_schema.json",
+      "bytes": 12493,
+      "sha256": "8fe0ae843dfa7ff45fbbe5e8d5a216f9b2f00477a90a8ee1073cd5a0dca98847"
+    },
+    {
+      "path": "environment/public/input_index.json",
+      "bytes": 1342,
+      "sha256": "0e067d82e941bfbc95852c970172e2fd3b49c91072262090bf449b6a9149e381"
+    },
+    {
+      "path": "environment/public/inputs/Table_S1_Sample_Information.xlsx",
+      "bytes": 23877,
+      "sha256": "32b0f0b88cc6ce12f57eae0827765f52c1da862516f29a510e31d9655942bd94"
+    },
+    {
+      "path": "environment/public/inputs/summed_sn_non_normalized_v1.1.csv.gz",
+      "bytes": 15485549,
+      "sha256": "2b410301dadfefcdbb4c2a9bcc06c8db7deee3da3de2e84f90649128191870f0"
+    },
+    {
+      "path": "environment/public/instruction.md",
+      "bytes": 16334,
+      "sha256": "a91f994fc1b1872af820945fa293d1c883906097470e1407a0d38da7b0dd2b1f"
+    },
+    {
+      "path": "environment/public/references/primary_assay_evidence.md",
+      "bytes": 1644,
+      "sha256": "8a0344799e78c65ce95f2342e4067fa293eda0e76cf2e0d45f35ee0a192b2b9f"
+    },
+    {
+      "path": "environment/public/references/study_context.md",
+      "bytes": 1397,
+      "sha256": "745d450c75eb75fa87fda1487925294e2366bb814dc3d507728033d60c3bcdd9"
+    },
+    {
+      "path": "environment/public/run_manifest.schema.json",
+      "bytes": 2609,
+      "sha256": "1fe0f15c68164d77c908a8504f9ab9b00f44e7338030af8f6be690df2d5e44d7"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 16334,
+      "sha256": "a91f994fc1b1872af820945fa293d1c883906097470e1407a0d38da7b0dd2b1f"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 868,
+      "sha256": "90ec524aa47832cc58f78ab4c53cd8736a1d7bdebc031d4e424ae70975142a38"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 731,
+      "sha256": "8fa579f6259e6d582c41b0e28068c26684b38c1ffc8dc6a4a3f14c116a49ddd9"
+    },
+    {
+      "path": "tests/adapter.json",
+      "bytes": 4676,
+      "sha256": "91bccb1e7f90ea698245d2b32f532e9822e53e0468ff797128e91413c82b46b3"
+    },
+    {
+      "path": "tests/export_metrics.py",
+      "bytes": 1286,
+      "sha256": "fefba47169f8310a05891e2f7fbe03a8bc9be236ebc9807da95bf0eb8fbbe8f0"
+    },
+    {
+      "path": "tests/payload/private/TRUSTED_PAYLOAD.json",
+      "bytes": 2744,
+      "sha256": "a02fc431a14ce2fc78eff4bbe08d6f9e49e167507ff7e4267276eb2f6ad5ed23"
+    },
+    {
+      "path": "tests/payload/private/grade.py",
+      "bytes": 12383,
+      "sha256": "0236f4e8383e6879dd418386868a22e0d90ace7e7ff6858607147eb5b6a328ac"
+    },
+    {
+      "path": "tests/payload/private/grader_core.py",
+      "bytes": 6590,
+      "sha256": "ca20bccd43922aa61c01e24863b2d54db25378265445ee324cfaaa67fadd2596"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/answer.json",
+      "bytes": 1249,
+      "sha256": "67a5efff2acebac62f04a4f28348a4615e17e0d397a2039bae4226acacae9691"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/channel_assignment.tsv",
+      "bytes": 26582,
+      "sha256": "1448dd8f9aea582594070262559eab69560014b8d04a6238e5e9b24f5343fed0"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/channel_medians.tsv",
+      "bytes": 44049,
+      "sha256": "7d39763c14802fed7c71b368f5c2e2c788d83514ed65a9f7307add1e5efbd004"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/matrix_axes.json",
+      "bytes": 351368,
+      "sha256": "716d3c33adf962665cf83ec04a3f1e5dccc7817de611aa8bc366e42c4fe20a2a"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/plex_summary.tsv",
+      "bytes": 2104,
+      "sha256": "7fccae2a4b53e98ae10367cc3cb50f86a7ae362b74dbd139021cc51a57fab051"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/protein_plex_contrasts.tsv",
+      "bytes": 39222270,
+      "sha256": "a3315e0aa5c61423a0c993d6866a23b472eea814ac6ad7063bdc139ce651f5db"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/protein_plex_support.tsv",
+      "bytes": 39958793,
+      "sha256": "930457dc431eaf1820225506aed4198c4987e2fbf4a1952444e01add6052d266"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/protein_tissue_summary.tsv",
+      "bytes": 4747091,
+      "sha256": "ae3257ecb1b6072a209e51b9945a7338cd5fb39ef79959c8f9a516c5d6e88d5d"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/relative_views.tsv.gz.part1",
+      "bytes": 64000000,
+      "sha256": "acb32e3ec2734d22d71f0c3ccd412dde43d0c5ede1425ffd858ae04f6ab0e560"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/relative_views.tsv.gz.part2",
+      "bytes": 62965874,
+      "sha256": "881baa63dbe2dc633785f7afcfaa7255412c3dbc2993c36fa6ca58a7d8b4893c"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/tissue_priorities.tsv",
+      "bytes": 9988,
+      "sha256": "a559440478d02b8518ff0f07c2f863161ea85fc9e602bdd79423327a7e7e2621"
+    },
+    {
+      "path": "tests/payload/private/scoring_spec.json",
+      "bytes": 10627,
+      "sha256": "ac626b420dc805a4e7127ef547eae5dbe797424e769b11499652804ed0fecfff"
+    },
+    {
+      "path": "tests/payload/public/answer_schema.json",
+      "bytes": 12493,
+      "sha256": "8fe0ae843dfa7ff45fbbe5e8d5a216f9b2f00477a90a8ee1073cd5a0dca98847"
+    },
+    {
+      "path": "tests/payload/public/input_index.json",
+      "bytes": 1342,
+      "sha256": "0e067d82e941bfbc95852c970172e2fd3b49c91072262090bf449b6a9149e381"
+    },
+    {
+      "path": "tests/payload/public/run_manifest.schema.json",
+      "bytes": 2609,
+      "sha256": "1fe0f15c68164d77c908a8504f9ab9b00f44e7338030af8f6be690df2d5e44d7"
+    },
+    {
+      "path": "tests/runtime.py",
+      "bytes": 5287,
+      "sha256": "87f7a067212ff92b283a4632beb22099282457b3b37622ebd3e1e95579bc637d"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 307,
+      "sha256": "8bf95811b91d4132abfaa8c316d8becceb9f6fc93e1461fcbeede04d9b313732"
+    }
+  ]
+}

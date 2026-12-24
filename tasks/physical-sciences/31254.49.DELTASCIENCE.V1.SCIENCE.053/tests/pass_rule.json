@@ -1,0 +1,5 @@
+{
+  "type": "legacy_reward_at_least",
+  "threshold": 0.999999,
+  "rationale": "Pass = the original checker's full score: every physical criterion (coordination-based site assignment, low-/high-spin regimes and their separation, oxygen polarisation, total moment, energy self-consistency, label/sign agreement, non-degenerate splitting) is met."
+}

@@ -1,0 +1,5 @@
+FROM registry.dp.tech/public/python@sha256:a1e02e1f538d671ab70b51fdad5df7dee0be8cda84a966f262c1553f17340b0c
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+COPY . /tests/
+WORKDIR /tests
+RUN mkdir -p /logs/verifier /workspace

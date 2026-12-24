@@ -1,0 +1,57 @@
+schema_version = "1.4"
+artifacts = [ "/app/outputs",]
+
+[task]
+name = "deltascience/31254.49.DELTASCIENCE.V1.SCIENCE.053"
+description = "Spin-polarized PBE plane-wave ABACUS calculations on Ca3Co2O6: site-resolved Co/O moments with coordination-based spin-state assignment, and the FM vs intra-chain AFM energy difference."
+keywords = [ "dft", "abacus", "magnetism", "spin-state", "ca3co2o6", "spin-density", "plane-wave", "spin-polarized", "magnetic-moments", "transition-metal-oxide",]
+[[task.authors]]
+name = "DeltaScience"
+
+[metadata]
+domain = "physical-sciences"
+field = "physics"
+subfield = "condensed-matter-physics"
+tags = [ "dft", "abacus", "magnetism", "spin-state", "ca3co2o6", "spin-density", "plane-wave", "spin-polarized", "magnetic-moments", "transition-metal-oxide",]
+source_paper = "V. Eyert, C. Laschinger, T. Kopp, R. Fresard, Chem. Phys. Lett. 385 (2004) 249"
+cstr = "31254.49.DELTASCIENCE.V1.SCIENCE.053"
+anzsrc_primary = "physical-sciences"
+anzsrc_divisions = [ "51 Physical Sciences", "40 Engineering",]
+anzsrc_codes = [ "5104", "4016",]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 28800.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 16384
+storage_mb = 20480
+gpus = 0
+network_mode = "public"
+docker_image = "registry.dp.tech/public/pkscience-science-053-agent@sha256:321a96b3d9544664d4a136965c203cfa8dd9856bda53cab90d1b7cf5d25e97c1"
+workdir = "/app"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+storage_mb = 2048
+workdir = "/"
+
+[environment.env]
+PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+TERM = "xterm-256color"
+OMPI_ALLOW_RUN_AS_ROOT = "1"
+OMPI_ALLOW_RUN_AS_ROOT_CONFIRM = "1"
+OMPI_MCA_btl_vader_single_copy_mechanism = "none"
+CMAKE_PREFIX_PATH = "/opt/libtorch/share/cmake"
+
+[verifier.environment.env]
+PATH = "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+LANG = "C.UTF-8"
+PYTHON_VERSION = "3.12.16"

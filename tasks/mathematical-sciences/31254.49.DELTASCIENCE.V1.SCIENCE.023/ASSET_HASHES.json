@@ -1,0 +1,151 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 818,
+      "sha256": "353a61151bb33de04d5d4771275f3fad95f3426be765e8d7286b3f54b89ead66"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 740,
+      "sha256": "a5d44c5e37be155b63101ef754a912cd0c72c9721217335bbcb8f267b3c3700c"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 129,
+      "sha256": "51cf749ce68283238cfa24ec788a9fc5ef4bd60eb8e728a0df7633ce531f33bc"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 27739,
+      "sha256": "8413c6f07beffe8a15a0bfdd438c943ec5a8f91b837a70d01c0cef2f29d023f0"
+    },
+    {
+      "path": "scoring.json",
+      "bytes": 393,
+      "sha256": "a0594ce0d8133a74e1055e757d0f89184ef0a0412b7df4483ad30a3c1d440cf9"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 1749,
+      "sha256": "320b9bb1836612a654233f5e5f92dbc9aca437e5fe07bdb65ad683c0b104ed89"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 175,
+      "sha256": "727e142b3eb7eae993a07968530496f8bc8e5301adb46a166c47dab394441c06"
+    },
+    {
+      "path": "tests/binary_reward.py",
+      "bytes": 3440,
+      "sha256": "0dac735a471776b75e77d3aa855d44dc46ce449ac83f7ef0a21e8159cf208042"
+    },
+    {
+      "path": "tests/checker.py",
+      "bytes": 638,
+      "sha256": "a45626492410a1d6e5ec57581a9ded1ee8229baccbe687690de5a7e6bb41e2e2"
+    },
+    {
+      "path": "tests/checkpoint_rollout.py",
+      "bytes": 3780,
+      "sha256": "40a6225c0a58f5c9bf5c87c56da01bc69068c30f71acd79805aaa449b43933c4"
+    },
+    {
+      "path": "tests/compiled.json",
+      "bytes": 10554,
+      "sha256": "a6597d0a97fac7535ca4ef2a2c62f1f56047166d7d2e3e95a1072a21189508e3"
+    },
+    {
+      "path": "tests/deep_bsde_reference.py",
+      "bytes": 12762,
+      "sha256": "d45504b7bf5258cf0b74ad8fb0f8f6a1a54ddfead17dad6f2c435965001765eb"
+    },
+    {
+      "path": "tests/kernels/deep_bsde.py",
+      "bytes": 20998,
+      "sha256": "81272b71b21179ca9d09f9e0eb93f81db186c0d0922a8d14bd260eea4da36fe6"
+    },
+    {
+      "path": "tests/method_gate.py",
+      "bytes": 1632,
+      "sha256": "34771b7f1db25077731f800050777aa0893aa5e2d92138d08bda4576bfb00bc5"
+    },
+    {
+      "path": "tests/pass_rule.json",
+      "bytes": 449,
+      "sha256": "4dab9ada042888f1d977420f59d77af4e1c5768a3e6fbedf140584b528f1c2ee"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 654,
+      "sha256": "6fc41e346a641ac763f778e3d9407655919ea7fdbad0fb3fc4536570a0b07bbe"
+    },
+    {
+      "path": "tests/train_audit.py",
+      "bytes": 1847,
+      "sha256": "b5e414cc30efd6a614e6c02032780f9e2c030df7b8b822745f8747cacba36afa"
+    },
+    {
+      "path": "tests/training_evidence.py",
+      "bytes": 12267,
+      "sha256": "313da07b8be0086f38ff814b997cce18ff211a685bfc77ae44d441a53fef9d50"
+    },
+    {
+      "path": "tests/verification_plan.json",
+      "bytes": 19094,
+      "sha256": "a5dc25ce0f732282945a1013fd2bd40356d96e811c522de84f314e5a475fe902"
+    },
+    {
+      "path": "tests/verifier/__init__.py",
+      "bytes": 1231,
+      "sha256": "e37fbb7104951fadc230265abc5b2334a97ae32d22d7f96e698dab57e89bc28f"
+    },
+    {
+      "path": "tests/verifier/aggregate.py",
+      "bytes": 8177,
+      "sha256": "fba4a6b8da9ebc4ef53579c158ad75207f602e6acfaa29dd12039afeb3011e98"
+    },
+    {
+      "path": "tests/verifier/axes.py",
+      "bytes": 8277,
+      "sha256": "9756cd550af541f399edc34ba898e17ee517a771d218c81be120e15761bb6abc"
+    },
+    {
+      "path": "tests/verifier/comparators.py",
+      "bytes": 6686,
+      "sha256": "68460c60367592bf1cfddd3d899b413b3911fdeae4baa3044d535d96b7a0b7b0"
+    },
+    {
+      "path": "tests/verifier/curves.py",
+      "bytes": 4542,
+      "sha256": "4f734e0f24b6b2b84f5dddd931f61b115440dcc8cc6213c197bed45f0ea24da8"
+    },
+    {
+      "path": "tests/verifier/engine.py",
+      "bytes": 3277,
+      "sha256": "f63f3362a70fb3899e33d308808af56dc9fa259feb4dcfd631020c062c1f0640"
+    },
+    {
+      "path": "tests/verifier/executors.py",
+      "bytes": 5324,
+      "sha256": "0c0e34afbaf4c1d1e24bda16aa2f4e6e5a559e9c8d6ac23ecc883b3a1362b495"
+    },
+    {
+      "path": "tests/verifier/kernels.py",
+      "bytes": 5454,
+      "sha256": "b76eac4a796220f9b9fd113bb5fb183db9a689e5706a725b47abbfeb43ec86b5"
+    },
+    {
+      "path": "tests/verifier/loader.py",
+      "bytes": 4445,
+      "sha256": "cb1c8844ed862b3a5c99ef54af0dddc91ef7b7bf57693b505ab7ded9bb4077cf"
+    },
+    {
+      "path": "tests/verifier/model.py",
+      "bytes": 7418,
+      "sha256": "b421c0b4e5ebcedba797f5718e7fb1aa809df96c03b06e7ecd0548e12ec7a477"
+    }
+  ]
+}

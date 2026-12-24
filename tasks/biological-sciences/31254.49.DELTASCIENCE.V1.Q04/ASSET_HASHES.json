@@ -1,0 +1,131 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 922,
+      "sha256": "7b8f17d35cf3e1a4296f4973e152ab0df01f37825e74bcdc1bc93d745e6d354a"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 832,
+      "sha256": "2318fcf00afa305672e66bb45a68f45f02efee53d39c837874083d51d940738d"
+    },
+    {
+      "path": "environment/.dockerignore",
+      "bytes": 44,
+      "sha256": "a0b88da1b357a04afc2885d34bef641f9dcc6d8adc63b33dcf61012f6d2edb70"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 289,
+      "sha256": "104bb1fa012ff2aae569dfeddbba2f8a87e9811cecbf9862cc7019eb7522c01b"
+    },
+    {
+      "path": "environment/SETUP.md",
+      "bytes": 690,
+      "sha256": "a990ef0508573b2b9b2a08838a03d3309aa3bc036b05d6b3e329275febcd31c4"
+    },
+    {
+      "path": "environment/public/answer_schema.json",
+      "bytes": 3095,
+      "sha256": "7739e1d8135c4daa79c438c88d6f45258065db2f261cfb643327719d24b8c698"
+    },
+    {
+      "path": "environment/public/input_index.json",
+      "bytes": 1030,
+      "sha256": "cce2ff5071ad183df37dff2dcf9e546f36d8f20ada672af5217baad9ddf6bcc8"
+    },
+    {
+      "path": "environment/public/inputs/GSE140174-GPL21273_series_matrix.txt.gz",
+      "bytes": 2373,
+      "sha256": "f4034ab60b768533eb50378f9325e514f148372150298d12879087da898ee868"
+    },
+    {
+      "path": "environment/public/inputs/GSE140174_WGBS_CpG_percent_methylation.txt.gz",
+      "bytes": 54354256,
+      "sha256": "4e7f41a41a917a9ff7966f9d5cfc32c04ac884ef487410e04af40b98279f140f"
+    },
+    {
+      "path": "environment/public/instruction.md",
+      "bytes": 4829,
+      "sha256": "d590bfe409e1632cdaed53c740b477bfc41a00fac15d9b378acbeb713c2c8bfc"
+    },
+    {
+      "path": "environment/public/references/assay_scope.md",
+      "bytes": 815,
+      "sha256": "b4f759adf682a40ce6497e7c41b3560c167ad97737e96323e53fe85c453e389a"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 4829,
+      "sha256": "d590bfe409e1632cdaed53c740b477bfc41a00fac15d9b378acbeb713c2c8bfc"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 847,
+      "sha256": "984205f04339e97c7373bebd24b4a6beceacbbe3a8dd2ec31caa943d3e85c3e6"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 267,
+      "sha256": "b4fa4f9aaa86675cc0ebcb3f840f9a901236af6b3ce70649faaf564a35ec7fa3"
+    },
+    {
+      "path": "tests/adapter.json",
+      "bytes": 2631,
+      "sha256": "629442c85c2041f7878ab3798fb1d20cbc49f27bd3cabecb0914388cebbc42b5"
+    },
+    {
+      "path": "tests/completion_guard.py",
+      "bytes": 2347,
+      "sha256": "3b5ec1de0787cce356838ecf9e46f2a19499de5c8f64355a491546ae18e61fbe"
+    },
+    {
+      "path": "tests/export_metrics.py",
+      "bytes": 1286,
+      "sha256": "fefba47169f8310a05891e2f7fbe03a8bc9be236ebc9807da95bf0eb8fbbe8f0"
+    },
+    {
+      "path": "tests/payload/private/grade.py",
+      "bytes": 8144,
+      "sha256": "20e1f796124284994c93aa858f5964c4feb4bac9e93b4b9dd8b54b7e89121748"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/answer.json",
+      "bytes": 684,
+      "sha256": "cafdcc7854cf1894d903b089af59e89b09d9aa3671c8d8b7d9edc69d567381bc"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/autosomal_regions.tsv",
+      "bytes": 731,
+      "sha256": "119824993e583ac920ce08dc58b2108c73329030b251c508f7da33188baf1cbb"
+    },
+    {
+      "path": "tests/payload/private/reference_outputs_v2/reciprocal_regions.tsv",
+      "bytes": 3043,
+      "sha256": "4eca615ff59d31059a9f553b6acf4dd8615761a15adc3748474d983e9d66a1a1"
+    },
+    {
+      "path": "tests/payload/private/scoring_spec.json",
+      "bytes": 2934,
+      "sha256": "37390a154f508b78878945f7efe463f6a8189466dd939377cf7bb8d4856293de"
+    },
+    {
+      "path": "tests/payload/public/answer_schema.json",
+      "bytes": 3095,
+      "sha256": "7739e1d8135c4daa79c438c88d6f45258065db2f261cfb643327719d24b8c698"
+    },
+    {
+      "path": "tests/runtime.py",
+      "bytes": 4538,
+      "sha256": "156c69ea420b794372ea04df90bc21028e8cbbee27281685ffb249b9888f5b5c"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 307,
+      "sha256": "8bf95811b91d4132abfaa8c316d8becceb9f6fc93e1461fcbeede04d9b313732"
+    }
+  ]
+}

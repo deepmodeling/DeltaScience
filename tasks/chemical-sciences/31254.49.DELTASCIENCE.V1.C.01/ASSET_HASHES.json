@@ -1,0 +1,86 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 826,
+      "sha256": "ea4029f1b98b4b0519a7adffe05b22b72be42507b8e39f93b1db79338960a4c2"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 762,
+      "sha256": "800cd5e09748286b3ebf0a2b6c419f097653a69c624c5021eac931bf60aa19e7"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 259,
+      "sha256": "94980bd192e2dc197c3aaec0e36f2db3307ff70a49baa79b7cfa93f02e857684"
+    },
+    {
+      "path": "environment/completion/config.json",
+      "bytes": 508,
+      "sha256": "51e3df3a5bc6f3b48343a5b01112b9e07bf4ca5b050cc55f8fa13e9c45160eee"
+    },
+    {
+      "path": "environment/completion/scorer.py",
+      "bytes": 21643,
+      "sha256": "532e51e86739a2cde7e18d033ea9f45c671ce8bfa7c628f350fae8990193152f"
+    },
+    {
+      "path": "environment/inputs/completion_contract.json",
+      "bytes": 1219,
+      "sha256": "bd8e5f5b40f4d4e286c05a362951ff79d8d78c4f61f5d54707c30b6ad7f77be1"
+    },
+    {
+      "path": "environment/inputs/completion_rules.md",
+      "bytes": 2427,
+      "sha256": "690f369ad8daa8141dbc3e0fe6d5fb224b2d63cde6e735871e400778d05ea38d"
+    },
+    {
+      "path": "environment/tool_notes.md",
+      "bytes": 1090,
+      "sha256": "97b0417ba9a82ed5c92932e2998a649681f330bfa78bf6450b4542641200cde7"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 7653,
+      "sha256": "91adb1d452126c32d705338c84e98c4ee361d81a048e809aa31e103da8379ac6"
+    },
+    {
+      "path": "scoring.json",
+      "bytes": 574,
+      "sha256": "1340938f3a2aad6e8ca7f5e19073a7e2da17c2c054a85293aec45eef4064bb3b"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 1784,
+      "sha256": "67bd7a0416c4e65f1687dd97057451f82e3c01f6ea605691f63ab81a5f05603e"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 168,
+      "sha256": "1231613e863d8ec112dcacf9b3103e959922f337dd0f659b368f60ca3ea71006"
+    },
+    {
+      "path": "tests/parp1_rubric.py",
+      "bytes": 21643,
+      "sha256": "532e51e86739a2cde7e18d033ea9f45c671ce8bfa7c628f350fae8990193152f"
+    },
+    {
+      "path": "tests/receptor/parp1_7kk4_chainA.pdbqt",
+      "bytes": 262720,
+      "sha256": "88f4457fb2ee9f94dc53f82e6321efd94ef0e44762ab2d3af9ca39573c096db8"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 1538,
+      "sha256": "e8894052f1fde8b5aedc9256545a2bf41246f8546eba10b45ce260de8e40fd48"
+    },
+    {
+      "path": "tests/test_submission.py",
+      "bytes": 2117,
+      "sha256": "91aebcf7057475e946ef678618c13868e94f736f840093b15df3dfab0813c942"
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "scoring_tier": "recompute",
+  "scoring_justification": "Result-level comparison with the original published/legacy reference data, plus the declared schema, formula and trend checks. This verifier does not independently certify execution of scientific simulations.",
+  "pass_threshold": 0.6,
+  "hidden_assets": [
+    {
+      "purpose": "Author reference/calibration records, with explicit literature or inherited-author provenance",
+      "source_provenance": "DOI 10.1021/ja901082a",
+      "generation_method": "published_table_and_derived_equilibrium"
+    }
+  ],
+  "output_contract": {
+    "outputs": [
+      {
+        "file": "dft_shieldings.json",
+        "format": "json",
+        "purpose": "scored",
+        "target_policy": "metric_recompute",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "cluster": {
+                "type": "string"
+              },
+              "nitrogen_label": {
+                "type": "string"
+              },
+              "sigma_N": {
+                "type": "number"
+              },
+              "delta_N": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "cluster",
+              "nitrogen_label",
+              "sigma_N",
+              "delta_N"
+            ]
+          },
+          "key_columns": [
+            "cluster",
+            "nitrogen_label"
+          ],
+          "expected_keys": [
+            [
+              "BH+",
+              "N1"
+            ],
+            [
+              "B2H+",
+              "N1"
+            ],
+            [
+              "B2H+",
+              "N2"
+            ],
+            [
+              "B3H+",
+              "N1"
+            ],
+            [
+              "B3H+",
+              "N2"
+            ],
+            [
+              "B3H+",
+              "N3"
+            ],
+            [
+              "BxHCl",
+              "N1"
+            ],
+            [
+              "B2xHCl",
+              "N1"
+            ],
+            [
+              "B2xHCl",
+              "N2"
+            ],
+            [
+              "B3xHCl",
+              "N1"
+            ],
+            [
+              "B3xHCl",
+              "N2"
+            ],
+            [
+              "B3xHCl",
+              "N3"
+            ],
+            [
+              "BxHAc",
+              "N1"
+            ],
+            [
+              "B2xHAc",
+              "N1"
+            ],
+            [
+              "B2xHAc",
+              "N2"
+            ],
+            [
+              "B3xHAc",
+              "N1"
+            ],
+            [
+              "B3xHAc",
+              "N2"
+            ],
+            [
+              "B3xHAc",
+              "N3"
+            ]
+          ]
+        },
+        "description": "Computed shieldings and chemical shifts for all inequivalent nitrogen sites in the nine methylamine–acid clusters. Checker recomputes derived metrics and compares to hidden reference values with tolerances."
+      },
+      {
+        "file": "species_distribution.csv",
+        "format": "csv",
+        "purpose": "scored",
+        "target_policy": "metric_recompute",
+        "schema": {
+          "required_columns": [
+            "X_HX",
+            "I_B",
+            "I_C1",
+            "I_C2",
+            "I_C3"
+          ],
+          "key_columns": [
+            "X_HX"
+          ],
+          "numeric_columns": [
+            "X_HX",
+            "I_B",
+            "I_C1",
+            "I_C2",
+            "I_C3"
+          ],
+          "numeric_keys": [
+            "X_HX"
+          ],
+          "expected_keys": [
+            [
+              0.0
+            ],
+            [
+              0.05
+            ],
+            [
+              0.1
+            ],
+            [
+              0.15
+            ],
+            [
+              0.2
+            ],
+            [
+              0.25
+            ],
+            [
+              0.3
+            ],
+            [
+              0.35
+            ],
+            [
+              0.4
+            ],
+            [
+              0.45
+            ],
+            [
+              0.5
+            ],
+            [
+              0.55
+            ],
+            [
+              0.6
+            ],
+            [
+              0.65
+            ],
+            [
+              0.7
+            ],
+            [
+              0.75
+            ],
+            [
+              0.8
+            ],
+            [
+              0.85
+            ],
+            [
+              0.9
+            ],
+            [
+              0.95
+            ],
+            [
+              1.0
+            ]
+          ],
+          "numeric_bounds": {
+            "X_HX": [
+              0,
+              1
+            ],
+            "I_B": [
+              0,
+              1
+            ],
+            "I_C1": [
+              0,
+              1
+            ],
+            "I_C2": [
+              0,
+              1
+            ],
+            "I_C3": [
+              0,
+              1
+            ]
+          }
+        },
+        "description": "Theoretical species probability curves as a function of acid/base ratio. Checker recomputes probabilities from the equilibrium model and compares within tolerance."
+      }
+    ],
+    "notes": "Scoring is based on recomputation: the checker recomputes metrics from the raw artifacts and compares to the paper‑reported reference values with appropriate tolerances. Shielding tolerances absorb legitimate toolchain differences; probability tolerances reflect numerical precision."
+  },
+  "steps": [
+    {
+      "id": "step_02_shieldings",
+      "output_file": "dft_shieldings.json",
+      "kind": "numeric",
+      "weight": 0.5,
+      "target_policy": "reference_match",
+      "tolerance_sigma_abs": 2.0,
+      "tolerance_delta_derived_abs": 2.0,
+      "reference_shieldings": [
+        {
+          "cluster": "BH+",
+          "nitrogen_label": "N1",
+          "sigma_N": 235.22,
+          "delta_N": -8.342412451361866
+        },
+        {
+          "cluster": "B2H+",
+          "nitrogen_label": "N1",
+          "sigma_N": 227.85,
+          "delta_N": -2.6070038910505793
+        },
+        {
+          "cluster": "B2H+",
+          "nitrogen_label": "N2",
+          "sigma_N": 233.03,
+          "delta_N": -6.638132295719846
+        },
+        {
+          "cluster": "B3H+",
+          "nitrogen_label": "N1",
+          "sigma_N": 223.98,
+          "delta_N": 0.4046692607003971
+        },
+        {
+          "cluster": "B3H+",
+          "nitrogen_label": "N2",
+          "sigma_N": 237.13,
+          "delta_N": -9.828793774319063
+        },
+        {
+          "cluster": "B3H+",
+          "nitrogen_label": "N3",
+          "sigma_N": 237.19,
+          "delta_N": -9.875486381322956
+        },
+        {
+          "cluster": "BxHCl",
+          "nitrogen_label": "N1",
+          "sigma_N": 224.61,
+          "delta_N": -0.08560311284047754
+        },
+        {
+          "cluster": "B2xHCl",
+          "nitrogen_label": "N1",
+          "sigma_N": 219.79,
+          "delta_N": 3.665369649805454
+        },
+        {
+          "cluster": "B2xHCl",
+          "nitrogen_label": "N2",
+          "sigma_N": 232.94,
+          "delta_N": -6.568093385214007
+        },
+        {
+          "cluster": "B3xHCl",
+          "nitrogen_label": "N1",
+          "sigma_N": 217.78,
+          "delta_N": 5.229571984435797
+        },
+        {
+          "cluster": "B3xHCl",
+          "nitrogen_label": "N2",
+          "sigma_N": 234.22,
+          "delta_N": -7.56420233463035
+        },
+        {
+          "cluster": "B3xHCl",
+          "nitrogen_label": "N3",
+          "sigma_N": 234.21,
+          "delta_N": -7.556420233463042
+        },
+        {
+          "cluster": "BxHAc",
+          "nitrogen_label": "N1",
+          "sigma_N": 229.5,
+          "delta_N": -3.891050583657588
+        },
+        {
+          "cluster": "B2xHAc",
+          "nitrogen_label": "N1",
+          "sigma_N": 233.01,
+          "delta_N": -6.622568093385207
+        },
+        {
+          "cluster": "B2xHAc",
+          "nitrogen_label": "N2",
+          "sigma_N": 239.34,
+          "delta_N": -11.548638132295723
+        },
+        {
+          "cluster": "B3xHAc",
+          "nitrogen_label": "N1",
+          "sigma_N": 222.82,
+          "delta_N": 1.3073929961089548
+        },
+        {
+          "cluster": "B3xHAc",
+          "nitrogen_label": "N2",
+          "sigma_N": 236.03,
+          "delta_N": -8.972762645914399
+        },
+        {
+          "cluster": "B3xHAc",
+          "nitrogen_label": "N3",
+          "sigma_N": 239.05,
+          "delta_N": -11.32295719844359
+        }
+      ],
+      "conversion_consistency_ppm": 0.05
+    },
+    {
+      "id": "step_03_distribution",
+      "output_file": "species_distribution.csv",
+      "kind": "recompute_metric",
+      "weight": 0.5,
+      "target_policy": "metric_recompute",
+      "tolerance_abs": 0.02,
+      "num_rows": 21,
+      "X_range": {
+        "start": 0.0,
+        "end": 1.0,
+        "step": 0.05
+      },
+      "conservation_tolerance": 0.002
+    }
+  ],
+  "completion_policy": {
+    "weighted_threshold": 0.6,
+    "mandatory_checks": {},
+    "partial_scores": "diagnostic"
+  },
+  "contract_source": "output_contract.json (identical public and verifier copies)"
+}

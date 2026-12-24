@@ -1,0 +1,35 @@
+{
+  "task_id": "31254.49.DELTASCIENCE.V1.Q06",
+  "files": [
+    {
+      "path": "inputs/Table_S1_Sample_Information.xlsx",
+      "bytes": 23877,
+      "sha256": "32b0f0b88cc6ce12f57eae0827765f52c1da862516f29a510e31d9655942bd94",
+      "role": "original_data",
+      "derivation": "Document creator, editor and timestamp metadata removed. Worksheet data preserved."
+    },
+    {
+      "path": "inputs/summed_sn_non_normalized_v1.1.csv.gz",
+      "bytes": 15485549,
+      "sha256": "2b410301dadfefcdbb4c2a9bcc06c8db7deee3da3de2e84f90649128191870f0",
+      "role": "original_data",
+      "derivation": "byte-identical regular copy"
+    },
+    {
+      "path": "references/study_context.md",
+      "bytes": 1397,
+      "sha256": "745d450c75eb75fa87fda1487925294e2366bb814dc3d507728033d60c3bcdd9",
+      "role": "offline_source_context",
+      "derivation": "byte-identical regular copy"
+    },
+    {
+      "path": "references/primary_assay_evidence.md",
+      "bytes": 1644,
+      "sha256": "8a0344799e78c65ce95f2342e4067fa293eda0e76cf2e0d45f35ee0a192b2b9f",
+      "role": "bounded_primary_evidence_synopsis",
+      "derivation": "New bounded paraphrase of primary Results and Quantification Methods plus author data-page chain; no numerical solution."
+    }
+  ],
+  "total_original_input_bytes": 15509426,
+  "original_input_under_500_MiB": true
+}

@@ -1,0 +1,5 @@
+{
+  "type": "legacy_reward_at_least",
+  "threshold": 0.999999,
+  "rationale": "Pass = the original full score: correct relaxed structure and space group, all published bond shells and angles, self-consistent energetics with a negative formation energy and a voltage within 0.25 V of 0.405 V at low residual pressure, and an internally consistent, validated charge partition."
+}

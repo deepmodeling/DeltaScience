@@ -1,0 +1,71 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 873,
+      "sha256": "f53c643ea44b1f62b26f9c635b72f0fb872474aa0209f80d1b4e23c67e1d85b6"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 807,
+      "sha256": "1a63998105c4d5d887ffa0986e0fd6b4a29556550a25484aea738b58bfa0e044"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 370,
+      "sha256": "da3aef8c424afcd1228f397e9896051bd7f0777363ad081fcd9d46324d1be75f"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 5928,
+      "sha256": "6fa19dddf3b8a86c35ebd1469c9b8837f3351d17595a8bf55fc24eb2f943ac09"
+    },
+    {
+      "path": "scoring.json",
+      "bytes": 308,
+      "sha256": "f79818e5b2a0c7747c0fb9f0455f8318bc4f0300bb65bb5963733d0200f81927"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 1327,
+      "sha256": "af7f2b46bc19dee2363d2e1a992b94f0635678c8aebb143b18427e06bdca3068"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 172,
+      "sha256": "1c924b122609bd53970b649747032cdda67580fe13176e59a5b11028ad2ec9ca"
+    },
+    {
+      "path": "tests/checker.py",
+      "bytes": 8382,
+      "sha256": "c474054f3b2de09f64d6c4157122441b562884ae9d785d8059de52994f02deb2"
+    },
+    {
+      "path": "tests/diagnostics.py",
+      "bytes": 5910,
+      "sha256": "58989df4b8c07459d13bf2d21d6dc98977f3fb402510fcc0f72183e2d1499769"
+    },
+    {
+      "path": "tests/grading_spec.json",
+      "bytes": 9275,
+      "sha256": "ccb71953b2074483ac002fc60d7c2ebb05c37f15ecd8be5eaae3a6cd03424edc"
+    },
+    {
+      "path": "tests/output_contract.json",
+      "bytes": 3397,
+      "sha256": "1e90f5e03adcb26b1be13d6d552b17128243a44993986c498a99cef28940c9a0"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 153,
+      "sha256": "7a799cdd552f3f927403eb3a1b9c79bfa58a1f1434d4df57ef9eab05ee9f02e7"
+    },
+    {
+      "path": "tests/validation.py",
+      "bytes": 6041,
+      "sha256": "149c43d102fc4c25f5e9bbd493afc664a0122c2ec6421d53b36c4a6aa791a378"
+    }
+  ]
+}

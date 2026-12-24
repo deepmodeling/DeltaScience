@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "files": {
+    "dft_shieldings.json": {
+      "format": "json",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "cluster": {
+              "type": "string"
+            },
+            "nitrogen_label": {
+              "type": "string"
+            },
+            "sigma_N": {
+              "type": "number"
+            },
+            "delta_N": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "cluster",
+            "nitrogen_label",
+            "sigma_N",
+            "delta_N"
+          ]
+        }
+      },
+      "key_columns": [
+        "cluster",
+        "nitrogen_label"
+      ],
+      "expected_keys": [
+        [
+          "BH+",
+          "N1"
+        ],
+        [
+          "B2H+",
+          "N1"
+        ],
+        [
+          "B2H+",
+          "N2"
+        ],
+        [
+          "B3H+",
+          "N1"
+        ],
+        [
+          "B3H+",
+          "N2"
+        ],
+        [
+          "B3H+",
+          "N3"
+        ],
+        [
+          "BxHCl",
+          "N1"
+        ],
+        [
+          "B2xHCl",
+          "N1"
+        ],
+        [
+          "B2xHCl",
+          "N2"
+        ],
+        [
+          "B3xHCl",
+          "N1"
+        ],
+        [
+          "B3xHCl",
+          "N2"
+        ],
+        [
+          "B3xHCl",
+          "N3"
+        ],
+        [
+          "BxHAc",
+          "N1"
+        ],
+        [
+          "B2xHAc",
+          "N1"
+        ],
+        [
+          "B2xHAc",
+          "N2"
+        ],
+        [
+          "B3xHAc",
+          "N1"
+        ],
+        [
+          "B3xHAc",
+          "N2"
+        ],
+        [
+          "B3xHAc",
+          "N3"
+        ]
+      ],
+      "output_path": "/workspace/outputs/dft_shieldings.json"
+    },
+    "species_distribution.csv": {
+      "format": "csv",
+      "columns": [
+        "X_HX",
+        "I_B",
+        "I_C1",
+        "I_C2",
+        "I_C3"
+      ],
+      "numeric_columns": [
+        "X_HX",
+        "I_B",
+        "I_C1",
+        "I_C2",
+        "I_C3"
+      ],
+      "key_columns": [
+        "X_HX"
+      ],
+      "numeric_keys": [
+        "X_HX"
+      ],
+      "expected_keys": [
+        [
+          0.0
+        ],
+        [
+          0.05
+        ],
+        [
+          0.1
+        ],
+        [
+          0.15
+        ],
+        [
+          0.2
+        ],
+        [
+          0.25
+        ],
+        [
+          0.3
+        ],
+        [
+          0.35
+        ],
+        [
+          0.4
+        ],
+        [
+          0.45
+        ],
+        [
+          0.5
+        ],
+        [
+          0.55
+        ],
+        [
+          0.6
+        ],
+        [
+          0.65
+        ],
+        [
+          0.7
+        ],
+        [
+          0.75
+        ],
+        [
+          0.8
+        ],
+        [
+          0.85
+        ],
+        [
+          0.9
+        ],
+        [
+          0.95
+        ],
+        [
+          1.0
+        ]
+      ],
+      "numeric_bounds": {
+        "X_HX": [
+          0,
+          1
+        ],
+        "I_B": [
+          0,
+          1
+        ],
+        "I_C1": [
+          0,
+          1
+        ],
+        "I_C2": [
+          0,
+          1
+        ],
+        "I_C3": [
+          0,
+          1
+        ]
+      },
+      "output_path": "/workspace/outputs/species_distribution.csv"
+    }
+  },
+  "output_dir": "/workspace/outputs"
+}

@@ -1,0 +1,253 @@
+{
+  "identity_algorithm": "r2: raw plan bytes; SHA256 of UTF8 sorted compact JSON path-to-SHA256 map plus LF; tests files excluding compiled.json, verification_plan.json, __pycache__, *.pyc",
+  "output_contract": {
+    "outputs": [
+      {
+        "file": "black_scholes_solution.json",
+        "format": "json",
+        "purpose": "scored",
+        "description": "Approximate solution of the 100-d Black-Scholes PDE with default risk at $t=0$, $x=(100,\\dots,100)$, averaged over five independent runs.",
+        "schema": {
+          "required": [
+            "solution_value",
+            "num_runs",
+            "time_steps"
+          ],
+          "properties": {
+            "solution_value": {
+              "type": "number",
+              "description": "Mean value $u(0,(100,\\dots,100))$ over five independent runs."
+            },
+            "num_runs": {
+              "type": "integer",
+              "description": "Number of independent runs averaged (should be 5)."
+            },
+            "time_steps": {
+              "type": "integer",
+              "description": "Number of time steps used in the discretisation (should be 40)."
+            },
+            "final_loss": {
+              "type": "number",
+              "description": "Selected terminal training objective at the final iteration (mean over runs; identify MSE or robust rho_50 in the report)."
+            }
+          }
+        }
+      },
+      {
+        "file": "hjb_solution.json",
+        "format": "json",
+        "purpose": "scored",
+        "description": "Approximate solution of the 100-d HJB equation at $t=0$, $x=(0,\\dots,0)$, $\\lambda=1$, averaged over five independent runs.",
+        "schema": {
+          "required": [
+            "solution_value",
+            "num_runs",
+            "lambda",
+            "time_steps"
+          ],
+          "properties": {
+            "solution_value": {
+              "type": "number",
+              "description": "Mean value $u(0,(0,\\dots,0))$ over five independent runs."
+            },
+            "num_runs": {
+              "type": "integer",
+              "description": "Number of independent runs averaged (should be 5)."
+            },
+            "lambda": {
+              "type": "number",
+              "description": "Control-strength parameter (should be 1.0)."
+            },
+            "time_steps": {
+              "type": "integer",
+              "description": "Number of time steps used in the discretisation (should be 20)."
+            },
+            "final_loss": {
+              "type": "number",
+              "description": "Selected terminal training objective at the final iteration (mean over runs; identify MSE or robust rho_50 in the report)."
+            }
+          }
+        }
+      },
+      {
+        "file": "hjb_extra_instance.json",
+        "format": "json",
+        "purpose": "scored",
+        "description": "Approximate solution of the 100-d HJB equation at $t=0$, $x=(0,\\dots,0)$, $\\lambda=2$, averaged over five independent runs.",
+        "schema": {
+          "required": [
+            "solution_value",
+            "num_runs",
+            "lambda",
+            "time_steps"
+          ],
+          "properties": {
+            "solution_value": {
+              "type": "number",
+              "description": "Mean value $u(0,(0,\\dots,0))$ over five independent runs."
+            },
+            "num_runs": {
+              "type": "integer",
+              "description": "Number of independent runs averaged (should be 5)."
+            },
+            "lambda": {
+              "type": "number",
+              "description": "Control-strength parameter (should be 2.0)."
+            },
+            "time_steps": {
+              "type": "integer",
+              "description": "Number of time steps used in the discretisation (should be 20)."
+            }
+          }
+        }
+      },
+      {
+        "file": "allen_cahn_solution.json",
+        "format": "json",
+        "purpose": "scored",
+        "description": "Approximate solution of the 100-d Allen-Cahn equation at $t=0.3$, $x=(0,\\dots,0)$, averaged over five independent runs.",
+        "schema": {
+          "required": [
+            "solution_value",
+            "num_runs",
+            "eval_time",
+            "time_steps"
+          ],
+          "properties": {
+            "solution_value": {
+              "type": "number",
+              "description": "Mean value $u(0.3,(0,\\dots,0))$ over five independent runs."
+            },
+            "num_runs": {
+              "type": "integer",
+              "description": "Number of independent runs averaged (should be 5)."
+            },
+            "eval_time": {
+              "type": "number",
+              "description": "Time at which the solution is evaluated (should be 0.3)."
+            },
+            "time_steps": {
+              "type": "integer",
+              "description": "Number of time steps used in the discretisation (should be 20)."
+            },
+            "final_loss": {
+              "type": "number",
+              "description": "Selected terminal training objective at the final iteration (mean over runs; identify MSE or robust rho_50 in the report)."
+            }
+          }
+        }
+      },
+      {
+        "file": "architecture_ablation.json",
+        "format": "json",
+        "purpose": "scored",
+        "description": "Results of the architecture-depth study: solution values and relative errors at $x=(0,\\dots,0)$ for hidden-layer counts $H\\in\\{0,1,2,3,4\\}$, each averaged over five independent runs.",
+        "schema": {
+          "required": [
+            "hidden_layer_counts",
+            "solution_values",
+            "relative_errors",
+            "run_solution_values",
+            "num_runs"
+          ],
+          "properties": {
+            "hidden_layer_counts": {
+              "type": "array",
+              "description": "Hidden-layer counts tested (should be [0,1,2,3,4]).",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "solution_values": {
+              "type": "array",
+              "description": "Mean solution value $u(0,(0,\\dots,0))$ for each hidden-layer count, averaged over five runs.",
+              "items": {
+                "type": "number"
+              }
+            },
+            "relative_errors": {
+              "type": "array",
+              "description": "Mean relative absolute error (RAE) against the exact solution $u^*(0,(0,\\dots,0))$ for each hidden-layer count.",
+              "items": {
+                "type": "number"
+              }
+            },
+            "run_solution_values": {
+              "type": "array",
+              "description": "Five arrays (one for each hidden-layer count H=0,...,4), each containing the five independent solution estimates used to compute the reported mean and RAE.",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "num_runs": {
+              "type": "integer",
+              "description": "Number of independent runs per configuration (should be 5)."
+            }
+          }
+        }
+      },
+      {
+        "file": "hjb_lambda_sweep.json",
+        "format": "json",
+        "purpose": "scored",
+        "description": "Optimal cost $u(0,(0,\\dots,0))$ for the 100-d HJB equation at each $\\lambda$ in the sweep, each averaged over five independent runs.",
+        "schema": {
+          "required": [
+            "lambdas",
+            "solution_values",
+            "num_runs"
+          ],
+          "properties": {
+            "lambdas": {
+              "type": "array",
+              "description": "Control-strength values tested (should be [0,5,10,15,20,25,30,40,50]).",
+              "items": {
+                "type": "number"
+              }
+            },
+            "solution_values": {
+              "type": "array",
+              "description": "Mean $u(0,(0,\\dots,0))$ for each $\\lambda$, averaged over five runs.",
+              "items": {
+                "type": "number"
+              }
+            },
+            "num_runs": {
+              "type": "integer",
+              "description": "Number of independent runs per $\\lambda$ (should be 5)."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "verifier_timeout_sec": 1800,
+  "plan_sha256": "a5dc25ce0f732282945a1013fd2bd40356d96e811c522de84f314e5a475fe902",
+  "engine_inputs": {
+    "Dockerfile": "727e142b3eb7eae993a07968530496f8bc8e5301adb46a166c47dab394441c06",
+    "binary_reward.py": "0dac735a471776b75e77d3aa855d44dc46ce449ac83f7ef0a21e8159cf208042",
+    "checker.py": "a45626492410a1d6e5ec57581a9ded1ee8229baccbe687690de5a7e6bb41e2e2",
+    "checkpoint_rollout.py": "40a6225c0a58f5c9bf5c87c56da01bc69068c30f71acd79805aaa449b43933c4",
+    "deep_bsde_reference.py": "d45504b7bf5258cf0b74ad8fb0f8f6a1a54ddfead17dad6f2c435965001765eb",
+    "kernels/deep_bsde.py": "81272b71b21179ca9d09f9e0eb93f81db186c0d0922a8d14bd260eea4da36fe6",
+    "method_gate.py": "34771b7f1db25077731f800050777aa0893aa5e2d92138d08bda4576bfb00bc5",
+    "pass_rule.json": "4dab9ada042888f1d977420f59d77af4e1c5768a3e6fbedf140584b528f1c2ee",
+    "test.sh": "6fc41e346a641ac763f778e3d9407655919ea7fdbad0fb3fc4536570a0b07bbe",
+    "train_audit.py": "b5e414cc30efd6a614e6c02032780f9e2c030df7b8b822745f8747cacba36afa",
+    "training_evidence.py": "313da07b8be0086f38ff814b997cce18ff211a685bfc77ae44d441a53fef9d50",
+    "verifier/__init__.py": "e37fbb7104951fadc230265abc5b2334a97ae32d22d7f96e698dab57e89bc28f",
+    "verifier/aggregate.py": "fba4a6b8da9ebc4ef53579c158ad75207f602e6acfaa29dd12039afeb3011e98",
+    "verifier/axes.py": "9756cd550af541f399edc34ba898e17ee517a771d218c81be120e15761bb6abc",
+    "verifier/comparators.py": "68460c60367592bf1cfddd3d899b413b3911fdeae4baa3044d535d96b7a0b7b0",
+    "verifier/curves.py": "4f734e0f24b6b2b84f5dddd931f61b115440dcc8cc6213c197bed45f0ea24da8",
+    "verifier/engine.py": "f63f3362a70fb3899e33d308808af56dc9fa259feb4dcfd631020c062c1f0640",
+    "verifier/executors.py": "0c0e34afbaf4c1d1e24bda16aa2f4e6e5a559e9c8d6ac23ecc883b3a1362b495",
+    "verifier/kernels.py": "b76eac4a796220f9b9fd113bb5fb183db9a689e5706a725b47abbfeb43ec86b5",
+    "verifier/loader.py": "cb1c8844ed862b3a5c99ef54af0dddc91ef7b7bf57693b505ab7ded9bb4077cf",
+    "verifier/model.py": "b421c0b4e5ebcedba797f5718e7fb1aa809df96c03b06e7ecd0548e12ec7a477"
+  },
+  "engine_sha256": "00b7b7d11e4d6bdbdae6ea0b89f2ceea56c0409009b9289a61c84c024430550c"
+}

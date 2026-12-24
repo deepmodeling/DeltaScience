@@ -1,0 +1,318 @@
+{
+  "scoring_tier": "criteria-based physical check",
+  "scoring_justification": "The original result-level comparison against Eyert et al.'s ASW values (Co1 0.35, Co2 2.73, O 0.14 muB, tolerances 0.1/0.2/0.1) is not transferable to a plane-wave pseudopotential code. A site-projected moment is not an observable: it depends on the projection scheme and, for sphere integration, on the radius. Measured with ABACUS PW/PBE and the SG15 ONCV pseudopotentials this package ships, the octahedral site gives 0.387 muB and the prismatic site 2.719 muB at r = 2.0 Bohr, so two of the three original targets fall outside their tolerances for a calculation that is in fact correct. Scoring therefore checks the physics that is method-independent: the coordination-based site assignment, the low-spin/high-spin regimes and their separation, the sign and magnitude of the oxygen polarisation, the quantisation of the total cell moment (7.990 muB measured, against the integer 8.0 expected for this half-metallic ferromagnetic configuration, and independent of any radius), internal consistency between the reported site moments and total moment, and the sign of the FM/AFM energy difference. The reported values are also checked against the native ABACUS output they came from, and the site moments are re-integrated from the submitted spin density.",
+  "pass_threshold": 0.999999,
+  "pass_threshold_note": "The threshold is diagnostic. Continuous reward follows scoring.json.",
+  "target_policies": {
+    "magnetic_moments.json": "criteria_match",
+    "magnetic_stability.json": "criteria_match"
+  },
+  "hidden_assets": [
+    {
+      "path": "grading_spec_json.inline",
+      "purpose": "Physical criteria for spin-state assignment, moment quantisation and magnetic stability in Ca3Co2O6",
+      "source_provenance": "Qualitative conclusions of 'Extended moment formation and magnetic ordering in the trigonal chain compound Ca3Co2O6' (Eyert et al., Chem. Phys. Lett. 385 (2004) 249): low-spin at the octahedral Co site, high-spin at the trigonal-prismatic Co site, a sizeable oxygen polarisation of the same sign, and a total moment of exactly 8.0 muB per cell (two formula units). Co-O bond lengths 1.916 A (octahedral) and 2.062 A (prismatic) from the neutron data quoted therein. The energy-difference sign follows the paper's finding that ferromagnetic intra-chain coupling is the stable arrangement.",
+      "generation_method": "Qualitative statements transcribed from the paper and converted into regime checks; the numerical windows were widened to cover the methodological spread between the paper's ASW/LDA sphere projection and a plane-wave PBE sphere integration, and verified against an ABACUS PW/PBE reference run (ecutwfc 100 Ry, 4x4x4 k-mesh, 22-atom rhombohedral cell) performed for this adaptation.",
+      "why_not_fabricated": "Every criterion is either a statement made explicitly in the source paper or a direct consequence of it; the windows were calibrated against an actual ABACUS run rather than assumed."
+    }
+  ],
+  "output_contract": {
+    "outputs": [
+      {
+        "file": "magnetic_moments.json",
+        "format": "json",
+        "purpose": "scored",
+        "target_policy": "criteria_match",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "Co_oct": {
+              "type": "object",
+              "properties": {
+                "moment": {
+                  "type": "number",
+                  "unit": "mu_B"
+                },
+                "mean_Co_O": {
+                  "type": "number",
+                  "unit": "angstrom"
+                },
+                "radius_bohr": {
+                  "type": "number",
+                  "unit": "bohr"
+                }
+              },
+              "required": [
+                "moment",
+                "mean_Co_O",
+                "radius_bohr"
+              ]
+            },
+            "Co_pris": {
+              "type": "object",
+              "properties": {
+                "moment": {
+                  "type": "number",
+                  "unit": "mu_B"
+                },
+                "mean_Co_O": {
+                  "type": "number",
+                  "unit": "angstrom"
+                },
+                "radius_bohr": {
+                  "type": "number",
+                  "unit": "bohr"
+                }
+              },
+              "required": [
+                "moment",
+                "mean_Co_O",
+                "radius_bohr"
+              ]
+            },
+            "O": {
+              "type": "object",
+              "properties": {
+                "moment": {
+                  "type": "number",
+                  "unit": "mu_B"
+                },
+                "radius_bohr": {
+                  "type": "number",
+                  "unit": "bohr"
+                }
+              },
+              "required": [
+                "moment",
+                "radius_bohr"
+              ]
+            },
+            "total_moment": {
+              "type": "number",
+              "unit": "mu_B"
+            }
+          },
+          "required": [
+            "Co_oct",
+            "Co_pris",
+            "O",
+            "total_moment"
+          ]
+        },
+        "description": "Site-resolved magnetic moments from a spin-polarized PBE calculation on ferromagnetic Ca3Co2O6."
+      },
+      {
+        "file": "magnetic_stability.json",
+        "format": "json",
+        "purpose": "scored",
+        "target_policy": "criteria_match",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "E_FM": {
+              "type": "number",
+              "unit": "eV"
+            },
+            "E_AFM": {
+              "type": "number",
+              "unit": "eV"
+            },
+            "dE_AFM_minus_FM": {
+              "type": "number",
+              "unit": "eV"
+            },
+            "ground_state": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "E_FM",
+            "E_AFM",
+            "dE_AFM_minus_FM",
+            "ground_state"
+          ]
+        },
+        "description": "Total energies of the FM and intra-chain AFM configurations and their difference."
+      },
+      {
+        "file": "FM/INPUT",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The ABACUS INPUT file actually used for the ferromagnetic SCF. The verifier parses it to confirm the declared numerical settings and that both configurations used identical ones."
+      },
+      {
+        "file": "FM/KPT",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The Brillouin-zone sampling actually used for the FM SCF. The verifier parses it and requires both configurations to have sampled the zone identically; the k-mesh is part of the \"same numerical settings\" the task demands and is not visible in INPUT."
+      },
+      {
+        "file": "FM/OUT.FM/running_scf.log",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "ABACUS run log for the ferromagnetic SCF. The verifier requires ABACUS's own convergence marker and re-reads the final total energy from it."
+      },
+      {
+        "file": "FM/OUT.FM/SPIN1_CHG.cube",
+        "format": "cube",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "Spin-up charge density of the converged ferromagnetic state. The verifier re-integrates the site moments from this density at the declared radii."
+      },
+      {
+        "file": "FM/OUT.FM/SPIN2_CHG.cube",
+        "format": "cube",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "Spin-down charge density of the converged ferromagnetic state."
+      },
+      {
+        "file": "AFM/INPUT",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The ABACUS INPUT file actually used for the antiferromagnetic SCF."
+      },
+      {
+        "file": "AFM/KPT",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The Brillouin-zone sampling actually used for the AFM SCF. The verifier parses it and requires both configurations to have sampled the zone identically; the k-mesh is part of the \"same numerical settings\" the task demands and is not visible in INPUT."
+      },
+      {
+        "file": "AFM/OUT.AFM/running_scf.log",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "ABACUS run log for the antiferromagnetic SCF, required to contain the convergence marker and the final total energy."
+      },
+      {
+        "file": "AFM/OUT.AFM/SPIN1_CHG.cube",
+        "format": "cube",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "Spin-up charge density of the converged antiferromagnetic state."
+      },
+      {
+        "file": "AFM/OUT.AFM/SPIN2_CHG.cube",
+        "format": "cube",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "Spin-down charge density of the converged antiferromagnetic state."
+      }
+    ],
+    "notes": "Scoring is based on physical criteria rather than on matching moment values to a specific number. The two JSON files carry the reported results; the native ABACUS files are the evidence the verifier re-derives them from. Both are required: a submission that reports plausible numbers without the native evidence that produced them does not pass, and neither does one whose native logs contradict its reported numbers."
+  },
+  "steps": [
+    {
+      "id": "moments_check",
+      "output_file": "magnetic_moments.json",
+      "kind": "spin_state_criteria",
+      "weight": 0.7,
+      "criteria": {
+        "site_assignment": {
+          "comment": "Octahedral site must have the shorter mean Co-O bond; prismatic the longer. Reference values 1.916 and 2.062 angstrom.",
+          "oct_max_mean_Co_O": 1.99,
+          "pris_min_mean_Co_O": 1.99,
+          "min_separation": 0.08,
+          "weight": 0.2
+        },
+        "low_spin": {
+          "comment": "Octahedral Co in a low-spin regime. With the SG15 ONCV pseudopotentials this package ships, a converged ABACUS PW/PBE sphere integration gives +0.387 muB at r = 2.0 Bohr; the ASW projection in the paper gives 0.35. An earlier pd_04 calibration gave 0.013, essentially a clean S=0 solution. All of these must pass, so the window only requires a value clearly below the high-spin scale.",
+          "max_abs_moment": 1.0,
+          "weight": 0.2
+        },
+        "high_spin": {
+          "comment": "Prismatic Co in a high-spin regime (S=2). The reference calculation measured +2.719 muB at r = 2.0 Bohr with the shipped SG15 pseudopotentials (an earlier pd_04 calibration gave 3.037); the paper's ASW value is 2.73. The lower bound was 2.3, which rejected an honest solver who chose a smaller sphere: at r_Co = 1.6-1.7 Bohr a correct calculation reports only 2.17-2.33 muB, because a tighter sphere simply collects less of the same moment. Since the task tells solvers to report the radius they used and not to tune it, the window must accept the whole range of radii the task allows; 2.0 does that while still separating high spin from the low-spin site.",
+          "min_abs_moment": 2.0,
+          "max_abs_moment": 3.6,
+          "weight": 0.2
+        },
+        "spin_state_separation": {
+          "comment": "The two sites must be clearly distinguished, which is the central claim of the paper. The reference calculation separates them by 2.33 muB (2.719 minus 0.387) at r = 2.0 Bohr; the paper's ASW separation is 2.38, and an earlier pd_04 calibration gave 3.02. The threshold was 2.0, which -- like the high-spin bound above -- rejected honest submissions using a smaller sphere, where both site moments shrink together (at r_Co = 1.6 Bohr a correct calculation separates by about 1.86 muB). 1.7 keeps the qualitative claim testable across the radii the task permits.",
+          "min_difference": 1.7,
+          "weight": 0.15
+        },
+        "oxygen_polarisation": {
+          "comment": "Oxygen carries a small non-zero moment of the same sign as the Co moments (extended moment formation). The reference calculation measured 0.116 muB per O at r = 1.4 Bohr; an earlier pd_04 calibration gave 0.112 over the same radius, and the paper's ASW value is 0.14. The moment moves only about 0.06 muB per Bohr of radius, which is why the per-site recomputation tolerance for oxygen can be as tight as 0.04.",
+          "min_abs_moment": 0.02,
+          "max_abs_moment": 0.3,
+          "same_sign_as_Co_pris": true,
+          "weight": 0.1
+        },
+        "total_moment_quantisation": {
+          "comment": "Radius-independent check on the total cell moment, which is a whole-cell integral rather than a projection. The source paper reports exactly 8.0 muB per cell (two formula units) from an all-electron ASW calculation, and the reference calculation with the shipped SG15 pseudopotentials measured 7.990 muB. An earlier pd_04 calibration gave 7.780: that deficit was real, coming from the pseudopotential treatment of the core region plus the finite smearing this metallic system needs, not from an unconverged SCF. The window spans all three so that either an all-electron or a pseudopotential result is accepted, while still catching an SCF that collapsed to a non-magnetic or otherwise wrong spin solution -- such a run gives a total moment near zero or far above 8, both of which fail.",
+          "target": 7.9,
+          "tolerance": 0.6,
+          "weight": 0.15
+        },
+        "radius_sanity": {
+          "comment": "The instruction requires a radius_bohr for each projected moment and states that the integrated moment depends on it, so the declared radii must be usable rather than decorative. A radius is rejected when it is absent, non-numeric, non-positive or outside the range over which a sphere projection on this cell is meaningful. Overlap is judged against the shortest Co-O contact measured in the submitted cube, not against the reported mean bond length, because the mean is the longer of the two and would reject radii that are in fact fine; the allowance above lets the spheres meet and overlap modestly, which is normal for sphere projections. The reference analysis declares 2.0 Bohr for Co and 1.4 Bohr for O and scans Co from 1.6 to 2.4 Bohr, so the whole of that documented range stays acceptable. Radii are not compared to a target value: the task explicitly tells solvers not to tune radii to hit a number. An earlier revision left these three required fields with no consumer at all, so a submission could omit them entirely and still reach full marks.",
+          "min_bohr": 0.5,
+          "max_bohr": 3.2,
+          "penalty_factor": 0.5,
+          "overlap_allowance": 1.15
+        },
+        "moment_recompute": {
+          "comment": "Each site moment is re-integrated by the verifier from the submitted spin density at the radius the solver declared, and compared with the reported value by magnitude. The two cobalt sites are identified from the cube own atom list by mean Co-O distance, exactly as the task specifies, so the check is anchored to the submitted density rather than to a label. The check is mandatory: if the re-integration cannot be carried out at all -- no cube, an unparseable or non-finite cube, a structure without two distinguishable Co sites, or unusable radii -- the reported moments are unverified and are penalised, because treating a skipped recomputation as a pass would make every other guard optional. Tolerances are per site: the cobalt window spans several muB so 0.30 covers the spread between integrator implementations, but oxygen is only accepted between 0.02 and 0.30 muB, so a 0.30 tolerance there would be wider than the whole acceptance window and the check would be vacuous. Oxygen measures about 0.118 muB and moves only ~0.06 muB per Bohr of radius, so 0.04 is ample for implementation differences while still being a real constraint.",
+          "tolerance_mu_B": 0.3,
+          "penalty_factor": 0.5,
+          "site_tolerance_mu_B": {
+            "Co_oct": 0.3,
+            "Co_pris": 0.3,
+            "O": 0.04
+          }
+        },
+        "native_evidence_gate": {
+          "comment": "The task asks for site moments obtained from a converged self-consistent spin density. This gate requires the native evidence named in the output contract to be present and mutually consistent: an INPUT per configuration, an OUT.*/running_scf.log containing ABACUS's own marker 'charge density convergence is achieved', the spin-resolved cubes, and identical numerical settings between the two configurations. A run stopped before ABACUS reported convergence does not produce the quantity the task asks for, however close a running average of the last few iterations happens to look.",
+          "require": true,
+          "cap": 0.0
+        }
+      }
+    },
+    {
+      "id": "stability_check",
+      "output_file": "magnetic_stability.json",
+      "kind": "energy_difference_criteria",
+      "weight": 0.3,
+      "criteria": {
+        "self_consistency": {
+          "comment": "dE must equal E_AFM - E_FM as reported.",
+          "tolerance": 0.01,
+          "weight": 0.3
+        },
+        "sign": {
+          "comment": "Which of the two collinear arrangements comes out lower is NOT prescribed, and the measured answer depends on the pseudopotential: the reference calculation for this package (SG15 ONCV, 80 Ry, 4x4x4) puts FM below AFM by 141 meV (E_FM = -26007.2586 eV, E_AFM = -26007.1176 eV), while an earlier pd_04 calibration on a different cell setup put intra-chain AFM 7.7 meV below FM. Plain GGA without a Hubbard U is not a reliable judge of this for this compound, and either outcome is far smaller than the error of the functional. Scoring therefore only requires that the reported ground_state label agree with the sign of the reported energy difference, not that it match a particular answer.",
+          "require_self_consistent_label": true,
+          "weight": 0.4
+        },
+        "magnitude": {
+          "comment": "Intra-chain exchange in this compound is real but small on the scale of the total energy. The reference calculation measured a splitting of 141 meV per cell with the shipped pseudopotentials; an earlier pd_04 calibration gave 7.7 meV. The window spans both. The lower bound is set well below either to leave room for pseudopotential and smearing differences, while still catching a submission whose two configurations came out numerically identical -- which means the AFM state was built as the time-reversed FM state rather than a distinct arrangement.",
+          "min_abs_eV": 0.0005,
+          "max_abs_eV": 1.5,
+          "weight": 0.3
+        },
+        "native_energy_match": {
+          "comment": "Both reported total energies are compared with the final energy ABACUS wrote into each configuration's own running_scf.log. Self-consistency of the submitted arithmetic cannot distinguish a converged pair of SCF runs from two numbers chosen to be mutually consistent; this comparison can. The tolerance is tight because both quantities are the same number read from the same run.",
+          "tolerance_eV": 0.02,
+          "penalty_factor": 0.5
+        },
+        "native_evidence_gate": {
+          "comment": "Same requirement as for the moments step: the energy difference is only meaningful if both SCF runs converged and used identical settings, which the task states explicitly.",
+          "require": true,
+          "cap": 0.0
+        },
+        "afm_distinctness": {
+          "comment": "The task names the construction error to avoid: reversing both prismatic cobalt moments together gives the time-reversed ferromagnetic state, which is degenerate with FM by construction and is not a physical result. A reported energy difference cannot distinguish that from a real antiparallel arrangement, but the submitted spin densities can. Both configurations cube sets are integrated at the cobalt sites and compared: if every AFM site moment is the exact reverse of its FM value, or if the AFM density carries moments of only one sign, the configuration is not the intra-chain AFM state the task asks for. This is why the AFM cubes are required; an earlier revision demanded them and never read them. The comparison radius (2.0 Bohr) and the high-spin classification threshold (1.5 muB) are fixed in the checker rather than configured here, because they describe this compound geometry rather than a tunable policy: 2.0 Bohr encloses no neighbouring nucleus at the real Co-O and Co-Co distances, and 1.5 muB sits well between the low-spin and high-spin site moments.",
+          "require": true,
+          "cap": 0.3,
+          "min_total_moment_drop": 1.5
+        }
+      }
+    }
+  ]
+}

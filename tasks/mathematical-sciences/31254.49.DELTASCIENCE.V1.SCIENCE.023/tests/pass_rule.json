@@ -1,0 +1,5 @@
+{
+  "type": "legacy_reward_at_least",
+  "threshold": 0.889999,
+  "rationale": "Intermediate numerical-stage threshold only. Final pass is decided by method_gate.py: all 90 checkpoints and eight two-update challenges must pass, and numerical_score + 0.09 must be at least 0.89. The two HJB sweep accuracy checks together carry 0.11 points; matching the paper depth-error curve is not required. This file alone does not determine final acceptance."
+}

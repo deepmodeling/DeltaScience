@@ -1,0 +1,86 @@
+{
+  "algorithm": "SHA-256",
+  "path_base": "task_root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2745,
+      "sha256": "6cb7733465cb1b85662c0819ca5d68f4f00c5eb3e9a3425f7be30d841c79a974"
+    },
+    {
+      "path": "README_zh.md",
+      "bytes": 2652,
+      "sha256": "63d6764d631245985389f8385a82e4460fc2c7efb7c7d8f1a74417c251dcdf32"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 126,
+      "sha256": "69bc91867f8cddc7fdf790e07c9b21d96764990e0df69a862d6ceef5626c8197"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 18225,
+      "sha256": "09ea50c98d130593d2d7ace6d68884b5eef65c54b17d61b3436244639d650cbc"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 2038,
+      "sha256": "f5c8e5229d286a06dbc95bb684606ab63591a1dd7bffcd974d591b8ca9c91dcb"
+    },
+    {
+      "path": "tests/BINARY_SCORING.md",
+      "bytes": 250,
+      "sha256": "4407a75fa9f75c21b408352619829050559cf662dd889f12ad25489289a54ed2"
+    },
+    {
+      "path": "tests/Dockerfile",
+      "bytes": 860,
+      "sha256": "8291c519f34de2ebcce4eb60cfe9123796f3de0e4ba3fa1a8323f803b27000c8"
+    },
+    {
+      "path": "tests/baseline.json",
+      "bytes": 479,
+      "sha256": "c6db1010217b401b265f017a43f6348a48f46dcd0fe8efb1529b3def9fec7a13"
+    },
+    {
+      "path": "tests/evaluation-kind.json",
+      "bytes": 110,
+      "sha256": "cfddaffc55e058b8e65deed52eb588ac5bb83f6aa31f0b94edcf9ba254fbe48e"
+    },
+    {
+      "path": "tests/grade.py",
+      "bytes": 3805,
+      "sha256": "7743a68c7659ac0ab0385b7c44c4f61032f3f3ab705f87825d982001db2c7a58"
+    },
+    {
+      "path": "tests/metric_core.py",
+      "bytes": 4244,
+      "sha256": "ac72b716a3a402c1638039b4ee430d56e2846da3efbd8e291e0c78f05c51da0c"
+    },
+    {
+      "path": "tests/paper_geometry.py",
+      "bytes": 4615,
+      "sha256": "79261e9b387f36e417c556a14133f8b7f0b083c732872ad3469c957388ddc002"
+    },
+    {
+      "path": "tests/reference.npz",
+      "bytes": 1165004,
+      "sha256": "8c3ca4a9438ab3271e1b4ba1cce7033aca08e296b1bfbda35de1ca94c8081ac1"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 640,
+      "sha256": "7f4ac7024c4f112c12c08d3fc9c56700a06ba6ce00bd43d39188a949d4899658"
+    },
+    {
+      "path": "tests/test_binary_overlay.py",
+      "bytes": 1961,
+      "sha256": "5f0ef3fa43394f5490654414ff70682accddd65ba972ebcdcbf94ed1a47d6257"
+    },
+    {
+      "path": "tests/test_score_calibration.py",
+      "bytes": 1415,
+      "sha256": "4bd5622beb7234bdbb614c1e692f300d26ad76f7fb4abcd74635c29370f7119f"
+    }
+  ]
+}

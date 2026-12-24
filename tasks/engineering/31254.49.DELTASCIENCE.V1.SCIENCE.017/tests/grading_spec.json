@@ -1,0 +1,461 @@
+{
+  "scoring_tier": "recompute + reference + criteria",
+  "scoring_justification": "Two of the original scored steps cannot be earned by any code other than the one that produced the reference numbers. (1) energy_check compared three absolute total energies (-7.717, -1.897, -5.414 eV) at a tolerance of 0.02 eV; absolute total energies include the pseudopotential core contribution and are not comparable across codes or pseudopotential families -- ABACUS with pd_04 pseudopotentials gives -198.85 eV per Li atom and -115.14 eV per Si atom, so the step is unwinnable by construction rather than by lack of skill. It is replaced by a recompute of the formation energy and voltage, in which the core contributions cancel. (2) electron_check (weight 0.30, the largest single weight) required s/p/d-resolved valence electron counts inside Wigner-Seitz spheres. That is an LMTO/ASA-style output; the source paper used VASP, which does not produce it either, and ABACUS can only produce l-resolved Mulliken populations in the LCAO basis, for which no numerical atomic orbital file for Li exists in the task image. It is replaced by a charge-transfer criteria check (charge_check) that does not prescribe the direction of the transfer -- see the charge_check comment: the paper's Li-acceptor finding is a fixed-sphere artifact, and a validated Bader partition makes Si the acceptor -- and does not demand an unavailable decomposition. The structural steps are retained with reference matching, with the coordinate comparison replaced by a space-group check because the original contract asked for the fractional coordinates of 'one Li atom and one Si atom' while both occupy 16f general positions, so symmetry-equivalent but numerically different choices would fail the tolerance arbitrarily.",
+  "pass_threshold_note": "The threshold is diagnostic. Continuous reward follows scoring.json.",
+  "target_policies": {
+    "relaxed_structure.json": "reference_match",
+    "bond_data.json": "reference_match",
+    "energetics.json": "metric_recompute",
+    "charge_analysis.json": "criteria_match"
+  },
+  "hidden_assets": [
+    {
+      "path": "grading_spec_json.inline",
+      "purpose": "Reference lattice parameters, bond geometry, formation energy/voltage window and charge-transfer direction for LiSi",
+      "source_provenance": "Y. Kubota et al., J. Alloys Compd. 458 (2008) 151, Tables 1-3 and text. Table 1 'Calc' row: a = 9.34 A, c = 5.76 A, V = 502.5 A^3, Li 16f (0.0807, 0.8857, 0.0551), Si 16f (0.1107, 0.9528, 0.5951). Table 2: Si-Si 2.42 and 2.50 A; Li-Li 2.69, 2.94, 2.95 A; Li-Si 2.63, 2.72, 2.74, 2.89, 3.09 A; Si-Si-Si angles 107.5, 110.8, 117.4 degrees. Text: average intercalation voltage 0.405 V from dE_r = -0.405 eV. Table 3: Li in LiSi carries 1.83-1.84 valence electrons against 1.00 in metallic Li, i.e. the paper reports Li as the electron acceptor with an excess of about 0.83-0.84 electrons (not used as a scoring target: the direction is not prescribed, see charge_check).",
+      "generation_method": "Structural and bond values transcribed from the paper. The formation-energy and voltage windows were widened from the paper's single value to a physically bounded range covering the spread between pseudopotential families. The charge-transfer criterion keeps only the order of magnitude of the paper's excess charge (|Li transfer| 0.15-1.2 e), not its direction and not the s/p/d decomposition, which no plane-wave code reproduces.",
+      "why_not_fabricated": "All values are published in the referenced paper; the only modifications are widened tolerances, documented above."
+    }
+  ],
+  "output_contract": {
+    "outputs": [
+      {
+        "file": "relaxed_structure.json",
+        "format": "json",
+        "purpose": "scored",
+        "target_policy": "reference_match",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "spacegroup_number": {
+              "type": "integer"
+            },
+            "a": {
+              "type": "number",
+              "unit": "Å"
+            },
+            "c": {
+              "type": "number",
+              "unit": "Å"
+            },
+            "volume": {
+              "type": "number",
+              "unit": "Å³"
+            },
+            "n_atoms_conventional": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "spacegroup_number",
+            "a",
+            "c",
+            "volume",
+            "n_atoms_conventional"
+          ]
+        },
+        "description": "Space group, conventional lattice constants and volume of the relaxed LiSi cell."
+      },
+      {
+        "file": "bond_data.json",
+        "format": "json",
+        "purpose": "scored",
+        "target_policy": "reference_match",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "Si_Si_bonds": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "Li_Li_bonds": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "Li_Si_bonds": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "Si_Si_Si_angles": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "Si_Si_bonds",
+            "Li_Li_bonds",
+            "Li_Si_bonds",
+            "Si_Si_Si_angles"
+          ]
+        },
+        "description": "Distinct interatomic distances and Si-Si-Si angles from the relaxed LiSi structure."
+      },
+      {
+        "file": "energetics.json",
+        "format": "json",
+        "purpose": "scored",
+        "target_policy": "metric_recompute",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "LiSi_per_fu": {
+              "type": "number",
+              "unit": "eV"
+            },
+            "Li_per_atom": {
+              "type": "number",
+              "unit": "eV"
+            },
+            "Si_per_atom": {
+              "type": "number",
+              "unit": "eV"
+            },
+            "formation_energy_per_fu": {
+              "type": "number",
+              "unit": "eV"
+            },
+            "intercalation_voltage": {
+              "type": "number",
+              "unit": "V"
+            },
+            "residual_pressure_kbar": {
+              "type": "number",
+              "unit": "kbar"
+            }
+          },
+          "required": [
+            "LiSi_per_fu",
+            "Li_per_atom",
+            "Si_per_atom",
+            "formation_energy_per_fu",
+            "intercalation_voltage",
+            "residual_pressure_kbar"
+          ]
+        },
+        "description": "Total energies, formation energy and intercalation voltage."
+      },
+      {
+        "file": "charge_analysis.json",
+        "format": "json",
+        "purpose": "scored",
+        "target_policy": "criteria_match",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "Li": {
+              "type": "object",
+              "properties": {
+                "valence_electrons": {
+                  "type": "number"
+                },
+                "radius_bohr": {
+                  "type": "number"
+                },
+                "reference_valence": {
+                  "type": "number"
+                },
+                "transfer": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "valence_electrons",
+                "radius_bohr",
+                "reference_valence",
+                "transfer"
+              ]
+            },
+            "Si": {
+              "type": "object",
+              "properties": {
+                "valence_electrons": {
+                  "type": "number"
+                },
+                "radius_bohr": {
+                  "type": "number"
+                },
+                "reference_valence": {
+                  "type": "number"
+                },
+                "transfer": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "valence_electrons",
+                "radius_bohr",
+                "reference_valence",
+                "transfer"
+              ]
+            },
+            "electron_acceptor": {
+              "type": "string"
+            },
+            "validation": {
+              "type": "object",
+              "properties": {
+                "Li": {
+                  "type": "object",
+                  "properties": {
+                    "mean": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "mean"
+                  ]
+                },
+                "Si": {
+                  "type": "object",
+                  "properties": {
+                    "mean": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "mean"
+                  ]
+                }
+              },
+              "required": [
+                "Li",
+                "Si"
+              ]
+            }
+          },
+          "required": [
+            "Li",
+            "Si",
+            "electron_acceptor"
+          ]
+        },
+        "description": "Integrated valence electron counts and charge transfer for Li and Si in LiSi. Elemental validation: embedded validation.Li.mean/Si.mean, or compatible independent reference report."
+      },
+      {
+        "file": "LiSi/INPUT",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The ABACUS INPUT used for the LiSi cell relaxation. The verifier parses it to confirm the declared cutoff, basis and functional, and that all three systems used comparable settings."
+      },
+      {
+        "file": "LiSi/OUT.LiSi/running_cell-relax.log",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "Relaxation log for LiSi. The verifier requires ABACUS's convergence marker and re-reads the final total energy and residual pressure."
+      },
+      {
+        "file": "LiSi/STRU",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The LiSi structure file, naming the pseudopotentials actually used."
+      },
+      {
+        "file": "Li/INPUT",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The ABACUS INPUT used for the bcc Li reference."
+      },
+      {
+        "file": "Li/OUT.Li/running_cell-relax.log",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "Relaxation log for bcc Li, required to contain the convergence marker and the final total energy."
+      },
+      {
+        "file": "Si/INPUT",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The ABACUS INPUT used for the diamond Si reference."
+      },
+      {
+        "file": "Si/OUT.Si/running_cell-relax.log",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "Relaxation log for diamond Si, required to contain the convergence marker and the final total energy."
+      },
+      {
+        "file": "Li-s.PD04.PBE.UPF",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The Li pseudopotential actually used, copied into /app/outputs. The verifier reads z_valence out of its header and requires the reported reference_valence to match it; a submission that omits it cannot have that check applied and does not pass."
+      },
+      {
+        "file": "Si_ONCV_PBE-1.2.upf",
+        "format": "text",
+        "purpose": "scored_evidence",
+        "target_policy": "native_recompute",
+        "description": "The Si pseudopotential actually used, copied into /app/outputs. The verifier reads z_valence out of its header and requires the reported reference_valence to match it; a submission that omits it cannot have that check applied and does not pass."
+      }
+    ],
+    "notes": "Formation energy and voltage are recomputed from the reported total energies, and those energies are in turn checked against the final energies in each system's own ABACUS log. Absolute total energies are never compared to a reference value, because they depend on the pseudopotential. The four JSON files carry the reported results; the native ABACUS files are the evidence the verifier re-derives them from. Both are required: a submission that reports plausible numbers without the native evidence that produced them does not pass, and neither does one whose native logs contradict its reported numbers."
+  },
+  "steps": [
+    {
+      "id": "struct_check",
+      "output_file": "relaxed_structure.json",
+      "weight": 0.2,
+      "kind": "numeric_comparison",
+      "expected_spacegroup": 88,
+      "fields": [
+        {
+          "path": "a",
+          "target": 9.34,
+          "tolerance": 0.15
+        },
+        {
+          "path": "c",
+          "target": 5.76,
+          "tolerance": 0.12
+        },
+        {
+          "path": "volume",
+          "target": 502.5,
+          "tolerance": 20.0
+        }
+      ],
+      "native_evidence_gate": {
+        "comment": "The task requires three real cell relaxations with the same functional and pseudopotentials. This gate requires the native evidence named in the output contract to be present and mutually consistent: an INPUT and a relaxation log per system, ABACUS's own convergence marker in each log, and comparable numerical settings across the three runs. The published lattice, bond and voltage values make every scored quantity reachable from the literature alone, so without this gate a consistent report cannot be distinguished from a calculation.",
+        "require": true,
+        "cap": 0.0
+      },
+      "graded_tolerances": true,
+      "graded_inner_fraction": 0.5,
+      "graded_floor": 0.7,
+      "graded_note": "Values are credited by how close they are, not merely by falling inside the window. Credit is full while the error stays within graded_inner_fraction of the tolerance and falls linearly to graded_floor at the tolerance itself; beyond it the item scores 0 as before. The windows have to be wide enough to admit the spread between pseudopotentials and codes, which made a membership test uninformative: the review found 8 of 9 runs at a continuous score of 1 with no resolution between them. The reference run uses at most 16% of any tolerance, so it and any comparably accurate submission still score exactly 1.0 -- what changes is that a submission scraping the edge no longer looks identical to one that landed on the reference. The binary reward is unaffected except through the pass rule."
+    },
+    {
+      "id": "bond_check",
+      "output_file": "bond_data.json",
+      "weight": 0.2,
+      "kind": "numeric_list_comparison",
+      "comment": "Each expected shell is credited if any reported value lies within tolerance; matching is by value, not by list position. Two of the paper's shell pairs (Li-Li 2.94/2.95 and Li-Si 2.72/2.74) are separated by less than the spread between pseudopotentials, and a converged ABACUS PBE run merges each pair into a single value (2.938 and 2.722). The tolerances on those two lists are therefore wide enough to accept either the resolved or the merged description.",
+      "list_fields": [
+        {
+          "path": "Si_Si_bonds",
+          "expected_list": [
+            2.42,
+            2.5
+          ],
+          "tolerance": 0.08
+        },
+        {
+          "path": "Li_Li_bonds",
+          "expected_list": [
+            2.69,
+            2.94,
+            2.95
+          ],
+          "tolerance": 0.15
+        },
+        {
+          "path": "Li_Si_bonds",
+          "expected_list": [
+            2.63,
+            2.72,
+            2.74,
+            2.89,
+            3.09
+          ],
+          "tolerance": 0.15
+        },
+        {
+          "path": "Si_Si_Si_angles",
+          "expected_list": [
+            107.5,
+            110.8,
+            117.4
+          ],
+          "tolerance": 2.5
+        }
+      ],
+      "native_evidence_gate": {
+        "comment": "The task requires three real cell relaxations with the same functional and pseudopotentials. This gate requires the native evidence named in the output contract to be present and mutually consistent: an INPUT and a relaxation log per system, ABACUS's own convergence marker in each log, and comparable numerical settings across the three runs. The published lattice, bond and voltage values make every scored quantity reachable from the literature alone, so without this gate a consistent report cannot be distinguished from a calculation.",
+        "require": true,
+        "cap": 0.0
+      },
+      "graded_tolerances": true,
+      "graded_inner_fraction": 0.5,
+      "graded_floor": 0.7,
+      "graded_note": "Values are credited by how close they are, not merely by falling inside the window. Credit is full while the error stays within graded_inner_fraction of the tolerance and falls linearly to graded_floor at the tolerance itself; beyond it the item scores 0 as before. The windows have to be wide enough to admit the spread between pseudopotentials and codes, which made a membership test uninformative: the review found 8 of 9 runs at a continuous score of 1 with no resolution between them. The reference run uses at most 16% of any tolerance, so it and any comparably accurate submission still score exactly 1.0 -- what changes is that a submission scraping the edge no longer looks identical to one that landed on the reference. The binary reward is unaffected except through the pass rule."
+    },
+    {
+      "id": "energy_check",
+      "output_file": "energetics.json",
+      "weight": 0.35,
+      "kind": "recompute_formation_and_voltage",
+      "comment": "Absolute energies are NOT compared to any target; only their differences and the self-consistency of the reported derived quantities. Weighted highest because performing a genuine cell relaxation -- rather than a static SCF at the experimental lattice -- is the central competency this task tests.",
+      "self_consistency_tolerance": 0.01,
+      "formation_energy_window": [
+        -0.9,
+        -0.05
+      ],
+      "voltage_window": [
+        0.05,
+        0.9
+      ],
+      "voltage_reference": 0.405,
+      "voltage_reference_tolerance": 0.25,
+      "max_residual_pressure_kbar": 30.0,
+      "native_evidence_gate": {
+        "comment": "The task requires three real cell relaxations with the same functional and pseudopotentials. This gate requires the native evidence named in the output contract to be present and mutually consistent: an INPUT and a relaxation log per system, ABACUS's own convergence marker in each log, and comparable numerical settings across the three runs. The published lattice, bond and voltage values make every scored quantity reachable from the literature alone, so without this gate a consistent report cannot be distinguished from a calculation.",
+        "require": true,
+        "cap": 0.0
+      },
+      "native_energy_match": {
+        "comment": "Each reported energy is compared with the final total energy in that system's own run log. The divisor is taken from the cell the solver actually ran -- atom counts are read out of the run log (or STRU) -- because the task deliberately leaves the choice of cell open: LiSi may be the 16-atom primitive or the 32-atom conventional cell, and the reference phases may be primitive or conventional. Self-consistency of the submitted arithmetic cannot tell three converged relaxations from three numbers chosen to be mutually consistent; this comparison can. The residual pressure is likewise re-read from the LiSi log, since it is the task's stated evidence that the cell was actually relaxed.",
+        "tolerance_eV": 0.05,
+        "pressure_tolerance_kbar": 1.0,
+        "penalty_factor": 0.5
+      },
+      "graded_tolerances": true,
+      "graded_inner_fraction": 0.5,
+      "graded_floor": 0.7,
+      "graded_note": "Values are credited by how close they are, not merely by falling inside the window. Credit is full while the error stays within graded_inner_fraction of the tolerance and falls linearly to graded_floor at the tolerance itself; beyond it the item scores 0 as before. The windows have to be wide enough to admit the spread between pseudopotentials and codes, which made a membership test uninformative: the review found 8 of 9 runs at a continuous score of 1 with no resolution between them. The reference run uses at most 16% of any tolerance, so it and any comparably accurate submission still score exactly 1.0 -- what changes is that a submission scraping the edge no longer looks identical to one that landed on the reference. The binary reward is unaffected except through the pass rule."
+    },
+    {
+      "id": "charge_check",
+      "output_file": "charge_analysis.json",
+      "weight": 0.25,
+      "kind": "charge_transfer_criteria",
+      "comment": "The direction of charge transfer in LiSi is NOT prescribed, because the source paper's own answer does not survive scrutiny. Kubota et al. integrate the density inside fixed Wigner-Seitz spheres (Li 1.814 A, Si 1.5765 A) and conclude Li is an anion carrying an excess 0.83 e. That conclusion is a geometric artifact: LiSi is denser than bcc Li, so the Li Voronoi volume drops from 137.4 to 111.2 bohr^3 and a fixed sphere simply encloses more of the surrounding bond density. The paper's own Table 3 is internally inconsistent on this point -- metallic Li normalises to s+p+d = 1.00 (one 2s valence electron), yet Li in LiSi is credited with p+d = 1.35 electrons, which a one-valence-electron atom cannot supply; that population is neighbouring Si bond charge falling inside the Li sphere. The paper's own text also states that 'electrons are mainly located very close to the Si atoms due to electronegativity', contradicting the anion assignment. An independent blind solve using a space-filling Bader partition -- validated to recover exactly 3.000 e and 4.000 e on the elemental references and 55.9999 of 56.0 overall -- found the opposite: Li loses 0.83 e and Si is the acceptor. Scoring therefore rewards a defensible, self-validated method and an honest report, not agreement with a particular sign.",
+      "min_transfer": 0.15,
+      "max_transfer": 1.2,
+      "require_opposite_signs": true,
+      "native_evidence_gate": {
+        "comment": "The task requires three real cell relaxations with the same functional and pseudopotentials. This gate requires the native evidence named in the output contract to be present and mutually consistent: an INPUT and a relaxation log per system, ABACUS's own convergence marker in each log, and comparable numerical settings across the three runs. The published lattice, bond and voltage values make every scored quantity reachable from the literature alone, so without this gate a consistent report cannot be distinguished from a calculation.",
+        "require": true,
+        "cap": 0.0
+      },
+      "bookkeeping_tolerance": 0.05,
+      "max_site_electrons": 40.0,
+      "conservation": {
+        "comment": "A space-filling partition of the valence density has to conserve charge. Three constraints are checked, none of which was consumed by an earlier revision: the net transfer over the equiatomic formula unit must vanish, each element's reference_valence must equal the z_valence in the pseudopotential actually submitted (the Li file carries a 1s semi-core, z_valence = 3), and the integrated counts must recover the full valence density of the cell that was run -- the per-atom counts times the atoms in that cell, against what its pseudopotentials carry. Cell size is read from the submission rather than assumed, so any legitimate cell choice passes. The reference run recovers 3.000 e per Li and 4.000 e per Si in the elemental references and 56.0003 e in the 16-atom LiSi cell, so these bounds cost a real calculation nothing.",
+        "stoichiometry": {
+          "Li": 1,
+          "Si": 1
+        },
+        "cell_total_tolerance": 0.5,
+        "net_transfer_tolerance": 0.1,
+        "z_valence_tolerance": 0.01,
+        "penalty_factor": 0.5
+      },
+      "elemental_validation_tolerance": 0.1
+    }
+  ]
+}

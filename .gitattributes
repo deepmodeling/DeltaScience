@@ -1,0 +1,14 @@
+# Preserve exact bytes on checkout across Linux, macOS, and Windows
+# so SHA256SUMS and per-task ASSET_HASHES.json verify identically everywhere.
+* -text
+*.gz binary
+*.part1 binary
+*.part2 binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.npz binary
+*.zip binary
+*.bz2 binary
+*.pdbqt binary

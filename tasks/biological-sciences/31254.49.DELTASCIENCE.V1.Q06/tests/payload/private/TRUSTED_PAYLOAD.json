@@ -1,0 +1,80 @@
+{
+  "schema": "frozen-trusted-science-interface-payload-v1",
+  "files": [
+    {
+      "path": "private/grader_core.py",
+      "bytes": 6590,
+      "sha256": "ca20bccd43922aa61c01e24863b2d54db25378265445ee324cfaaa67fadd2596"
+    },
+    {
+      "path": "private/reference_outputs_v2/answer.json",
+      "bytes": 1249,
+      "sha256": "67a5efff2acebac62f04a4f28348a4615e17e0d397a2039bae4226acacae9691"
+    },
+    {
+      "path": "private/reference_outputs_v2/channel_assignment.tsv",
+      "bytes": 26582,
+      "sha256": "1448dd8f9aea582594070262559eab69560014b8d04a6238e5e9b24f5343fed0"
+    },
+    {
+      "path": "private/reference_outputs_v2/channel_medians.tsv",
+      "bytes": 44049,
+      "sha256": "7d39763c14802fed7c71b368f5c2e2c788d83514ed65a9f7307add1e5efbd004"
+    },
+    {
+      "path": "private/reference_outputs_v2/matrix_axes.json",
+      "bytes": 351368,
+      "sha256": "716d3c33adf962665cf83ec04a3f1e5dccc7817de611aa8bc366e42c4fe20a2a"
+    },
+    {
+      "path": "private/reference_outputs_v2/plex_summary.tsv",
+      "bytes": 2104,
+      "sha256": "7fccae2a4b53e98ae10367cc3cb50f86a7ae362b74dbd139021cc51a57fab051"
+    },
+    {
+      "path": "private/reference_outputs_v2/protein_plex_contrasts.tsv",
+      "bytes": 39222270,
+      "sha256": "a3315e0aa5c61423a0c993d6866a23b472eea814ac6ad7063bdc139ce651f5db"
+    },
+    {
+      "path": "private/reference_outputs_v2/protein_plex_support.tsv",
+      "bytes": 39958793,
+      "sha256": "930457dc431eaf1820225506aed4198c4987e2fbf4a1952444e01add6052d266"
+    },
+    {
+      "path": "private/reference_outputs_v2/protein_tissue_summary.tsv",
+      "bytes": 4747091,
+      "sha256": "ae3257ecb1b6072a209e51b9945a7338cd5fb39ef79959c8f9a516c5d6e88d5d"
+    },
+    {
+      "path": "private/reference_outputs_v2/relative_views.tsv.gz",
+      "bytes": 126965874,
+      "sha256": "1dc434f9e729e4f022656048ac51163fbd42a6c7692f84364c0c30b29a918676"
+    },
+    {
+      "path": "private/reference_outputs_v2/tissue_priorities.tsv",
+      "bytes": 9988,
+      "sha256": "a559440478d02b8518ff0f07c2f863161ea85fc9e602bdd79423327a7e7e2621"
+    },
+    {
+      "path": "private/scoring_spec.json",
+      "bytes": 10627,
+      "sha256": "ac626b420dc805a4e7127ef547eae5dbe797424e769b11499652804ed0fecfff"
+    },
+    {
+      "path": "public/answer_schema.json",
+      "bytes": 12493,
+      "sha256": "8fe0ae843dfa7ff45fbbe5e8d5a216f9b2f00477a90a8ee1073cd5a0dca98847"
+    },
+    {
+      "path": "public/input_index.json",
+      "bytes": 1342,
+      "sha256": "0e067d82e941bfbc95852c970172e2fd3b49c91072262090bf449b6a9149e381"
+    },
+    {
+      "path": "public/run_manifest.schema.json",
+      "bytes": 2609,
+      "sha256": "1fe0f15c68164d77c908a8504f9ab9b00f44e7338030af8f6be690df2d5e44d7"
+    }
+  ]
+}

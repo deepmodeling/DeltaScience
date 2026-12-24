@@ -1,0 +1,60 @@
+schema_version = "1.4"
+artifacts = [ "/workspace/solution.json",]
+
+[task]
+name = "deltascience/31254.49.DELTASCIENCE.V1.C.01"
+description = "Design PARP1 olaparib analogs that jointly improve fixed-protocol Vina and QED, satisfy an absolute ESOL solubility gate, and form a diverse three-molecule set."
+keywords = [ "lead-optimization", "molecular-design", "docking", "parp1", "medicinal-chemistry", "esol", "scaffold-diversity",]
+[[task.authors]]
+name = "DeltaScience"
+
+[metadata]
+completion_check = "/app/completion/check.py"
+domain = "physical-sciences"
+field = "chemistry"
+subfield = "computational-chemistry"
+tags = [ "chemistry", "drug-discovery", "molecular-similarity", "docking", "multi-objective", "aqueous-solubility", "scaffold-diversity",]
+cstr = "31254.49.DELTASCIENCE.V1.C.01"
+anzsrc_primary = "chemical-sciences"
+anzsrc_divisions = [ "34 Chemical Sciences", "32 Biomedical and Clinical Sciences",]
+anzsrc_codes = [ "3404", "3214",]
+
+[agent]
+timeout_sec = 18000.0
+
+[environment]
+build_timeout_sec = 3600
+cpus = 8
+memory_mb = 16384
+storage_mb = 40960
+gpus = 0
+network_mode = "public"
+workdir = "/app"
+
+[verifier]
+timeout_sec = 86400.0
+environment_mode = "separate"
+
+[environment.env]
+PATH = "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+LANG = "C.UTF-8"
+PYTHON_VERSION = "3.11.18"
+PYTHONDONTWRITEBYTECODE = "1"
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+
+[verifier.environment]
+cpus = 8
+memory_mb = 16384
+network_mode = "no-network"
+workdir = "/tests"
+
+[verifier.environment.env]
+PATH = "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+LANG = "C.UTF-8"
+PYTHON_VERSION = "3.11.18"
+PYTHONDONTWRITEBYTECODE = "1"
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
