@@ -172,6 +172,7 @@ DeltaScience 采用**标准制定、社区征题与算力执行三层解耦治�
 - 中国科学院物理研究所（Institute of Physics, Chinese Academy of Sciences）
 - 北京航空航天大学（Beihang University）
 - 同济大学（Tongji University）
+- 香港大学机械工程系（Department of Mechanical Engineering, The University of Hong Kong, Hong Kong, China）
 
 ---
 
