@@ -1,10 +1,10 @@
-# DeltaScience v1.0 Open-Source Representative Tasks
+# DeltaScience v1.1 Open-Source Representative Tasks
 
 <p>
   <strong>English</strong> | <a href="./README_zh.md">简体中文</a> · <a href="../README.md">← Back to DeltaScience</a>
 </p>
 
-To preserve evaluation integrity and prevent data contamination, the full **65-task DeltaScience v1.0** private benchmark remains non-public during its active evaluation cycle. To support community transparency, reproducibility, and task-authoring onboarding, we open-source **15 representative high-quality tasks** spanning the core scientific domains of DeltaScience v1.0.
+To preserve evaluation integrity and prevent data contamination, the full **120-task DeltaScience v1.1** private benchmark (`65 v1.0 + 55 v1.1`) remains non-public during its active evaluation cycle. To support community transparency, reproducibility, and task-authoring onboarding, we open-source **15 representative high-quality tasks** (7 initial exemplars + 8 newly retired high-pass-rate v1.0 tasks) spanning the core scientific domains of DeltaScience.
 
 Every accepted DeltaScience task is assigned a globally unique, persistent **Common Science and Technology Resource (CSTR)** identifier operated by the Computer Network Information Center (CNIC), Chinese Academy of Sciences under China's national standard *Science and Technology Resource Identifier*. Task directories use their full registered CSTR identifiers grouped into a single-level **ANZSRC 2020** primary discipline hierarchy (`tasks/<discipline>/<CSTR>/`). Task ordering has no bearing on difficulty.
 
