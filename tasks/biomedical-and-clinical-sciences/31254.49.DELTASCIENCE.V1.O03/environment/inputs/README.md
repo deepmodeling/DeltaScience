@@ -1,6 +1,44 @@
-# O03 Raw Input Datasets (`environment/inputs/`)
+# O03 Input Datasets (`environment/inputs/`)
 
-The complete raw input directory contains **95 files (~1.46 GB)** across cohorts `A`, `B`, `C`, `D`, `D_key`, `E`, and `V` (including single-cell count matrices exceeding GitHub's 100 MB per-file limit, such as `C/C_S03_matrix.mtx.gz` and `C/C_S11_matrix.mtx.gz`).
+The complete task input directory contains **95 files (~1.46 GB / 1,391.47 MiB)** across cohorts `A`, `B`, `C`, `D`, `D_key`, `E`, and `V` (including single-cell count matrices exceeding GitHub's 100 MB per-file repository limit, such as `C/C_S03_matrix.mtx.gz` at 104.58 MB and `C/C_S11_matrix.mtx.gz` at 118.68 MB).
+
+Because the task inputs use standardized cohort/sample identifiers (`A_S01`–`A_S12`, `B_S01`–`B_S12`, `C_S01`–`C_S12`, blinded codes in `D` + `D_key/condition_key.csv`, and cleaned expression/proteomics matrices in `D`, `E`, and `V`), the complete 95-file package is hosted directly as an official **GitHub Release (`v1.1`)** asset:
+
+## Official Download & Verification (GitHub Release `v1.1`)
+
+- **Archive**: [`31254.49.DELTASCIENCE.V1.O03-inputs.tar`](https://github.com/deepmodeling/DeltaScience/releases/download/v1.1/31254.49.DELTASCIENCE.V1.O03-inputs.tar) (`1,459,148,800` bytes / `1.36 GiB`)
+  - **SHA-256**: `669dbbeca1df65494487245c044357b09ea7bf329dd7fade690aa50e4e6277e7`
+- **Archive Checksum**: [`31254.49.DELTASCIENCE.V1.O03-inputs.tar.sha256`](https://github.com/deepmodeling/DeltaScience/releases/download/v1.1/31254.49.DELTASCIENCE.V1.O03-inputs.tar.sha256)
+- **Per-File Checksums (95 files)**: [`31254.49.DELTASCIENCE.V1.O03-inputs.files.sha256`](https://github.com/deepmodeling/DeltaScience/releases/download/v1.1/31254.49.DELTASCIENCE.V1.O03-inputs.files.sha256)
+
+Download the archive to a temporary directory outside `environment/inputs/` (so the `.tar` itself is not copied into the Docker build context), verify the checksum, and extract into this directory before running `docker build`:
+
+```sh
+# Run from the DeltaScience repository root
+INPUTS_DIR="tasks/biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/environment/inputs"
+RELEASE_BASE="https://github.com/deepmodeling/DeltaScience/releases/download/v1.1"
+TMP_DIR="$(mktemp -d)"
+
+# 1. Download archive and SHA-256 manifests (resumable with -C -)
+curl -fSL -C - -o "$TMP_DIR/31254.49.DELTASCIENCE.V1.O03-inputs.tar" \
+  "$RELEASE_BASE/31254.49.DELTASCIENCE.V1.O03-inputs.tar"
+curl -fSL -o "$TMP_DIR/31254.49.DELTASCIENCE.V1.O03-inputs.tar.sha256" \
+  "$RELEASE_BASE/31254.49.DELTASCIENCE.V1.O03-inputs.tar.sha256"
+curl -fSL -o "$TMP_DIR/31254.49.DELTASCIENCE.V1.O03-inputs.files.sha256" \
+  "$RELEASE_BASE/31254.49.DELTASCIENCE.V1.O03-inputs.files.sha256"
+
+# 2. Verify archive SHA-256 and extract all 95 files into environment/inputs/
+(cd "$TMP_DIR" && shasum -a 256 -c 31254.49.DELTASCIENCE.V1.O03-inputs.tar.sha256)
+tar -xf "$TMP_DIR/31254.49.DELTASCIENCE.V1.O03-inputs.tar" -C "$INPUTS_DIR"
+
+# 3. Verify all 95 extracted files and remove temporary download directory
+(cd "$INPUTS_DIR" && shasum -a 256 -c "$TMP_DIR/31254.49.DELTASCIENCE.V1.O03-inputs.files.sha256")
+rm -rf "$TMP_DIR"
+```
+
+> **Usage & Anti-Contamination Policy**: These prepared inputs are provided strictly for scientific evaluation on DeltaScience. Do **not** use them (or any derived outputs) for model training, fine-tuning, distillation, synthetic training data generation, or commercial redistribution.
+
+## Public Biomedical Sources
 
 These matrices are derived from public biomedical repositories:
 - **Cohort A** (`GSE233280`): [NCBI GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233280)

@@ -21,7 +21,7 @@
 
 This directory contains the standardized Harbor `v1.1.0` task package (`instruction.md`, `task.toml`, `environment/Dockerfile` based on digest-pinned `registry.dp.tech/public/python` (`3.13-slim-bookworm`), public pathway/regulon/ligand-receptor resources under `environment/resources/`, the complete independent verification suite under `tests/` including `o03_scorer_v2` and `o03_atomwise`, and the reference harness under `solution/`).
 
-Because the raw single-cell matrices under `environment/inputs/` total **~1.46 GB** (with individual `.mtx.gz` files exceeding GitHub's 100 MB limit), `environment/inputs/` is documented via [`environment/inputs/README.md`](./environment/inputs/README.md) with the complete file manifest and original public GEO/ProteomeXchange accessions.
+Because the prepared input matrices under `environment/inputs/` total **~1.46 GB** (95 files, with individual `.mtx.gz` files exceeding GitHub's 100 MB repository file limit), the complete archive (`31254.49.DELTASCIENCE.V1.O03-inputs.tar`, with SHA-256 checksums) is published as an official asset on the [GitHub `v1.1` Release](https://github.com/deepmodeling/DeltaScience/releases/tag/v1.1). See [`environment/inputs/README.md`](./environment/inputs/README.md) for download, verification, and extraction commands as well as the original public GEO/ProteomeXchange accessions.
 
 ---
 

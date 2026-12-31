@@ -21,7 +21,7 @@
 
 本目录包含标准化的 Harbor `v1.1.0` 题包（[`instruction.md`](./instruction.md)、[`task.toml`](./task.toml)、基于公开镜像 `registry.dp.tech/public/python`（`3.13-slim-bookworm` 摘要锁定） 的 `environment/Dockerfile`、`environment/resources/` 公共通路/转录因子/配受体参考库、`tests/` 独立评分器套件 `o03_scorer_v2` 与 `o03_atomwise`，以及 `solution/` 参考验证入口）。
 
-由于 `environment/inputs/` 下的原始单细胞矩阵总计约 **1.46 GB**（部分 `.mtx.gz` 单文件超过 GitHub 100 MB 硬限制），该目录以 [`environment/inputs/README.md`](./environment/inputs/README.md) 保留完整文件清单与全部公开 GEO / ProteomeXchange 数据来源。
+由于 `environment/inputs/` 下的 95 份评测输入文件总计约 **1.46 GB**（部分 `.mtx.gz` 单文件超过 GitHub 仓库 100 MB 限制），完整数据压缩包（`31254.49.DELTASCIENCE.V1.O03-inputs.tar` 及 SHA-256 校验文件）已托管于官方 [GitHub `v1.1` Release](https://github.com/deepmodeling/DeltaScience/releases/tag/v1.1)。一键下载、校验、解压命令以及 6 个原始公开 GEO / ProteomeXchange 数据来源详见 [`environment/inputs/README.md`](./environment/inputs/README.md)。
 
 ---
 

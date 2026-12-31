@@ -106,7 +106,7 @@ docker build --platform linux/amd64 -t "deltascience/$name:verifier" "$task_dir/
 - **独立评分模式（12 题）**：分别构建 `environment/` 与 `tests/`；仅将 `task.toml` 中声明的交付产物按原绝对路径传入评分容器，关闭评分端网络并执行 `/tests/test.sh`。评分器、参考解、隐藏参考数据与评分日志须与解题端严格隔离。
 - **共用环境模式（`CWQ.3`、`T14`）**：仅需构建 `environment/Dockerfile`；提交后由运行器将 `tests/` 挂载至 `/tests` 并执行 `/tests/test.sh`。
 - **多容器服务模式（`R.DAN.12`）**：通过 `environment/docker-compose.yaml` 编排，并搭配独立隔离评分容器（`pkscience-r-dan-12-isolated-grader`）。
-- **大体积公开数据集说明（`O03`）**：原始单细胞计数矩阵合计约 1.46 GB（部分单文件超过 GitHub 100 MB 上限），已于 [`biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/environment/inputs/README.md`](./biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/environment/inputs/README.md) 中列出完整文件清单与 NCBI GEO / ProteomeXchange 公开获取编号。
+- **大体积公开数据集说明（`O03`）**：95 份标准输入文件合计约 1.46 GB（部分单文件超过 GitHub 100 MB 仓库上限），已打包发布至 [`v1.1` GitHub Release](https://github.com/deepmodeling/DeltaScience/releases/tag/v1.1)（`31254.49.DELTASCIENCE.V1.O03-inputs.tar`）；下载、SHA-256 校验与解压命令详见 [`biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/environment/inputs/README.md`](./biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/environment/inputs/README.md)。
 - 请保留科学数据与第三方资产的原始许可声明和学术引用。
 
 ---
