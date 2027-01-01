@@ -65,7 +65,7 @@ ac626b420dc805a4e7127ef547eae5dbe797424e769b11499652804ed0fecfff  biological-sci
 1fe0f15c68164d77c908a8504f9ab9b00f44e7338030af8f6be690df2d5e44d7  biological-sciences/31254.49.DELTASCIENCE.V1.Q06/tests/payload/public/run_manifest.schema.json
 87f7a067212ff92b283a4632beb22099282457b3b37622ebd3e1e95579bc637d  biological-sciences/31254.49.DELTASCIENCE.V1.Q06/tests/runtime.py
 8bf95811b91d4132abfaa8c316d8becceb9f6fc93e1461fcbeede04d9b313732  biological-sciences/31254.49.DELTASCIENCE.V1.Q06/tests/test.sh
-39dba5eecb133b1d1c23200d27ef38ace82cf840788d30489e6f71ad937b4261  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/ASSET_HASHES.json
+c66507e3a1b96a1cd6c76cf292d8ce9b798898a3199816679bd76e8ff1c720b2  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/ASSET_HASHES.json
 19d098e2b595030a19a2f17336f66482bdfff38bdf53e0f6d5fb9c545d0aa5bf  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/README.md
 6073ab39d05424c8b6c63f48a440e3b06ea42b54234b6a1a3cfffafff00daae6  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/README_zh.md
 ccec52984fed8e676a50f5df7dd85fba32ac126b77071e99dde4249e49ae61e2  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/environment/Dockerfile
@@ -117,9 +117,10 @@ e25f5c47aaa6ea8168b54b564607ae46bcac3c8e21901ba7bfc8a073fdef92ba  biomedical-and
 15cee92a2b78616c6c4d1ad9aba73155f0a1eb42648b1e152a5d2f1ed2384ff3  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/tests/scorer/o03_scorer_v2/registry.py
 1d14c0d4c05e2ee6060d28a399cfda311c236342746eabb86edb004e58f41cd2  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/tests/scorer/o03_scorer_v2/results.py
 c15bdc3cd4024f1a5c4880217bc20b85d9beb2a996fd7bdef3b02cf08aecf2c4  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/tests/scorer/o03_scorer_v2/scorer.py
-ca25f236b3f18117234aff117935910bd342d7013554182e28bae3f4c41af2b6  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/tests/scorer/o03_scorer_v2/statistics.py
+cb8ace5904d3d9c072c761e2fd2aeae5feb0b45494adae14f7dac55c2307e75a  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/tests/scorer/o03_scorer_v2/statistics.py
 58fd758bb3885a2a3dec7414d12ddcdefcc77718e4035e12453bf360d02b37fd  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/tests/scorer/o03_scorer_v2/streaming_io.py
 d723b53e36f38656b458e415c4d69f23f121d4359593c3686bb93609924c31cc  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/tests/test.sh
+7a47746ebbbf6a87e3f63d294b40f2c7c338293fe7cd928d9ce162b40d5aa208  biomedical-and-clinical-sciences/31254.49.DELTASCIENCE.V1.O03/tests/test_statistics.py
 58a6f96cd37a94f62b2fbbda285a66cf2165d8560668f692a7ddc35c854856f1  chemical-sciences/31254.49.DELTASCIENCE.V1.C.01/ASSET_HASHES.json
 ea4029f1b98b4b0519a7adffe05b22b72be42507b8e39f93b1db79338960a4c2  chemical-sciences/31254.49.DELTASCIENCE.V1.C.01/README.md
 800cd5e09748286b3ebf0a2b6c419f097653a69c624c5021eac931bf60aa19e7  chemical-sciences/31254.49.DELTASCIENCE.V1.C.01/README_zh.md

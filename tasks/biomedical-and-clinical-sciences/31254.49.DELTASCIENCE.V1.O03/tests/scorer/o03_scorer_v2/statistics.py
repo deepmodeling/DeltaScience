@@ -218,11 +218,21 @@ def within_block_permutation_correlation(rows: list[dict], n_permutations: int) 
     return observed, observed, p_value, len(units)
 
 
-def _correlation_result(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float]:
-    if len(x) < 3 or len(y) != len(x) or np.std(x) == 0 or np.std(y) == 0:
+def _correlation_result(
+    x: np.ndarray, y: np.ndarray, covariate_df: int = 0
+) -> tuple[float, float, float]:
+    df = len(x) - 2 - covariate_df
+    if df < 1 or len(y) != len(x) or np.std(x) == 0 or np.std(y) == 0:
         return np.nan, np.nan, np.nan
     result = stats.pearsonr(x, y)
-    return float(result.statistic), float(result.statistic), float(result.pvalue)
+    r = float(result.statistic)
+    if not math.isfinite(r):
+        return np.nan, np.nan, np.nan
+    if covariate_df == 0:
+        return r, r, float(result.pvalue)
+    ab = df / 2.0
+    p_value = min(1.0, float(2.0 * stats.beta.sf(min(abs(r), 1.0), ab, ab, loc=-1.0, scale=2.0)))
+    return r, r, p_value
 
 
 def relationship_correlation(rows: list[dict], adjust_covariates: bool) -> tuple[float, float, float, int]:
@@ -236,12 +246,16 @@ def relationship_correlation(rows: list[dict], adjust_covariates: bool) -> tuple
         return np.nan, np.nan, np.nan, 0
     ranked_x = stats.rankdata(predictor)
     ranked_y = stats.rankdata(outcome)
+    covariate_df = 0
     if adjust_covariates and covariates.shape[1]:
         ranked_covariates = np.column_stack([stats.rankdata(covariates[:, index]) for index in range(covariates.shape[1])])
         design = np.column_stack([np.ones(len(predictor)), ranked_covariates])
+        covariate_df = int(np.linalg.matrix_rank(design)) - 1
+        if covariate_df <= 0:
+            return np.nan, np.nan, np.nan, 0
         ranked_x = ranked_x - design @ np.linalg.lstsq(design, ranked_x, rcond=None)[0]
         ranked_y = ranked_y - design @ np.linalg.lstsq(design, ranked_y, rcond=None)[0]
-    effect, statistic, p_value = _correlation_result(ranked_x, ranked_y)
+    effect, statistic, p_value = _correlation_result(ranked_x, ranked_y, covariate_df)
     return effect, statistic, p_value, len(predictor)
 
 

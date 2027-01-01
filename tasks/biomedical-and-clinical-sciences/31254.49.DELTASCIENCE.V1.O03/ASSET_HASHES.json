@@ -259,8 +259,8 @@
     },
     {
       "path": "tests/scorer/o03_scorer_v2/statistics.py",
-      "bytes": 16239,
-      "sha256": "ca25f236b3f18117234aff117935910bd342d7013554182e28bae3f4c41af2b6"
+      "bytes": 16697,
+      "sha256": "cb8ace5904d3d9c072c761e2fd2aeae5feb0b45494adae14f7dac55c2307e75a"
     },
     {
       "path": "tests/scorer/o03_scorer_v2/streaming_io.py",
@@ -271,6 +271,11 @@
       "path": "tests/test.sh",
       "bytes": 408,
       "sha256": "d723b53e36f38656b458e415c4d69f23f121d4359593c3686bb93609924c31cc"
+    },
+    {
+      "path": "tests/test_statistics.py",
+      "bytes": 9321,
+      "sha256": "7a47746ebbbf6a87e3f63d294b40f2c7c338293fe7cd928d9ce162b40d5aa208"
     }
   ]
 }
